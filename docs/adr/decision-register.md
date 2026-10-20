@@ -8,8 +8,8 @@ Keputusan ini adalah baseline baru; ADR perusahaan belum dibaca. Tidak mengubah 
 | IND-002 | Modular monolith; Laravel REST, Vue 3 TS, PostgreSQL, Redis, Sanctum, Nginx, Compose | Ditetapkan pengguna | Batas modul bisnis menunggu FR; satu backend dengan worker image yang sama diusulkan |
 | IND-003 | Data sintetis; tidak deployment publik tanpa persetujuan | Ditetapkan pengguna | Fixture dan evidence tidak memuat data pasien asli |
 | IND-004 | Same-origin SPA, Sanctum session-cookie + CSRF | PROPOSED — perlu persetujuan | Mengurangi konfigurasi cross-origin; perlu menetapkan cookie/origin/session expiry |
-| IND-005 | Ingress development loopback + SSH tunnel; PG/Redis internal | PROPOSED — perlu persetujuan | Server pribadi tidak otomatis menjadi endpoint publik |
-| IND-006 | Pin versi kompatibel, lockfiles, image tags/digests | PROPOSED — perlu persetujuan | Pilihan versi belum dilakukan; verifikasi dokumentasi resmi pada Phase 1 |
+| IND-005 | Ingress development loopback + SSH tunnel; PG/Redis internal | IMPLEMENTED — scope foundation Phase 1 | Server pribadi tidak otomatis menjadi endpoint publik |
+| IND-006 | Pin versi kompatibel, lockfiles, image tags/digests | IMPLEMENTED — scope foundation Phase 1 | Lockfiles dan digest image dicatat; verifikasi versi dan runtime terdapat pada laporan |
 | IND-007 | Prefix API /api/v1 dan kontrak JSON konsisten | PROPOSED — perlu persetujuan | Detail error/pagination dibahas sebelum fitur |
 | IND-008 | Identifiers, tenancy, timezone, retensi, soft deletion, audit data | OPEN — perlu requirement dan persetujuan | Tidak boleh diturunkan dari asumsi klinis atau kebiasaan framework |
 | IND-009 | Backup/restore, RPO/RTO, secrets, TLS dan akses staging | OPEN — sebelum staging | Target operasional belum ditentukan |

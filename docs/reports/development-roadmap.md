@@ -1,11 +1,11 @@
 # Development roadmap — independent rebuild
 
-Seluruh fase implementasi belum dimulai; status NOT VERIFIED. Phase 1 menunggu persetujuan pengguna. Fase domain yang FR-nya belum terbaca menjadi BLOCKED saat akan dikerjakan; bukan alasan menunggu GitLab/VPS perusahaan. Urutan berikut adalah rencana, bukan komitmen scope klinis.
+Phase 1 telah disetujui dan selesai dengan status PASS untuk foundation; [laporan dan evidence](independent-phase-1.md). Phase 2–11 belum dimulai, status NOT VERIFIED, dan Phase 2 memerlukan persetujuan berikutnya. Fase domain yang FR-nya belum terbaca menjadi BLOCKED saat akan dikerjakan; bukan alasan menunggu GitLab/VPS perusahaan. Urutan berikut adalah rencana, bukan komitmen scope klinis.
 
 | Phase | Scope dan deliverables | Acceptance criteria | Implementasi / automated tests yang direncanakan | Dokumentasi dan evidence wajib | Status saat ini |
 |---|---|---|---|---|---|
 | 0 | Audit, Git lokal, architecture, draft DB, gap dan roadmap | Dokumen lama terpelihara; remote kosong; sumber tak terbaca ditandai | Pemeriksaan integritas dokumen dan Git; tanpa kode aplikasi | Laporan ini, discovery, hasil check | PASS paket baseline; domain NOT VERIFIED |
-| 1 | Scaffold backend/frontend, Docker/Compose, .env.example, Nginx dan template production | Build reproducible; service health; DB/Redis tidak exposed; tanpa workflow klinis | API health test, frontend smoke/typecheck, build dan Compose config | Panduan lokal, versi/lockfiles, output check dan commit | NOT VERIFIED — menunggu persetujuan |
+| 1 | Scaffold backend/frontend, Docker/Compose, .env.example, Nginx dan template production | Build reproducible; service health; DB/Redis tidak exposed; tanpa workflow klinis | API health test, frontend smoke/typecheck, build dan Compose config | Panduan lokal, versi/lockfiles, output check dan commit | PASS — [evidence](../testing/evidence/phase-1-verification.md) |
 | 2 | Migrations/models hanya berdasarkan logical design yang ditinjau | Schema sesuai ERD/dictionary terverifikasi; constraints teruji pada DB sintetis | Integration tests constraints, relasi dan migration pada disposable DB | ERD/dictionary versioned, test report | NOT VERIFIED — gate FR/desain |
 | 3 | Authentication, authorization, RBAC sesuai FR | Session/CSRF benar; akses tanpa izin ditolak; role matrix terverifikasi | Login/logout/session/CSRF, unauthenticated dan forbidden tests | ADR auth, role matrix, evidence test | NOT VERIFIED — gate FR/role matrix |
 | 4 | Patient identity/intake sesuai FR | Seluruh AC yang disetujui terpetakan; data hanya sintetis | Validation, authorization dan integration tests sesuai AC | Domain docs, RTM, evidence | NOT VERIFIED — gate FR |
@@ -19,4 +19,4 @@ Seluruh fase implementasi belum dimulai; status NOT VERIFIED. Phase 1 menunggu p
 
 Pada setiap fase, catat implementasi yang sebenarnya, commit, perintah check, exit code, hasil, artifact dan reviewer. PASS hanya bila seluruh AC fase terbukti; BLOCKED bila dependency spesifik menahan eksekusi; NOT VERIFIED bila belum diuji/dibaca. Tidak ada carry-over PASS dari dokumen ke implementasi.
 
-Foundation boleh berjalan setelah persetujuan Phase 1 meski FR belum tersedia, tetapi fitur domain, migrations, role bisnis, dan aturan klinis menunggu evidence requirement terkait. Deployment publik selalu memerlukan persetujuan tersendiri.
+Foundation Phase 1 sudah dijalankan sesuai persetujuan meski FR belum tersedia, tetapi fitur domain, migrations, role bisnis, dan aturan klinis menunggu evidence requirement terkait. Deployment publik selalu memerlukan persetujuan tersendiri.

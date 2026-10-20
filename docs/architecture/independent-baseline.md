@@ -1,6 +1,6 @@
 # Architecture baseline — independent modular monolith
 
-Status: PASS untuk dokumentasi stack yang diinstruksikan pengguna. Detail desain di bawah adalah usulan teknis; validasi domain dan persetujuan keputusan terbuka lihat ADR. Tidak mengklaim sesuai S04-FS-05 canonical yang belum dibaca.
+Status: PASS untuk foundation Phase 1 yang telah diuji. Target domain dan keputusan terbuka tetap NOT VERIFIED; lihat ADR dan laporan Phase 1 untuk batas implementasi. Tidak mengklaim sesuai S04-FS-05 canonical yang belum dibaca.
 
 ```mermaid
 flowchart LR
