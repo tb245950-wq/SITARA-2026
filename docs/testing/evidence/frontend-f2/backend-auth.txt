@@ -1,0 +1,23 @@
+$ docker compose run --rm --no-deps -T -e DB_URL= -e DB_DATABASE=sitara_p3_73eb2c741596 backend php artisan test --group=auth
+{"message":"SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation \"security_audit_events\" does not exist\nLINE 1: insert into \"security_audit_events\" (\"event\", \"actor_id\", \"c...\n                    ^ (Connection: pgsql, Host: postgres, Port: 5432, Database: sitara_p3_73eb2c741596, SQL: insert into \"security_audit_events\" (\"event\", \"actor_id\", \"created_at\") values (login_success, 10, 2026-10-20 17:01:15))","context":{"exception":{"class":"Illuminate\\Database\\QueryException","message":"SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation \"security_audit_events\" does not exist\nLINE 1: insert into \"security_audit_events\" (\"event\", \"actor_id\", \"c...\n                    ^ (Connection: pgsql, Host: postgres, Port: 5432, Database: sitara_p3_73eb2c741596, SQL: insert into \"security_audit_events\" (\"event\", \"actor_id\", \"created_at\") values (login_success, 10, 2026-10-20 17:01:15))","code":42,"file":"/app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864","previous":{"class":"PDOException","message":"SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation \"security_audit_events\" does not exist\nLINE 1: insert into \"security_audit_events\" (\"event\", \"actor_id\", \"c...\n                    ^","code":42,"file":"/app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:608"}}},"level":400,"level_name":"ERROR","channel":"csrf-testing","datetime":"2026-10-20T17:01:15.162239+00:00","extra":{}}
+
+   PASS  Tests\Feature\AuthenticationTest
+  ✓ login regenerates session and hides sensitive fields                 0.27s
+  ✓ wrong password and unknown user have identical errors                0.45s
+  ✓ login is throttled even when identifiers change                      1.09s
+  ✓ csrf is required even with same origin metadata                      0.06s
+  ✓ unauthenticated and default deny and explicit permission             0.07s
+  ✓ logout invalidates session and rotates csrf                          0.06s
+  ✓ no registration or bearer token authentication                       0.05s
+  ✓ invalid input is audited and client cannot assign permissions        0.06s
+  ✓ draft retention removes only expired events                          0.08s
+  ✓ audit failure does not leave an authenticated session                0.05s
+  ✓ cors cookie and proxy configuration                                  0.04s
+
+  Tests:    11 passed (61 assertions)
+  Duration: 2.45s
+
+time="2026-10-20T13:01:12-04:00" level=warning msg="Found orphan containers (sitara-p3-http-39e0f455, sitara-p3-http-b122d864, sitara-p3-http-44e8e84c, sitara-p3-http-059a39da, sitara-p3-http-c216cac4, sitara-p3-http-efbbd99f, sitara-p3-http-34d70aab, sitara-p3-http-cea872ae) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container sitara-independent-backend-run-35a0da3ceb6b Creating
+ Container sitara-independent-backend-run-35a0da3ceb6b Created
+EXIT_CODE=0

@@ -1,0 +1,31 @@
+$ node docs/testing/frontend-browser-smoke.cjs
+PASS anonymous development preview redirects to login
+PASS password visibility, disabled role/reset controls, keyboard label focus, throttle error and password clearing
+PASS synthetic browser login/loading, email-password-only payload and empty localStorage
+PASS login reflow and assets at 320px
+PASS login reflow and assets at 375px
+PASS login reflow and assets at 768px
+PASS login reflow and assets at 1024px
+PASS login card geometry matches inspected Figma 1:150 at 1440×900
+PASS login reflow and assets at 1440px
+PASS login reflow and assets at 1588px
+PASS admin reflow and assets at 320px
+PASS admin reflow and assets at 375px
+PASS admin reflow and assets at 768px
+PASS admin reflow and assets at 1024px
+PASS admin reflow and assets at 1440px
+PASS admin reflow and assets at 1588px
+PASS psychologist reflow and assets at 320px
+PASS psychologist reflow and assets at 375px
+PASS psychologist reflow and assets at 768px
+PASS psychologist reflow and assets at 1024px
+PASS psychologist reflow and assets at 1440px
+PASS psychologist reflow and assets at 1588px
+PASS tka reflow and assets at 320px
+PASS tka reflow and assets at 375px
+PASS tka reflow and assets at 768px
+PASS tka reflow and assets at 1024px
+PASS tka reflow and assets at 1440px
+PASS tka reflow and assets at 1588px
+PASS synthetic browser logout and protected-route redirect
+EXIT_CODE=0

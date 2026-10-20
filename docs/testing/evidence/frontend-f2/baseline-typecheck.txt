@@ -1,0 +1,6 @@
+$ docker compose exec -T frontend npm run typecheck
+
+> sitara-frontend@0.0.0 typecheck
+> vue-tsc -b
+
+EXIT_CODE=0

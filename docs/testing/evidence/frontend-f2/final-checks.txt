@@ -1,0 +1,5 @@
+PASS 57 local evidence/document links
+PASS 54 original asset/font checksums
+PASS source equals rebuilt runtime
+PASS backend/infrastructure/auth/router/dependencies/F1 evidence unchanged
+PASS whitespace

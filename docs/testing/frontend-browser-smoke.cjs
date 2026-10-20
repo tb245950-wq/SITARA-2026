@@ -5,7 +5,7 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
 const base = process.env.SITARA_BROWSER_URL || 'http://127.0.0.1:18080'
-const evidence = path.join(__dirname, 'evidence/frontend-figma')
+const evidence = process.env.SITARA_BROWSER_EVIDENCE || path.join(__dirname, 'evidence/frontend-figma')
 
 ;(async () => {
   fs.mkdirSync(evidence, { recursive: true })
@@ -88,6 +88,9 @@ const evidence = path.join(__dirname, 'evidence/frontend-figma')
       const missing = await page.locator('img').evaluateAll(images => images.filter(img => !img.complete || img.naturalWidth === 0).map(img => img.getAttribute('src')))
       assert.deepEqual(missing, [])
       if (width === 375 || width === (screen === 'login' ? 1440 : 1588)) {
+        if (process.env.SITARA_F2_GEOMETRY && width === 1588 && ['psychologist', 'tka'].includes(screen)) {
+          assert.equal((await page.locator('.dashboard-columns > section').nth(1).boundingBox()).width, 334)
+        }
         await page.screenshot({ path: path.join(evidence, `${screen}-${width}.png`), fullPage: true })
         assets.push({ screen, width, images: await page.locator('img').evaluateAll(images => images.map(img => { const rect = img.getBoundingClientRect(); return { src: img.getAttribute('src'), width: rect.width, height: rect.height, naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight } })) })
       }

@@ -1,0 +1,3 @@
+$ docker compose exec -T frontend node -e const fs=require('fs'),assert=require('node:assert/strict');const js=fs.readdirSync('dist/assets').filter(n=>n.endsWith('.js')).map(n=>fs.readFileSync('dist/assets/'+n,'utf8')).join('');assert.ok(js.length>1000);for(const marker of ['PREVIEW DEVELOPMENT','WorkspacePreview','preview/:workspace'])assert.ok(!js.includes(marker),marker);console.log('PASS production preview exclusion')
+PASS production preview exclusion
+EXIT_CODE=0

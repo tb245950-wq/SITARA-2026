@@ -1,0 +1,134 @@
+{
+  "mode": "real browser → loopback test proxy → isolated Laravel/PHP + PostgreSQL/Redis; no response mocks",
+  "sessionLifetimeMinutes": 1,
+  "developmentLifetimeChanged": false,
+  "results": [
+    "PASS anonymous protected preview redirected; real current-user 401",
+    "PASS real invalid credentials 422; generic UI error and password cleared",
+    "PASS real missing-CSRF 419 (proxy strips one request header); generic UI error; remains anonymous",
+    "PASS UI role tampering grants no session/permission; real login 200 sends email/password only; audit 403; localStorage empty",
+    "PASS real session persists through full reload/current-user 200",
+    "PASS forged Admin/permission login fields do not grant existing audit permission (403)",
+    "PASS real logout 204; current-user and replay of revoked cookie both 401",
+    "PASS real server idle expiry after 65s despite extended browser cookie; reload fails closed to login",
+    "BLOCKED clinical unauthorized-workspace scenarios: canonical roles, endpoints and access mapping absent; audit 403 is technical authorization only"
+  ],
+  "requests": [
+    {
+      "endpoint": "/api/auth/user",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "endpoint": "/api/auth/user",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "endpoint": "/api/auth/user",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "endpoint": "/sanctum/csrf-cookie",
+      "method": "GET",
+      "status": 204
+    },
+    {
+      "endpoint": "/api/auth/login",
+      "method": "POST",
+      "status": 422
+    },
+    {
+      "endpoint": "/sanctum/csrf-cookie",
+      "method": "GET",
+      "status": 204
+    },
+    {
+      "endpoint": "/api/auth/login",
+      "method": "POST",
+      "status": 419
+    },
+    {
+      "endpoint": "/api/auth/user",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "endpoint": "/api/auth/user",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "endpoint": "/sanctum/csrf-cookie",
+      "method": "GET",
+      "status": 204
+    },
+    {
+      "endpoint": "/api/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/security/audit",
+      "method": "GET",
+      "status": 403
+    },
+    {
+      "endpoint": "/api/auth/user",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/auth/user",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/security/audit",
+      "method": "GET",
+      "status": 403
+    },
+    {
+      "endpoint": "/sanctum/csrf-cookie",
+      "method": "GET",
+      "status": 204
+    },
+    {
+      "endpoint": "/api/auth/logout",
+      "method": "POST",
+      "status": 204
+    },
+    {
+      "endpoint": "/api/auth/user",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "endpoint": "/sanctum/csrf-cookie",
+      "method": "GET",
+      "status": 204
+    },
+    {
+      "endpoint": "/api/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "endpoint": "/api/auth/user",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "endpoint": "/api/auth/user",
+      "method": "GET",
+      "status": 401
+    }
+  ],
+  "pageErrors": []
+}

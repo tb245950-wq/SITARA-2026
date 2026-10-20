@@ -1,0 +1,12 @@
+$ node docs/testing/frontend-f2-real-auth.cjs
+Waiting 65s for isolated one-minute server session expiry; no auth requests during wait.
+PASS anonymous protected preview redirected; real current-user 401
+PASS real invalid credentials 422; generic UI error and password cleared
+PASS real missing-CSRF 419 (proxy strips one request header); generic UI error; remains anonymous
+PASS UI role tampering grants no session/permission; real login 200 sends email/password only; audit 403; localStorage empty
+PASS real session persists through full reload/current-user 200
+PASS forged Admin/permission login fields do not grant existing audit permission (403)
+PASS real logout 204; current-user and replay of revoked cookie both 401
+PASS real server idle expiry after 65s despite extended browser cookie; reload fails closed to login
+BLOCKED clinical unauthorized-workspace scenarios: canonical roles, endpoints and access mapping absent; audit 403 is technical authorization only
+EXIT_CODE=0

@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-20",
+  "fileKey": "9W6mpPOw7FkKMU79zgVqHI",
+  "nodes": [
+    {
+      "node": "1:124",
+      "result": "MCP_QUOTA_BLOCKED",
+      "detail": "You've reached the Figma MCP tool call limit on the Starter plan. Upgrade your plan for more tool calls: https://www.figma.com/files/team/1569351036316253208/all-projects?upgrade=mcp_rate_limit_paywall Use the whoami tool for more plan details. Learn more: https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/",
+      "fallback": "Original Figma exports/specifications in baseline b41d63d; freshness unverified"
+    },
+    {
+      "node": "4:9",
+      "result": "MCP_QUOTA_BLOCKED",
+      "detail": "You've reached the Figma MCP tool call limit on the Starter plan. Upgrade your plan for more tool calls: https://www.figma.com/files/team/1569351036316253208/all-projects?upgrade=mcp_rate_limit_paywall Use the whoami tool for more plan details. Learn more: https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/",
+      "fallback": "Original Figma exports/specifications in baseline b41d63d; freshness unverified"
+    },
+    {
+      "node": "14:1975",
+      "result": "MCP_QUOTA_BLOCKED",
+      "detail": "You've reached the Figma MCP tool call limit on the Starter plan. Upgrade your plan for more tool calls: https://www.figma.com/files/team/1569351036316253208/all-projects?upgrade=mcp_rate_limit_paywall Use the whoami tool for more plan details. Learn more: https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/",
+      "fallback": "Original Figma exports/specifications in baseline b41d63d; freshness unverified"
+    },
+    {
+      "node": "14:987",
+      "result": "FRESH_CONTEXT_AND_SCREENSHOT_READ",
+      "detail": "TKA right panel layer 14:1882:334px; task icon layer14:1889:34px #fff0f2; original SVG17px",
+      "fallback": null
+    }
+  ]
+}
