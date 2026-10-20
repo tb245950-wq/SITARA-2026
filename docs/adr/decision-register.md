@@ -16,3 +16,7 @@ Keputusan ini adalah baseline baru; ADR perusahaan belum dibaca. Tidak mengubah 
 | IND-010 | Role/permission dan batas modul domain | OPEN — perlu FR | Sanctum tidak menetapkan authorization bisnis |
 
 Setiap perubahan dicatat dengan tanggal, konteks, opsi, keputusan, konsekuensi, sumber, dan persetujuan. Persetujuan Phase 1 tidak otomatis menyetujui seluruh opsi OPEN/PROPOSED atau aturan klinis.
+
+## Phase 1 technical decisions
+
+Lihat [IND-011](IND-011-foundation-scaffold.md) untuk keputusan implementasi yang berada dalam otorisasi foundation. IND-005 dan IND-006 diterapkan untuk development: ingress loopback dan pin versi/digest. IND-004 (cookie/Sanctum) serta IND-007 (API domain /api/v1) belum diimplementasikan atau dianggap disetujui. Keputusan OPEN berbasis domain tetap OPEN.

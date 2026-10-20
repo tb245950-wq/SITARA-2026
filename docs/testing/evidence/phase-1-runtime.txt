@@ -1,0 +1,29 @@
+UTC 2026-10-20T08:52:00.002247+00:00
+$ docker compose exec -T backend php artisan --version
+Laravel Framework 13.37.0
+EXIT_CODE=0
+$ docker compose exec -T backend php -v
+PHP 8.4.26 (cli) (built: Sep 24 2026 19:14:44) (NTS)
+Copyright (c) The PHP Group
+Built by https://github.com/docker-library/php
+Zend Engine v4.4.26, Copyright (c) Zend Technologies
+    with Zend OPcache v8.4.26, Copyright (c), by Zend Technologies
+EXIT_CODE=0
+$ docker compose exec -T frontend node --version
+v22.23.3
+EXIT_CODE=0
+$ docker compose exec -T postgres postgres --version
+postgres (PostgreSQL) 17.11
+EXIT_CODE=0
+$ docker compose exec -T redis redis-server --version
+Redis server v=7.4.11 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=40ff01a501d8e4b6
+EXIT_CODE=0
+$ docker compose exec -T nginx nginx -v
+nginx version: nginx/1.28.2
+EXIT_CODE=0
+SERVICE    STATUS                    PORTS
+backend    Up 48 seconds (healthy)   9000/tcp
+frontend   Up 55 seconds (healthy)   5173/tcp
+nginx      Up 42 seconds (healthy)   127.0.0.1:18080->8080/tcp
+postgres   Up 55 seconds (healthy)   5432/tcp
+redis      Up 55 seconds (healthy)   6379/tcp

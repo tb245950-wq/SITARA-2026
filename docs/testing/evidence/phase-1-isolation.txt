@@ -1,0 +1,8 @@
+$ /usr/bin/python3 infrastructure/docker/check-foundation.py
+PASS no Git remotes, .env ignored, no domain models/migrations, generated secrets absent from tracked/candidate files and Git history
+PASS backend: healthy, non-root uid=1000, ports restricted
+PASS frontend: healthy, non-root uid=1000, ports restricted
+PASS nginx: healthy, non-root uid=101, ports restricted
+PASS postgres: healthy, non-root uid=70, ports restricted
+PASS redis: healthy, non-root uid=999, ports restricted
+EXIT_CODE=0

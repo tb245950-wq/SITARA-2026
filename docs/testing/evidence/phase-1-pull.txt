@@ -1,0 +1,27 @@
+Image redis:7.4-alpine Pulling
+ Image postgres:17-alpine Pulling
+ Image postgres:17-alpine Pulled
+ 4eb14bae0e1d Pulling fs layer 0B
+ 16333ee0c00f Pulling fs layer 0B
+ 9928009b15c8 Pulling fs layer 0B
+ 1522f9c6f453 Pulling fs layer 0B
+ 83234986c742 Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ 7eb50503c2b0 Pulling fs layer 0B
+ 4f4fb700ef54 Already exists 0B
+ 54779914f171 Download complete 0B
+ 4eb14bae0e1d Download complete 0B
+ 9928009b15c8 Download complete 0B
+ 3beebc06c4ca Download complete 0B
+ 83234986c742 Download complete 0B
+ 7eb50503c2b0 Download complete 0B
+ 16333ee0c00f Download complete 0B
+ 16333ee0c00f Pull complete 0B
+ 83234986c742 Pull complete 0B
+ 7eb50503c2b0 Pull complete 0B
+ 1522f9c6f453 Download complete 0B
+ 1522f9c6f453 Pull complete 0B
+ 9928009b15c8 Pull complete 0B
+ 4f4fb700ef54 Pull complete 0B
+ 4eb14bae0e1d Pull complete 0B
+ Image redis:7.4-alpine Pulled

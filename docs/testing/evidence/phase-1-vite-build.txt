@@ -1,6 +1,4 @@
- Container sitara-independent-frontend-run-0236932d2d55 Creating 
- Container sitara-independent-frontend-run-0236932d2d55 Created 
-
+$ docker compose exec -T frontend npm run build
 > sitara-frontend@0.0.0 build
 > vue-tsc -b && vite build
 
@@ -13,4 +11,5 @@ dist/index.html                  0.39 kB │ gzip:  0.26 kB
 dist/assets/index-CtlNqZw_.css   0.15 kB │ gzip:  0.14 kB
 dist/assets/index-CWb4Rr6k.js   62.96 kB │ gzip: 24.90 kB
 
-✓ built in 552ms
+✓ built in 297ms
+EXIT_CODE=0

@@ -4,14 +4,15 @@ Status: PASS untuk dokumentasi stack yang diinstruksikan pengguna. Detail desain
 
 ```mermaid
 flowchart LR
-    Browser[Vue 3 + TypeScript SPA] --> Nginx[Nginx reverse proxy]
-    Nginx --> Static[SPA static assets]
-    Nginx --> API[Laravel REST API + Sanctum]
-    API --> PG[(PostgreSQL)]
-    API --> Redis[(Redis cache dan queue)]
-    Worker[Laravel queue worker] --> Redis
-    Worker --> PG
+    Browser[Browser loopback / SSH tunnel] --> Nginx[Nginx non-root :18080]
+    Nginx -->|SPA + HMR| Frontend[Vue 3 TS / Vite :5173]
+    Nginx -->|/api/* FastCGI| API[Laravel PHP-FPM :9000]
+    API --> PG[(PostgreSQL internal)]
+    API --> Redis[(Redis internal)]
 ```
+
+Diagram menunjukkan foundation Phase 1. Sanctum, worker dan modul domain adalah target fase berikutnya, belum diimplementasikan.
+
 
 Laravel adalah satu deployable aplikasi dengan batas modul internal. Infrastructure adapters menangani database, queue dan layanan eksternal. Controller memvalidasi request; layanan aplikasi mengorkestrasi use case; akses lintas modul melalui kontrak internal yang eksplisit. Pembagian modul bisnis baru ditetapkan setelah FR dan glossary dibaca. Tidak diasumsikan microservices, entitas klinis, atau kebijakan RBAC tertentu.
 
@@ -26,3 +27,15 @@ Sanctum untuk SPA same-origin dengan session cookie dan CSRF diusulkan; detail o
 Versi PHP/Laravel/Node/Vue/PostgreSQL/Redis/Nginx, image digest, dukungan kompatibilitas, extension PHP, serta dependency lockfiles harus diverifikasi saat Phase 1. Tidak ada dependency diinstal pada Phase 0.
 
 Struktur target mengikuti instruksi pengguna: backend/, frontend/, infrastructure/nginx/, infrastructure/docker/, docs/{requirements,architecture,database,adr,testing,reports}, .env.example, .gitignore, docker-compose.yml, docker-compose.production.yml dan README.md. Direktori kode dan Compose ditunda ke Phase 1.
+
+## Phase 1 implemented foundation (2026-10-20)
+
+Otorisasi Phase 1 diberikan pengguna dengan syarat acceptance harus diuji. Implementasi baru memakai Laravel 13 (composer.lock), PHP 8.4 FPM dengan pdo_pgsql/phpredis, Vue 3 + TS + Vite, Node 22, PostgreSQL 17, Redis 7.4 dan Nginx unprivileged 1.28. Base images dipin ke digest yang di-resolve pada build; npm/composer lockfiles diikutkan. Package repository publik digunakan hanya untuk dependency stack; tidak ada akses GitLab internal.
+
+Lima service foundation: backend, frontend, postgres, redis, nginx. Nginx loopback 18080 mengirim `/api/*` melalui FastCGI ke front controller Laravel dan `/` ke Vite termasuk WebSocket HMR. Ini development image dengan test dependencies, bukan image production. Source disalin ke image; rebuild diperlukan untuk perubahan kode. Tidak ada bind mount code/dependency host. Worker/scheduler belum berjalan karena belum ada job yang dibutuhkan foundation.
+
+Health API yang disetujui adalah `/api/health`, pengecualian foundation terhadap prefix `/api/v1` yang masih usulan domain. Pemeriksaan read-only SELECT 1 dan Redis PING memberi 200/503. CLI health backend menggunakan service check yang sama; health Nginx melewati HTTP API. Tidak ada schema/domain model atau auto migration. Redis dipakai konfigurasi cache/session/queue; auth, RBAC dan pengujian queue use case ditunda.
+
+CORS hanya origin development eksplisit GET/OPTIONS; credentials false. Error API generik JSON menyimpan status dan header seperti Allow, tanpa stack trace. Log Laravel JSON stderr. APP_DEBUG=false. Credentials development dibuat secara lokal, diabaikan Git dan Docker build context. Semua service memakai user non-root; hanya Nginx publish loopback. Detail evidence aktual dan keterbatasan ada di laporan Phase 1.
+
+Sanctum tetap target Phase 3 dan belum diinstal karena foundation tidak memiliki endpoint autentikasi. Implementasi cookie/auth harus diverifikasi dengan FR dan keputusan keamanan terkait. Tidak ada klaim verifikasi terhadap S04-FS-05 atau 37 FR canonical.

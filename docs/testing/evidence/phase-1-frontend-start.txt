@@ -1,0 +1,6 @@
+Container sitara-independent-frontend-1 Creating
+ Container sitara-independent-frontend-1 Created
+ Container sitara-independent-frontend-1 Starting
+ Container sitara-independent-frontend-1 Started
+ Container sitara-independent-frontend-1 Waiting
+ Container sitara-independent-frontend-1 Healthy

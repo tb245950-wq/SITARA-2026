@@ -1,0 +1,10 @@
+PASS image matches workspace: backend/app/Foundation/HealthCheck.php
+PASS image matches workspace: backend/app/Foundation/HealthReport.php
+PASS image matches workspace: backend/bootstrap/app.php
+PASS image matches workspace: backend/config/database.php
+PASS image matches workspace: backend/config/logging.php
+PASS image matches workspace: backend/phpunit.xml
+PASS image matches workspace: frontend/src/App.vue
+PASS image matches workspace: frontend/src/health.ts
+PASS image matches workspace: frontend/vite.config.ts
+PASS image matches workspace: frontend/package-lock.json

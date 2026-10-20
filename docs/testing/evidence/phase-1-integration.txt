@@ -1,0 +1,7 @@
+$ docker compose exec -T -e FOUNDATION_INTEGRATION=1 backend php artisan test --group=integration
+PASS  Tests\Feature\InfrastructureTest
+  ✓ real postgres redis and http health                                  0.19s
+
+  Tests:    1 passed (6 assertions)
+  Duration: 0.33s
+EXIT_CODE=0
