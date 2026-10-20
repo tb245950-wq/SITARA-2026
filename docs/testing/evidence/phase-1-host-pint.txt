@@ -1,0 +1,3 @@
+$ runuser -u sec0 -- vendor/bin/pint --test
+{"tool":"pint","result":"passed"}
+EXIT_CODE=0

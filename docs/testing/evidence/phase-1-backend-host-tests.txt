@@ -1,0 +1,19 @@
+$ runuser -u sec0 -- php artisan test --exclude-group=integration
+PASS  Tests\Unit\HealthReportTest
+  ✓ all dependencies must be healthy
+  ✓ partial or empty checks cannot claim readiness
+
+   PASS  Tests\Feature\HealthTest
+  ✓ health contract                                                      0.14s
+  ✓ dependency failure is 503 without driver details                     0.01s
+  ✓ redis failure is 503 even when database is healthy                   0.01s
+  ✓ unknown api path is json even without accept header                  0.01s
+  ✓ unexpected api error does not expose exception                       0.01s
+  ✓ method not allowed preserves allow header                            0.01s
+  ✓ cors allows configured origin                                        0.01s
+  ✓ cors does not allow unknown origin                                   0.01s
+  ✓ cors preflight is supported                                          0.01s
+
+  Tests:    11 passed (53 assertions)
+  Duration: 0.34s
+EXIT_CODE=0
