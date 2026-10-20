@@ -1,34 +1,34 @@
 CREATED disposable: sitara_p3_c0315491d5c9
-INFO  Preparing database.  
+INFO  Preparing database.
 
   Creating migration table ...................................... 16.04ms DONE
 
-   INFO  Running migrations.  
+   INFO  Running migrations.
 
   2026_10_20_000001_create_failed_jobs_table .................... 12.42ms DONE
-INFO  Running migrations.  
+INFO  Running migrations.
 
   2026_10_20_000002_create_auth_foundation ...................... 23.72ms DONE
 INFO  Nothing to migrate.
-[30;42;1m PASS [39;49;22m[39m Tests\Feature\AuthenticationTest[39m
-  [32;1m✓[39;22m[90m [39m[90mlogin regenerates session and hides sensitive fields[39m[90m                [39m [90m0.25s[39m  
-  [32;1m✓[39;22m[90m [39m[90mwrong password and unknown user have identical errors[39m[90m               [39m [90m0.46s[39m  
-  [32;1m✓[39;22m[90m [39m[90mlogin is throttled even when identifiers change[39m[90m                     [39m [90m1.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mcsrf is required even with same origin metadata[39m[90m                     [39m [90m0.06s[39m  
-  [32;1m✓[39;22m[90m [39m[90munauthenticated and default deny and explicit permission[39m[90m            [39m [90m0.07s[39m  
-  [32;1m✓[39;22m[90m [39m[90mlogout invalidates session and rotates csrf[39m[90m                         [39m [90m0.06s[39m  
-  [32;1m✓[39;22m[90m [39m[90mno registration or bearer token authentication[39m[90m                      [39m [90m0.05s[39m  
-  [32;1m✓[39;22m[90m [39m[90minvalid input is audited and client cannot assign permissions[39m[90m       [39m [90m0.07s[39m  
-  [32;1m✓[39;22m[90m [39m[90mdraft retention removes only expired events[39m[90m                         [39m [90m0.09s[39m  
-  [32;1m✓[39;22m[90m [39m[90mcors cookie and proxy configuration[39m[90m                                 [39m [90m0.04s[39m  
+ PASS  Tests\Feature\AuthenticationTest
+  ✓ login regenerates session and hides sensitive fields                 0.25s
+  ✓ wrong password and unknown user have identical errors                0.46s
+  ✓ login is throttled even when identifiers change                      1.09s
+  ✓ csrf is required even with same origin metadata                      0.06s
+  ✓ unauthenticated and default deny and explicit permission             0.07s
+  ✓ logout invalidates session and rotates csrf                          0.06s
+  ✓ no registration or bearer token authentication                       0.05s
+  ✓ invalid input is audited and client cannot assign permissions        0.07s
+  ✓ draft retention removes only expired events                          0.09s
+  ✓ cors cookie and proxy configuration                                  0.04s
 
-  [90mTests:[39m    [32;1m10 passed[39;22m[90m (57 assertions)[39m
-  [90mDuration:[39m [39m2.42s[39m
-INFO  Rolling back migrations.  
+  Tests:    10 passed (57 assertions)
+  Duration: 2.42s
+INFO  Rolling back migrations.
 
   2026_10_20_000002_create_auth_foundation ...................... 24.20ms DONE
 PASS disposable rollback preserved Phase 2 tables
-INFO  Running migrations.  
+INFO  Running migrations.
 
   2026_10_20_000002_create_auth_foundation ...................... 24.57ms DONE
 Synthetic fixture created; no credential output.

@@ -1,3 +1,2 @@
-$ git diff --check
-
+$ git diff 5812da2 --check
 EXIT_CODE=0

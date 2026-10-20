@@ -51,6 +51,6 @@ Masalah yang ditemukan dan diperbaiki: ownership dependency/formatting pada bind
 
 Interactive browser E2E/manual UAT, audit assistive technology, canonical identity/onboarding/recovery dan clinical role matrix **NOT VERIFIED**. Styling dan semantics aksesibilitas dasar tersedia; bukan klaim sertifikasi aksesibilitas. Production/TLS/public deployment, DB runtime/migrator least privilege (bootstrap local masih superuser), audit retention final serta off-host backup tetap keputusan sebelum staging. Tidak ada token issuance, role administration atau fitur domain yang diimplementasikan.
 
-Tidak ada blocker dalam scope foundation yang tersisa. **0 dari 37 FR dipromosikan; seluruhnya NOT VERIFIED.** Commit hanya lokal, tanpa push/remote. Hash commit yang memuat laporan tersedia melalui git log; file tidak menanamkan hash dirinya sendiri.
+Tidak ada blocker dalam scope foundation yang tersisa. **0 dari 37 FR dipromosikan; seluruhnya NOT VERIFIED.** Commit hanya lokal, tanpa push/remote. Commit implementasi: `0bd7da5` (feat: implement Phase 3 Sanctum SPA auth and security foundation). Commit penutup memuat normalisasi ANSI/whitespace pada evidence serta metadata penutupan; hash tersedia melalui git log. Normalisasi tidak mengubah hasil test.
 
 Pekerjaan berhenti pada Phase 3. **Persetujuan pengguna terpisah diperlukan sebelum Phase 4.**
