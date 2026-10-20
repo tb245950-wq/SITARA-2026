@@ -111,6 +111,8 @@ Status **PARTIAL/BLOCKED**: Notion berhasil dibaca, tepat 37 FR unik dan detailn
 
 ## Dokumen
 
+- [Phase 4B decision package — REVIEW READY, implementation NO-GO](docs/reviews/phase-4b-decision-package.md)
+- [Figma reference audit — BLOCKED pending source access/exports](docs/frontend/figma-screen-inventory.md)
 - [Laporan Phase 4](docs/reports/independent-phase-4.md)
 - [Laporan Phase 3](docs/reports/independent-phase-3.md)
 - [Laporan Phase 2](docs/reports/independent-phase-2.md)

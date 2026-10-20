@@ -26,3 +26,9 @@
 Constraint tests for one RM, mandatory fields, foreign-key/cardinality, unique/check validation and race behavior must target the **approved** physical dictionary. No test should make an assumed constraint seem approved merely because it passes. Positive access tests require the approved action/record matrix; negative deny tests alone cannot establish allowed clinical access. Retention tests must use approved policy values, never reuse the security-audit draft duration.
 
 Review exit: resolve source conflicts relevant to selected scope, attach exact field/access/transition/identifier decisions, finalize expected outcomes for each case, record reviewer approval of ERD/dictionary, and only then implement tests and product code. A source-supported planned case is not implementation evidence and changes no canonical status.
+
+## Phase 4B decision dependency review
+
+[DP-01–08](../reviews/phase-4b-decision-package.md) do not change these 18 cases into executed tests. PI-04/05/06/16 require approved matching/issuance/concurrency choices; PI-03/07/08/14/15 require the field/consent/variant matrix; PI-10/11/12/13 require approved action/object/field/disclosure rules and audit contract. PI-17 remains future clinical migration testing only after explicit authorization. The existing reviewed **technical** framework/auth disposable rehearsal is separate from PI-17 and may be used for foundation regression without clinical schema.
+
+For PI-04, verify the no-auto-merge boundary; do not invent positive merge/unmerge behavior, because no approved operation exists. For PI-05, exact values or no search result do not establish a patient match/new identity on their own. For PI-15, privacy-owner decisions are not replaced by a generic checkbox or a reused 90-day audit duration. Fresh Phase 1–3 regression evidence in this review is not execution evidence for PI-01–18 or visual Figma matching.

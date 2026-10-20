@@ -1,0 +1,47 @@
+$ /usr/bin/python3 infrastructure/database/manage.py rehearse
+CREATED disposable: sitara_p2_6a2526790748_migration
+
+   INFO  Preparing database.
+
+  Creating migration table ...................................... 17.36ms DONE
+
+   INFO  Running migrations.
+
+  2026_10_20_000001_create_failed_jobs_table .................... 17.12ms DONE
+
+
+
+   INFO  Nothing to migrate.
+
+
+PASS migration idempotency
+
+   PASS  Tests\Feature\DatabaseIntegrityTest
+  ✓ failed jobs keys not null uniqueness and timestamp default           0.19s
+  ✓ foreign key restrict and transaction rollback on temporary foundati… 0.05s
+  ✓ connection uses utc and preserves timestamp instant                  0.03s
+
+  Tests:    3 passed (16 assertions)
+  Duration: 0.41s
+
+
+
+   INFO  Rolling back migrations.
+
+  2026_10_20_000001_create_failed_jobs_table .................... 19.11ms DONE
+
+
+PASS disposable rollback: failed_jobs removed, migration repository retained empty
+
+   INFO  Running migrations.
+
+  2026_10_20_000001_create_failed_jobs_table .................... 25.36ms DONE
+
+
+BACKUP: .backups/sitara_p2_6a2526790748_migration-20261020T130230Z-23d3e8e4.dump sha256=1686055822083d452469192dc234c87a28c51cdd443dafbde2fd68400c425046 mode=0600
+CREATED disposable: sitara_p2_3712ee0fee7a_restore
+RESTORED into new disposable: sitara_p2_3712ee0fee7a_restore
+PASS synthetic backup/restore: exact rows, columns, indexes, constraints, sequences; sequence insert valid
+Snapshot SHA256: bf10ad092dc6b1c2a7a24ff73f8d49e5dd8f0aff7b3a1d22722afec488b60c12
+Disposable databases retained (no automatic drop): sitara_p2_6a2526790748_migration sitara_p2_3712ee0fee7a_restore
+EXIT_CODE=0

@@ -83,3 +83,9 @@ Retention periods, correction/deletion rules, file export/download, backup copie
 [Planned test cases](../testing/patient-identity-intake-cases.md) link each expectation to requirement/decision and mark blocked assertions. Review this document, ERD, dictionary, field/identifier policy and access matrix as one revision. Reviewer/authority identities must be explicitly supplied; Notion work-item role metadata is not a sign-off on this independent draft.
 
 Current result: **source recovery complete; bounded design PARTIAL; implementation BLOCKED**. No migration, model, patient API, frontend module or data write is made. The [open decision packet](../requirements/open-decisions.md) is prepared locally and has not been sent to any stakeholder. Phase 5 requires separate authorization.
+
+## Phase 4B review-only addendum
+
+The [decision package](../reviews/phase-4b-decision-package.md) reviews matching scenarios (DP-01), field/consent policy (DP-02), patient action/object access (DP-03), privacy (DP-04), physical-model alternatives (DP-05), state/audit/idempotency (DP-06), source reconciliation (DP-07) and implementation authorization (DP-08). These are PROPOSED/NEEDS APPROVAL or BLOCKED, not accepted policy. Manual merge/unmerge are not established operations in the recovered FR and are excluded from the proposed baseline pending a separate approved requirement. Five inherited blocker groups remain open; zero are newly resolved by document review. User authorization is REVIEW ONLY, not Phase 4C approval.
+
+Figma is an intended visual reference but [access remains blocked](../frontend/figma-screen-inventory.md). No screen can define a patient field, uniqueness key, consent rule or clinical permission. Current conceptual relationships and unspecified physical constraints remain unchanged; the package supplies alternatives and consequences for review rather than selecting them silently.

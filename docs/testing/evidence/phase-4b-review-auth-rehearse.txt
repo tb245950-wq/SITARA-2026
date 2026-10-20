@@ -1,0 +1,43 @@
+$ /usr/bin/python3 infrastructure/database/phase3.py rehearse
+Reviewed auth migration SHA256: 8068827e07f743552cbfb42c5f2a1734934113a83dd1fffa79e0ba81f47d9066
+CREATED disposable: sitara_p3_96fa1aab32cf
+INFO  Preparing database.
+
+  Creating migration table ...................................... 14.51ms DONE
+
+   INFO  Running migrations.
+
+  2026_10_20_000001_create_failed_jobs_table .................... 14.70ms DONE
+INFO  Running migrations.
+
+  2026_10_20_000002_create_auth_foundation ...................... 25.75ms DONE
+INFO  Nothing to migrate.
+{"message":"SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation \"security_audit_events\" does not exist\nLINE 1: insert into \"security_audit_events\" (\"event\", \"actor_id\", \"c...\n                    ^ (Connection: pgsql, Host: postgres, Port: 5432, Database: sitara_p3_96fa1aab32cf, SQL: insert into \"security_audit_events\" (\"event\", \"actor_id\", \"created_at\") values (login_success, 10, 2026-10-20 13:02:06))","context":{"exception":{"class":"Illuminate\\Database\\QueryException","message":"SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation \"security_audit_events\" does not exist\nLINE 1: insert into \"security_audit_events\" (\"event\", \"actor_id\", \"c...\n                    ^ (Connection: pgsql, Host: postgres, Port: 5432, Database: sitara_p3_96fa1aab32cf, SQL: insert into \"security_audit_events\" (\"event\", \"actor_id\", \"created_at\") values (login_success, 10, 2026-10-20 13:02:06))","code":42,"file":"/app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864","previous":{"class":"PDOException","message":"SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation \"security_audit_events\" does not exist\nLINE 1: insert into \"security_audit_events\" (\"event\", \"actor_id\", \"c...\n                    ^","code":42,"file":"/app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:608"}}},"level":400,"level_name":"ERROR","channel":"csrf-testing","datetime":"2026-10-20T13:02:06.749846+00:00","extra":{}}
+
+   PASS  Tests\Feature\AuthenticationTest
+  ✓ login regenerates session and hides sensitive fields                 0.26s
+  ✓ wrong password and unknown user have identical errors                0.47s
+  ✓ login is throttled even when identifiers change                      1.16s
+  ✓ csrf is required even with same origin metadata                      0.10s
+  ✓ unauthenticated and default deny and explicit permission             0.08s
+  ✓ logout invalidates session and rotates csrf                          0.06s
+  ✓ no registration or bearer token authentication                       0.04s
+  ✓ invalid input is audited and client cannot assign permissions        0.07s
+  ✓ draft retention removes only expired events                          0.09s
+  ✓ audit failure does not leave an authenticated session                0.05s
+  ✓ cors cookie and proxy configuration                                  0.04s
+
+  Tests:    11 passed (61 assertions)
+  Duration: 2.58s
+INFO  Rolling back migrations.
+
+  2026_10_20_000002_create_auth_foundation ...................... 23.37ms DONE
+PASS disposable rollback preserved Phase 2 tables
+INFO  Running migrations.
+
+  2026_10_20_000002_create_auth_foundation ...................... 28.35ms DONE
+Synthetic fixture created; no credential output.
+PASS real HTTP: Sanctum cookie, CSRF 419, Redis session rotation/replay invalidation, 401/403, throttling, audit
+Stopped disposable HTTP container: sitara-p3-http-b122d864
+Disposable retained: sitara_p3_96fa1aab32cf
+EXIT_CODE=0

@@ -1,0 +1,53 @@
+{
+  "checked_date": "2026-10-20",
+  "baseline_commit": "85b0da6",
+  "design_url": "https://www.figma.com/design/9W6mpPOw7FkKMU79zgVqHI/Jogja-Medical-Center?node-id=0-1",
+  "file_key_from_user_url": "9W6mpPOw7FkKMU79zgVqHI",
+  "node_locator_from_user_url": "0:1",
+  "figma_reader_tools_exposed": [],
+  "plugin_discovery": {
+    "figma_installed": true,
+    "figma_status": "ENABLED",
+    "file_access_verified": false,
+    "reader_connection_verified": false
+  },
+  "web_attempts": [
+    {
+      "url": "https://www.figma.com/design/9W6mpPOw7FkKMU79zgVqHI/Jogja-Medical-Center?node-id=0-1",
+      "result": "URL is not accessible via this tool."
+    },
+    {
+      "url": "https://www.figma.com/design/9W6mpPOw7FkKMU79zgVqHI/Jogja-Medical-Center",
+      "result": "URL is not accessible via this tool."
+    }
+  ],
+  "local_export_search": {
+    "workspace": "/home/sec0/SITARA-BACKUP",
+    "excluded": [
+      ".git",
+      "node_modules",
+      "vendor",
+      ".aws",
+      ".backups",
+      ".env*"
+    ],
+    "extensions": [
+      "fig",
+      "svg",
+      "png",
+      "jpg",
+      "jpeg",
+      "webp",
+      "pdf",
+      "zip"
+    ],
+    "matching_assets_found": 0,
+    "figma_document_metadata_found": 0
+  },
+  "verified_frame_count": 0,
+  "total_frame_count": null,
+  "design_tokens_verified": false,
+  "screenshot_comparison": "NOT EXECUTED: no source images",
+  "status": "BLOCKED",
+  "canonical_or_design_writes": false
+}

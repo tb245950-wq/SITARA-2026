@@ -46,3 +46,9 @@ Required responses for this design: (1) O-ADM-01 match/re-register and RM decisi
 | No blocking requirement conflict | NOT SATISFIED — decisions/gate gaps above remain; broader source drift explicitly unresolved |
 
 **Implementation gate CLOSED.** No patient migrations/models/APIs/frontend, DB operations, real-data processing or Phase 5. Phase 4 overall PARTIAL/BLOCKED. Continue only after the missing decisions and review are recorded plus user approval for the resulting scope; a generic request to proceed does not supply absent clinical policy.
+
+## Phase 4B review-only disposition
+
+[Decision package](../reviews/phase-4b-decision-package.md) is **REVIEW READY**, with five inherited gate groups OPEN and zero newly RESOLVED. DP-01–08 provide alternatives, recommended options, authority/evidence requirements and DB/API/frontend/test consequences. O-ADM-02/O-ADM-08 remain already-resolved source facts; this review creates no new canonical resolution or approval. No clinical migration or Phase 4C/5 implementation occurs. Existing technical-only disposable regression may run without introducing domain schema.
+
+Separate [Figma audit](../frontend/figma-screen-inventory.md) is BLOCKED on source access; an installed connector alone did not expose callable readers. Visual exports/access are needed before actual frame/token inventory and comparison; patient policies cannot be inferred from design frames. No stakeholder request is sent by these documents.

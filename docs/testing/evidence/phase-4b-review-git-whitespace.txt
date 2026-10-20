@@ -1,0 +1,3 @@
+$ git diff 85b0da6 --check
+
+EXIT_CODE=0

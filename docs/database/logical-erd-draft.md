@@ -77,3 +77,9 @@ Flowchart intentionally avoids inventing ER cardinality symbols where canonical 
 | Audit event / domain audit candidate | Sensitive action/access must have actor/time/object/action/result/reason | Source contract supported; physical schema and retention approval OPEN; current security_audit_events is only technical subset | R01.3, D-006; O-MGT-02 |
 
 All candidate names above are present in the recovered flow addendum. A name in that addendum does not authorize a migration, select all suggested fields, or settle cardinality. No service/scheduling/clinical data tables are added to this Phase 4 diagram or database. See [bounded design](../design/patient-identity-intake.md), [dictionary](data-dictionary-draft.md), [source snapshot](../requirements/sources/flows.md) and [gate review](../requirements/open-decisions.md).
+
+## Phase 4B technical review disposition
+
+[DP-05/06 review](../reviews/phase-4b-decision-package.md) compares surrogate key types, explicit Guardian relationship vs premature single-guardian FK, pending RM row vs separate issuance representation, reviewed link/provenance vs overwriting intake, per-relation restrict/null/cascade choices, race protection and domain audit separation. **No option has been approved or installed.** Cardinality, target FKs, nullability and index choices remain OPEN exactly as marked above. A suggested relationship table is not approval of a many-to-many clinical cardinality or legal guardian rule. The package recommends avoiding blanket destructive cascade and preserving provenance, with final constraints/lifecycle dependent on R02.1/2/3, R04.2, R01.3 and responsible-owner review.
+
+This addendum documents technical review analysis only. It does not change the diagram into a reviewed/accepted physical schema, authorize a clinical migration, grant access or resolve an inherited blocker.

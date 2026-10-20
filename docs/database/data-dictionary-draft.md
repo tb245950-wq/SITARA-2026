@@ -64,3 +64,18 @@ Table/attribute labels here are semantic concepts for review. **All physical nam
 | Domain audit context | Sensitive actor/time/object/action/result/reason, not a free-form patient-data dump | Contract supported; actual event names/IDs/diff rules/retention not yet reviewed | Security/access metadata; minimize patient content | R01.3, D-006; O-MGT-02 |
 
 No NIK/national ID, sex/gender enum, household key, patient email requirement, unique telephone, child/adult cutoff, automatic duplicate score, RM-number pattern or retention period is added. No field in an original form is automatically consented, mandatory, globally unique or licensed for full reproduction. Each actual column/constraint will require a reviewed dictionary revision plus the Phase 4C gate; existing technical database conventions alone do not decide clinical semantics. See [design](../design/patient-identity-intake.md) and [open decisions](../requirements/open-decisions.md).
+
+## Phase 4B field and constraint review
+
+The [decision package](../reviews/phase-4b-decision-package.md) classifies every reviewed information group by **CONFIRMED BY FR / PROPOSED / NEEDS APPROVAL / BLOCKED**, separating source-described presence from mandatory/optional/conditional collection. No new final clinical NOT NULL/UNIQUE/FK/default/index/retention value is introduced here.
+
+| Dictionary concern | Review decision / status | Consistency requirement before future physical revision |
+|---|---|---|
+| Matching keys / operational RM | DP-01/05 NEEDS APPROVAL; R02.2/3, O-ADM-01 | Keep technical ID distinct; no phone/name/DOB uniqueness or automatic RM generator; choose pending/issuance/unique scope explicitly |
+| Variant/channel field requiredness | DP-02 NEEDS APPROVAL; R04.3/R02.4, O-ADM-07 | Source information groups do not become universal mandatory columns; define nullability/format only after approved field policy |
+| Guardian relationship | DP-02/05 NEEDS APPROVAL; R02.1 | No guardian count, type enum, primary uniqueness or legal consent authority inferred from candidate names |
+| Foreign keys / deletes / indexes | DP-04/05 PROPOSED; R02.1/2/3, R01.3 | Review target types, orphan/retention semantics and allowed query scope; no blanket cascade or sensitive full-text indexing |
+| Access and disclosure | DP-03 NEEDS APPROVAL; R01.2/R03.1/R07.3 | No schema field implies a clinical permission; actor/action/object/field matrix required |
+| Audit and retention | DP-04/06 NEEDS APPROVAL; R01.3/R15.3 | Domain audit needs reviewed richer context; existing technical audit remains unchanged; no transfer of its draft duration to patient data |
+
+Merge/unmerge fields, survivor IDs and destructive relinking are not added: recovered requirements establish no-auto-merge/manual review, not an approved merge/unmerge feature. Any such expansion requires its own requirement/authority and preservation/undo contract before dictionary changes.

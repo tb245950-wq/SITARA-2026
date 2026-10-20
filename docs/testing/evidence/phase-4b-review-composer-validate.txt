@@ -1,0 +1,3 @@
+$ docker compose exec -T backend composer validate --strict
+./composer.json is valid
+EXIT_CODE=0
