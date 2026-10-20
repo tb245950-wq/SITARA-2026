@@ -1,0 +1,8 @@
+PASS workspace matches tested image: backend/app/Console/Commands/MigrateFoundation.php
+PASS workspace matches tested image: backend/bin/database-audit.php
+PASS workspace matches tested image: backend/config/database.php
+PASS workspace matches tested image: backend/database/framework-migrations.json
+PASS workspace matches tested image: backend/database/migrations/framework/2026_10_20_000001_create_failed_jobs_table.php
+PASS workspace matches tested image: backend/tests/Feature/DatabaseIntegrityTest.php
+PASS workspace matches tested image: backend/tests/Feature/FoundationMigrationGuardTest.php
+PASS workspace matches tested image: backend/tests/Feature/InfrastructureTest.php

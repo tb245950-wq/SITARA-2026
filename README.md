@@ -1,6 +1,6 @@
 # SITARA — Independent Project Foundation
 
-Laravel REST API + Vue 3/TypeScript/Vite, PostgreSQL, Redis, Nginx, Docker Compose. Development independen, Git lokal tanpa remote. Seluruh target 37 FR tetap NOT VERIFIED. Tidak ada fitur atau data klinis, model domain, ataupun migration pada foundation ini.
+Laravel REST API + Vue 3/TypeScript/Vite, PostgreSQL, Redis, Nginx, Docker Compose. Development independen, Git lokal tanpa remote. Seluruh target 37 FR tetap NOT VERIFIED. Tidak ada fitur/data klinis atau model domain. Phase 2 menyediakan hanya migration framework failed_jobs dan repository migrations Laravel.
 
 ## Prasyarat
 
@@ -40,7 +40,7 @@ CORS hanya GET/OPTIONS dan origin development eksplisit, tanpa credentialed auth
 ## Pengujian dan build
 
 ```sh
-docker compose exec -T backend php artisan test --exclude-group=integration
+docker compose exec -T backend php artisan test --exclude-group=integration --exclude-group=database
 docker compose exec -T -e FOUNDATION_INTEGRATION=1 backend php artisan test --group=integration
 docker compose exec -T frontend npm test
 docker compose exec -T frontend npm run build
@@ -51,9 +51,30 @@ docker compose exec -T backend vendor/bin/pint --test
 docker compose exec -T nginx nginx -t
 ```
 
-Unit/feature tests memalsukan dependency untuk menguji 200/503, sanitasi error dan CORS. Integration test menggunakan dependency Compose sesungguhnya dan memeriksa tidak ada tabel public. Smoke menguji HTTP Nginx ke API dan SPA/module Vite. Build mencakup pemeriksaan TypeScript. Belum ada browser E2E/UAT klinis.
+Unit/feature tests memalsukan dependency untuk menguji 200/503, sanitasi error dan CORS. Integration test menggunakan dependency Compose sesungguhnya dan memeriksa public schema hanya kosong (sebelum Phase 2) atau berisi dua tabel framework yang disetujui. Smoke menguji HTTP Nginx ke API dan SPA/module Vite. Build mencakup pemeriksaan TypeScript. Belum ada browser E2E/UAT klinis.
 
 Untuk menjalankan seluruh check di atas dan menyimpan exit code/output ke `docs/testing/evidence/`, gunakan `python3 infrastructure/docker/verify.py`. Jangan commit output yang mengandung secret.
+
+## Phase 2 — database foundation
+
+Baca [conventions](docs/architecture/database-conventions.md), [ADR database](docs/adr/IND-012-database-foundation.md), dan [prosedur lengkap](docs/database/development-operations.md).
+
+```sh
+python3 infrastructure/database/manage.py audit
+python3 infrastructure/database/manage.py rehearse
+# Hanya satu kali pada sitara_dev yang benar-benar kosong:
+python3 infrastructure/database/manage.py migrate-dev
+python3 infrastructure/database/manage.py backup-dev
+# Gunakan path archive yang dicetak perintah backup:
+python3 infrastructure/database/manage.py restore-disposable --archive .backups/NAMA_DARI_OUTPUT.dump
+python3 infrastructure/docker/verify.py --phase phase-2
+```
+
+Database development workspace ini sudah menjalani migration framework Phase 2. Jangan menjalankan migrate-dev lagi pada database tersebut: guard akan menolak database nonempty. Dari kondisi baru, API health tetap bekerja sebelum migration; jalankan rehearsal dan guarded migration hanya bila setup foundation database diperlukan.
+
+Rehearse membuat database disposable baru (tidak menghapus/menggunakan ulang database yang sudah ada), menjalankan tiga integrity tests, rollback/remigrate, dan backup/restore data sintetis. Archive mode0600 di .backups diabaikan Git/Docker context. Restore selalu ke database baru, bukan menimpa development. Disposable database/archives dipertahankan untuk evidence, tanpa cleanup otomatis. Tidak ada volume yang dihapus.
+
+`foundation:migrate` memerlukan APP_ENV=local, driver pgsql, host postgres dan nama sitara_dev. Default PostgreSQL koneksi UTC; role bootstrap development masih superuser, belum konfigurasi production least privilege. Queue failed_jobs adalah metadata framework, bukan fitur notifikasi atau workflow klinis; worker belum ditambahkan.
 
 ## Operasi lokal dan troubleshooting
 
@@ -65,10 +86,11 @@ docker compose stop
 
 `stop` mempertahankan data. Jangan memakai `down -v`, prune, reset database, atau menghapus volume. Bila dependency unhealthy, periksa service/log project ini dan konfigurasi lokal tanpa menampilkan password. Jangan mengubah volume aplikasi lain. Bila build dependency gagal, periksa akses registry publik; jangan menghubungkan GitLab internal. Jangan mempublikasikan output `docker compose config` lengkap karena dapat memuat secret; gunakan `--quiet`.
 
-`docker-compose.yml` hanya development. Konfigurasi production/staging dan public deployment belum disiapkan atau diizinkan. Tidak ada perintah migration dalam setup. Jangan memulai Phase 2 tanpa persetujuan.
+`docker-compose.yml` hanya development. Konfigurasi production/staging dan public deployment belum disiapkan atau diizinkan. Setup aplikasi tidak menjalankan migration otomatis; migration framework memakai prosedur Phase 2 berikut. Phase 2 telah diotorisasi; Phase 3 belum dimulai dan memerlukan persetujuan berikutnya.
 
 ## Dokumen
 
+- [Laporan Phase 2](docs/reports/independent-phase-2.md)
 - [Laporan Phase 1](docs/reports/independent-phase-1.md)
 - [Architecture](docs/architecture/independent-baseline.md)
 - [ADR](docs/adr/decision-register.md)

@@ -1,0 +1,89 @@
+Image sitara-independent-backend Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 556B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from backend.Dockerfile
+#2 transferring dockerfile: 1.21kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/php:8.4-fpm-alpine@sha256:78cd8de9970a9cd6ff4d98860a94eb5bf37dd2d5776b4785562dbfad01c29d5a
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/composer:2@sha256:af98f42dfff7c68ba8d53c2164fd9fde1087b7d449514baa38c418b1f6bc4bac
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 223B done
+#5 DONE 0.0s
+
+#6 [stage-1  1/12] FROM docker.io/library/php:8.4-fpm-alpine@sha256:78cd8de9970a9cd6ff4d98860a94eb5bf37dd2d5776b4785562dbfad01c29d5a
+#6 resolve docker.io/library/php:8.4-fpm-alpine@sha256:78cd8de9970a9cd6ff4d98860a94eb5bf37dd2d5776b4785562dbfad01c29d5a 0.0s done
+#6 DONE 0.0s
+
+#7 [composer 1/1] FROM docker.io/library/composer:2@sha256:af98f42dfff7c68ba8d53c2164fd9fde1087b7d449514baa38c418b1f6bc4bac
+#7 resolve docker.io/library/composer:2@sha256:af98f42dfff7c68ba8d53c2164fd9fde1087b7d449514baa38c418b1f6bc4bac 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 11.19kB 0.1s done
+#8 DONE 0.1s
+
+#9 [stage-1  9/12] COPY --chown=sitara:sitara backend/composer.json backend/composer.lock ./
+#9 CACHED
+
+#10 [stage-1  5/12] WORKDIR /app
+#10 CACHED
+
+#11 [stage-1  8/12] COPY infrastructure/docker/php-fpm.conf /usr/local/etc/php-fpm.d/zz-sitara.conf
+#11 CACHED
+
+#12 [stage-1  6/12] RUN chown sitara:sitara /app
+#12 CACHED
+
+#13 [stage-1  3/12] COPY --from=composer /usr/bin/composer /usr/local/bin/composer
+#13 CACHED
+
+#14 [stage-1  7/12] COPY infrastructure/docker/php.ini /usr/local/etc/php/conf.d/sitara.ini
+#14 CACHED
+
+#15 [stage-1  2/12] RUN apk add --no-cache libpq libzip oniguruma     && apk add --no-cache --virtual .build-deps autoconf 		dpkg-dev dpkg 		file 		g++ 		gcc 		libc-dev 		make 		pkgconf 		re2c libpq-dev libzip-dev oniguruma-dev linux-headers     && docker-php-ext-install pdo_pgsql mbstring zip pcntl     && pecl install redis-6.3.0     && docker-php-ext-enable redis     && apk del .build-deps
+#15 CACHED
+
+#16 [stage-1  4/12] RUN addgroup -g 1000 sitara && adduser -D -u 1000 -G sitara sitara
+#16 CACHED
+
+#17 [stage-1 10/12] RUN composer install --no-interaction --prefer-dist --no-progress --no-scripts --no-autoloader
+#17 CACHED
+
+#18 [stage-1 11/12] COPY --chown=sitara:sitara backend/ /app/
+#18 DONE 0.1s
+
+#19 [stage-1 12/12] RUN touch .env && composer dump-autoload --optimize --no-interaction
+#19 0.361 Generating optimized autoload files
+#19 2.145 > Illuminate\Foundation\ComposerScripts::postAutoloadDump
+#19 2.169 > @php artisan package:discover --ansi
+#19 2.398
+#19 2.398    INFO  Discovering packages.
+#19 2.398
+#19 2.401   nesbot/carbon ......................................................... DONE
+#19 2.403   nunomaduro/collision .................................................. DONE
+#19 2.404   nunomaduro/termwind ................................................... DONE
+#19 2.404
+#19 2.413 Generated optimized autoload files containing 5954 classes
+#19 DONE 2.5s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 1.2s done
+#20 exporting manifest sha256:143fe7208c5fc72dcf2510f8412985e021eb7638b3e1b6845008b2afb709770d 0.0s done
+#20 exporting config sha256:e5940102b32ed69db4c09c14a8bcd539083c40b3a980b165ad7928218c3a9a91 0.0s done
+#20 exporting attestation manifest sha256:396a8d576f56edab5c9912a55d5c26342ea327c68292848165f3ef4f7d2c8f8d 0.0s done
+#20 exporting manifest list sha256:e46e455a8c53cece4d961f6a0dde0c225f70b72318d47d725a49956254537bf9 0.0s done
+#20 naming to docker.io/library/sitara-independent-backend:latest done
+#20 unpacking to docker.io/library/sitara-independent-backend:latest 0.1s done
+#20 DONE 1.5s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.0s
+ Image sitara-independent-backend Built

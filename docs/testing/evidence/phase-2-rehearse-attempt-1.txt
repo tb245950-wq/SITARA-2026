@@ -1,0 +1,15 @@
+$ python3 infrastructure/database/manage.py rehearse
+CREATED disposable: sitara_p2_61862764c5a8_migration
+FAIL: Command failed (1): ['docker', 'compose', 'exec', '-T', 'postgres', 'sh', '-eu', '-c', 'sitara_tool=$1; sitara_database=$2; shift 2; exec "$sitara_tool" -U "$POSTGRES_USER" -d "$sitara_database" "$@"', 'sitara-pg', 'psql', 'sitara_p2_61862764c5a8_migration', '-X', '-v', 'ON_ERROR_STOP=1', '-Atq', '-c', 'SELECT row_to_json(t) FROM failed_jobs_id_seq t']
+ERROR:  relation "failed_jobs_id_seq" does not have a composite type
+
+
+
+   INFO  Preparing database.
+
+  Creating migration table ...................................... 17.59ms DONE
+
+   INFO  Running migrations.
+
+  2026_10_20_000001_create_failed_jobs_table .................... 17.70ms DONE
+EXIT_CODE=1

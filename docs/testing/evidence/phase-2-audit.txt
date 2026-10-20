@@ -1,0 +1,30 @@
+$ python3 infrastructure/database/manage.py audit
+{
+  "postgres": {
+    "database": "sitara_dev",
+    "role": "sitara_dev",
+    "timezone": "UTC",
+    "encoding": "UTF8",
+    "version": "17.11",
+    "superuser": true,
+    "tables": []
+  },
+  "laravel": {
+    "environment": "local",
+    "driver": "pgsql",
+    "host": "postgres",
+    "configured_database": "sitara_dev",
+    "actual": {
+      "database": "sitara_dev",
+      "role": "sitara_dev",
+      "timezone": "UTC",
+      "encoding": "UTF8"
+    },
+    "cache": "redis",
+    "session": "redis",
+    "queue": "redis",
+    "failed_queue": "database-uuids",
+    "tables": []
+  }
+}
+EXIT_CODE=0

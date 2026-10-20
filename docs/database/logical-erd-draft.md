@@ -1,15 +1,33 @@
-# Logical ERD — draft pending canonical requirements
+# Logical ERD draft — framework foundation dan domain pending
 
-Status: NOT VERIFIED. Belum ada FR domain yang dibaca. Karena itu, jumlah entitas terverifikasi adalah nol; tidak ada relasi, identifier, kardinalitas, atau tabel klinis yang dapat ditetapkan secara sah dari sumber saat ini.
+Foundation teknis berasal dari Laravel 13.37.0 yang telah dibaca dan otorisasi Phase 2. Domain klinis/37 FR: NOT VERIFIED; jumlah entitas domain canonical terverifikasi tetap nol. Diagram bukan ERD klinis dan bukan verifikasi S04-FS-05 canonical.
 
-Dokumen ini adalah draft kontrak desain, bukan ERD domain lengkap atau spesifikasi migration. Stack PostgreSQL ditetapkan pengguna; skema fisik belum dibuat.
+```mermaid
+erDiagram
+    migrations {
+        integer id PK
+        varchar migration
+        integer batch
+    }
+    failed_jobs {
+        bigint id PK
+        varchar uuid UK
+        varchar connection
+        varchar queue
+        text payload
+        text exception
+        timestamp failed_at
+    }
+```
 
-| Unsur desain | Nilai draft | Sumber yang diperlukan |
-|---|---|---|
-| Entitas dan definisi bisnis | Belum ditentukan | FR + glossary |
-| Identifier dan uniqueness | Belum ditentukan | FR + data dictionary canonical |
-| Relasi, cardinality, optionality | Belum ditentukan | FR + logical ERD canonical |
-| Lifecycle, retensi, penghapusan | Belum ditentukan | Aturan terverifikasi dan keputusan terdokumentasi |
-| Cakupan identitas/autentikasi | Teknologi Sanctum ditetapkan; model belum ditentukan | Keputusan teknis Phase 1/3 dan FR authorization |
+Kedua tabel framework independen, tanpa FK/relasi bisnis. migrations mencatat nama/batch eksekusi framework; failed_jobs menyimpan kegagalan queue. Relasi tidak ditambahkan hanya karena diagram memerlukan garis. TEMP tables pada integrity test tidak termasuk ERD aplikasi.
 
-Setelah sumber dibaca: catat provenance, ekstrak konsep, identifikasi relasi dan AC terkait, gambar Mermaid ERD, tautkan setiap entitas/relasi ke FR dan dictionary, lalu review konflik dan persetujuan. Tidak menggunakan konvensi Laravel sebagai pengganti requirement domain. Tidak ada migration dijalankan.
+Sumber: migration path `backend/database/migrations/framework`, manifest `backend/database/framework-migrations.json`, vendor stub failed_jobs dan DatabaseMigrationRepository::createRepository. Provenance dan conventions: [IND-012](../adr/IND-012-database-foundation.md).
+
+## Template domain — belum dapat diisi
+
+| Entitas / definisi | ID dan key | Relasi / cardinality / optionality | FR + revisi + locator | Aturan lifecycle | Status |
+|---|---|---|---|---|---|
+| Belum diketahui; bukan nama entitas | Belum ditentukan | Belum dibaca | Tidak tersedia | Belum dibaca | NOT VERIFIED |
+
+Setelah canonical tersedia, isi ID asli, definisi glossary, locator setiap relasi dan AC. Review konflik sebelum migration/model domain. Tidak ada tabel pasien, appointment, asesmen atau psikologi dalam desain ini.

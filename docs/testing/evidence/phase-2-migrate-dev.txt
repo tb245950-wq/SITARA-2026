@@ -1,0 +1,38 @@
+$ python3 infrastructure/database/manage.py migrate-dev
+{
+  "postgres": {
+    "database": "sitara_dev",
+    "role": "sitara_dev",
+    "timezone": "UTC",
+    "encoding": "UTF8",
+    "version": "17.11",
+    "superuser": true,
+    "tables": []
+  },
+  "laravel": {
+    "environment": "local",
+    "driver": "pgsql",
+    "host": "postgres",
+    "configured_database": "sitara_dev",
+    "actual": {
+      "database": "sitara_dev",
+      "role": "sitara_dev",
+      "timezone": "UTC",
+      "encoding": "UTF8"
+    },
+    "cache": "redis",
+    "session": "redis",
+    "queue": "redis",
+    "failed_queue": "database-uuids",
+    "tables": []
+  }
+}
+
+   INFO  Preparing database.
+
+  Creating migration table ...................................... 33.62ms DONE
+
+   INFO  Running migrations.
+
+  2026_10_20_000001_create_failed_jobs_table .................... 12.68ms DONE
+EXIT_CODE=0

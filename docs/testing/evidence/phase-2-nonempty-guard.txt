@@ -1,0 +1,4 @@
+$ docker compose exec -T backend php artisan foundation:migrate
+Refused: development database is not empty. No migration applied.
+EXPECTED_EXIT_CODE=1; ACTUAL_EXIT_CODE=1
+PASS final guard refuses nonempty database without changing snapshot

@@ -1,0 +1,19 @@
+{
+  "rows": {
+    "failed_jobs": [],
+    "migrations": [
+      {
+        "id": 1,
+        "migration": "2026_10_20_000001_create_failed_jobs_table",
+        "batch": 1
+      }
+    ]
+  },
+  "columns": "[{\"table_name\":\"failed_jobs\",\"column_name\":\"id\",\"data_type\":\"bigint\",\"is_nullable\":\"NO\",\"column_default\":\"nextval('failed_jobs_id_seq'::regclass)\",\"character_maximum_length\":null,\"datetime_precision\":null,\"ordinal_position\":1}, \n {\"table_name\":\"failed_jobs\",\"column_name\":\"uuid\",\"data_type\":\"character varying\",\"is_nullable\":\"NO\",\"column_default\":null,\"character_maximum_length\":255,\"datetime_precision\":null,\"ordinal_position\":2}, \n {\"table_name\":\"failed_jobs\",\"column_name\":\"connection\",\"data_type\":\"character varying\",\"is_nullable\":\"NO\",\"column_default\":null,\"character_maximum_length\":255,\"datetime_precision\":null,\"ordinal_position\":3}, \n {\"table_name\":\"failed_jobs\",\"column_name\":\"queue\",\"data_type\":\"character varying\",\"is_nullable\":\"NO\",\"column_default\":null,\"character_maximum_length\":255,\"datetime_precision\":null,\"ordinal_position\":4}, \n {\"table_name\":\"failed_jobs\",\"column_name\":\"payload\",\"data_type\":\"text\",\"is_nullable\":\"NO\",\"column_default\":null,\"character_maximum_length\":null,\"datetime_precision\":null,\"ordinal_position\":5}, \n {\"table_name\":\"failed_jobs\",\"column_name\":\"exception\",\"data_type\":\"text\",\"is_nullable\":\"NO\",\"column_default\":null,\"character_maximum_length\":null,\"datetime_precision\":null,\"ordinal_position\":6}, \n {\"table_name\":\"failed_jobs\",\"column_name\":\"failed_at\",\"data_type\":\"timestamp without time zone\",\"is_nullable\":\"NO\",\"column_default\":\"CURRENT_TIMESTAMP\",\"character_maximum_length\":null,\"datetime_precision\":0,\"ordinal_position\":7}, \n {\"table_name\":\"migrations\",\"column_name\":\"id\",\"data_type\":\"integer\",\"is_nullable\":\"NO\",\"column_default\":\"nextval('migrations_id_seq'::regclass)\",\"character_maximum_length\":null,\"datetime_precision\":null,\"ordinal_position\":1}, \n {\"table_name\":\"migrations\",\"column_name\":\"migration\",\"data_type\":\"character varying\",\"is_nullable\":\"NO\",\"column_default\":null,\"character_maximum_length\":255,\"datetime_precision\":null,\"ordinal_position\":2}, \n {\"table_name\":\"migrations\",\"column_name\":\"batch\",\"data_type\":\"integer\",\"is_nullable\":\"NO\",\"column_default\":null,\"character_maximum_length\":null,\"datetime_precision\":null,\"ordinal_position\":3}]",
+  "indexes": "[{\"indexname\":\"failed_jobs_connection_queue_failed_at_index\",\"indexdef\":\"CREATE INDEX failed_jobs_connection_queue_failed_at_index ON public.failed_jobs USING btree (connection, queue, failed_at)\"}, \n {\"indexname\":\"failed_jobs_pkey\",\"indexdef\":\"CREATE UNIQUE INDEX failed_jobs_pkey ON public.failed_jobs USING btree (id)\"}, \n {\"indexname\":\"failed_jobs_uuid_unique\",\"indexdef\":\"CREATE UNIQUE INDEX failed_jobs_uuid_unique ON public.failed_jobs USING btree (uuid)\"}, \n {\"indexname\":\"migrations_pkey\",\"indexdef\":\"CREATE UNIQUE INDEX migrations_pkey ON public.migrations USING btree (id)\"}]",
+  "constraints": "[{\"conname\":\"failed_jobs_pkey\",\"definition\":\"PRIMARY KEY (id)\"}, \n {\"conname\":\"failed_jobs_uuid_unique\",\"definition\":\"UNIQUE (uuid)\"}, \n {\"conname\":\"migrations_pkey\",\"definition\":\"PRIMARY KEY (id)\"}]",
+  "sequences": [
+    "{\"last_value\":1,\"is_called\":false}",
+    "{\"last_value\":1,\"is_called\":true}"
+  ]
+}

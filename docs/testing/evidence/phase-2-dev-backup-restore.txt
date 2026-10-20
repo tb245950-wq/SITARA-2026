@@ -1,0 +1,49 @@
+$ python3 infrastructure/database/manage.py backup-dev
+{
+  "postgres": {
+    "database": "sitara_dev",
+    "role": "sitara_dev",
+    "timezone": "UTC",
+    "encoding": "UTF8",
+    "version": "17.11",
+    "superuser": true,
+    "tables": [
+      "failed_jobs",
+      "migrations"
+    ]
+  },
+  "laravel": {
+    "environment": "local",
+    "driver": "pgsql",
+    "host": "postgres",
+    "configured_database": "sitara_dev",
+    "actual": {
+      "database": "sitara_dev",
+      "role": "sitara_dev",
+      "timezone": "UTC",
+      "encoding": "UTF8"
+    },
+    "cache": "redis",
+    "session": "redis",
+    "queue": "redis",
+    "failed_queue": "database-uuids",
+    "tables": [
+      {
+        "schemaname": "public",
+        "tablename": "failed_jobs"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "migrations"
+      }
+    ]
+  }
+}
+BACKUP: .backups/sitara_dev-20261020T090455Z-8068e3f5.dump sha256=7861954857a5f8d51a9b45fbb6fbbac3c5002672685862f96c6e15ab5fe8ac76 mode=0600
+EXIT_CODE=0
+$ python3 infrastructure/database/manage.py restore-disposable --archive .backups/sitara_dev-20261020T090455Z-8068e3f5.dump
+CREATED disposable: sitara_p2_794e8b88f9f7_restore
+RESTORED into new disposable: sitara_p2_794e8b88f9f7_restore
+Restored public tables: ['failed_jobs', 'migrations']
+EXIT_CODE=0
+PASS actual development backup/restore: rows, catalog and sequences match; source unchanged

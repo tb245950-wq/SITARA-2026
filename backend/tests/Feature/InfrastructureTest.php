@@ -18,9 +18,14 @@ final class InfrastructureTest extends TestCase
         $this->assertSame('pgsql', DB::connection()->getDriverName());
         $this->assertNotEmpty(DB::select('SELECT 1'));
         $this->assertTrue((bool) Redis::connection()->ping());
-        // Foundation must have no schema or migration-created tables.
-        $tables = DB::select("SELECT tablename FROM pg_tables WHERE schemaname = 'public'");
-        $this->assertSame([], $tables);
+        // Empty before Phase 2; afterwards allow exactly the reviewed framework tables.
+        $tables = array_map(fn ($row) => $row->tablename,
+            DB::select("SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename"));
+        $this->assertTrue($tables === [] || $tables === ['failed_jobs', 'migrations']);
+        if ($tables !== []) {
+            $this->assertSame(0, DB::table('failed_jobs')->count());
+            $this->assertSame(1, DB::table('migrations')->count());
+        }
         $this->getJson('/api/health')->assertOk()->assertJsonPath('status', 'ok');
     }
 }

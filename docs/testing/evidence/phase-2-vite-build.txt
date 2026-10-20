@@ -1,0 +1,15 @@
+$ docker compose exec -T frontend npm run build
+> sitara-frontend@0.0.0 build
+> vue-tsc -b && vite build
+
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 13 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.39 kB │ gzip:  0.26 kB
+dist/assets/index-CtlNqZw_.css   0.15 kB │ gzip:  0.14 kB
+dist/assets/index-CWb4Rr6k.js   62.96 kB │ gzip: 24.90 kB
+
+✓ built in 206ms
+EXIT_CODE=0

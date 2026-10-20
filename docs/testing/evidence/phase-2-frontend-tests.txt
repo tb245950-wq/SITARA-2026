@@ -1,0 +1,14 @@
+$ docker compose exec -T frontend npm test
+> sitara-frontend@0.0.0 test
+> vitest run
+
+
+ RUN  v5.0.5 /app
+
+ ✓ tests/health.test.ts (3 tests) 66ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  09:07:58
+   Duration  362ms (tests 54%, import 24%, transform 14%, worker 8%)
+EXIT_CODE=0

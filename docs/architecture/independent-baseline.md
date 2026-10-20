@@ -39,3 +39,11 @@ Health API yang disetujui adalah `/api/health`, pengecualian foundation terhadap
 CORS hanya origin development eksplisit GET/OPTIONS; credentials false. Error API generik JSON menyimpan status dan header seperti Allow, tanpa stack trace. Log Laravel JSON stderr. APP_DEBUG=false. Credentials development dibuat secara lokal, diabaikan Git dan Docker build context. Semua service memakai user non-root; hanya Nginx publish loopback. Detail evidence aktual dan keterbatasan ada di laporan Phase 1.
 
 Sanctum tetap target Phase 3 dan belum diinstal karena foundation tidak memiliki endpoint autentikasi. Implementasi cookie/auth harus diverifikasi dengan FR dan keputusan keamanan terkait. Tidak ada klaim verifikasi terhadap S04-FS-05 atau 37 FR canonical.
+
+## Phase 2 database foundation
+
+Phase 2 diotorisasi untuk framework foundation saja. Default DB driver pgsql dan sesi UTC. Hanya migrations (repository Laravel) serta failed_jobs yang dibuat; tidak ada schema/model domain atau tabel users/session/cache/jobs. Driver cache/session/queue tetap Redis; worker/auth belum dibuat.
+
+[IND-012](../adr/IND-012-database-foundation.md) dan [database conventions](database-conventions.md) menetapkan batas teknis. Migration framework dipisah dan diverifikasi hash; command khusus menolak DB development nonempty. Backup/restore/rollback diuji di database disposable menggunakan data sintetis, tanpa operasi terhadap volume.
+
+Regression menjaga seluruh perilaku Phase 1; invariant empty schema disesuaikan menjadi empty-before-init atau tepat dua tabel framework. Phase 1 evidence historis tetap dipertahankan; Phase 2 evidence memakai prefix tersendiri. Sumber canonical tetap NOT VERIFIED.

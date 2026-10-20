@@ -10,3 +10,4 @@ docs
 **/.phpunit.cache
 backend/bootstrap/cache/*.php
 backend/storage/framework/testing/*
+.backups

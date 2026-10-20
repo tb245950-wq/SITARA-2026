@@ -20,3 +20,10 @@ Setiap perubahan dicatat dengan tanggal, konteks, opsi, keputusan, konsekuensi, 
 ## Phase 1 technical decisions
 
 Lihat [IND-011](IND-011-foundation-scaffold.md) untuk keputusan implementasi yang berada dalam otorisasi foundation. IND-005 dan IND-006 diterapkan untuk development: ingress loopback dan pin versi/digest. IND-004 (cookie/Sanctum) serta IND-007 (API domain /api/v1) belum diimplementasikan atau dianggap disetujui. Keputusan OPEN berbasis domain tetap OPEN.
+
+## Phase 2 database decisions
+
+- [IND-012](IND-012-database-foundation.md): IMPLEMENTED sesuai otorisasi Phase 2; naming/PK/FK/index/timestamps untuk foundation, framework migration allowlist, rollback disposable dan backup/restore development.
+- IND-008: konvensi teknis PK/UTC foundation ditetapkan melalui IND-012. Identifiers, tenancy, lifecycle, retensi dan soft delete domain tetap OPEN/NOT VERIFIED; tidak ada entitas klinis ditetapkan.
+- IND-009: prosedur backup/restore development telah diuji. Pemisahan role owner/migrator/runtime (bootstrap saat ini superuser), retention/encryption/off-host backup, RPO/RTO, TLS/akses staging tetap OPEN sebelum staging.
+- IND-004/IND-010 dan implementasi Sanctum/auth/RBAC tetap menunggu Phase 3 serta sumber requirement/keputusan yang relevan. Tidak dianggap disetujui oleh Phase 2.
