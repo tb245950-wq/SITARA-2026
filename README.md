@@ -86,7 +86,7 @@ docker compose stop
 
 `stop` mempertahankan data. Jangan memakai `down -v`, prune, reset database, atau menghapus volume. Bila dependency unhealthy, periksa service/log project ini dan konfigurasi lokal tanpa menampilkan password. Jangan mengubah volume aplikasi lain. Bila build dependency gagal, periksa akses registry publik; jangan menghubungkan GitLab internal. Jangan mempublikasikan output `docker compose config` lengkap karena dapat memuat secret; gunakan `--quiet`.
 
-`docker-compose.yml` hanya development. Konfigurasi production/staging dan public deployment belum disiapkan atau diizinkan. Setup aplikasi tidak menjalankan migration otomatis. Migration framework memakai prosedur Phase 2; auth memakai prosedur Phase 3 di bawah. Phase 4 memerlukan persetujuan berikutnya.
+`docker-compose.yml` hanya development. Konfigurasi production/staging dan public deployment belum disiapkan atau diizinkan. Setup aplikasi tidak menjalankan migration otomatis. Migration framework memakai prosedur Phase 2; auth memakai prosedur Phase 3 di bawah. Phase 4 diotorisasi untuk requirements recovery dan desain dengan implementation gate; Phase 5 belum diotorisasi.
 
 ## Phase 3 — SPA authentication dan security
 
@@ -101,10 +101,17 @@ python3 infrastructure/docker/verify.py --phase phase-3
 
 Workspace ini sudah menjalani upgrade; jangan menjalankan migrate-dev lagi (guard menolak). Rehearsal menguji migration/rollback hanya disposable, auth tests dan HTTP/Redis session replay; credentials tidak dicetak. Semua regression unit/feature mengecualikan group auth karena group tersebut memerlukan database disposable. Evidence Phase 1/2 tetap dipertahankan.
 
-HTTP loopback memakai cookie host-only, SameSite=Lax, Secure=false, session HttpOnly. Secure=true wajib untuk HTTPS setelah review topologi. Ubah SANCTUM_STATEFUL_DOMAINS bersama APP_URL/CORS ketika mengganti port. Tidak ada trusted HTTP proxies. Audit hanya metadata teknis; Gate security.audit.read harus diberikan eksplisit server-side. Draft retention 90 hari melalui command manual `security:prune-audit`, belum dijadwalkan. Semua 37 FR tetap NOT VERIFIED; Phase 4 belum diotorisasi.
+HTTP loopback memakai cookie host-only, SameSite=Lax, Secure=false, session HttpOnly. Secure=true wajib untuk HTTPS setelah review topologi. Ubah SANCTUM_STATEFUL_DOMAINS bersama APP_URL/CORS ketika mengganti port. Tidak ada trusted HTTP proxies. Audit hanya metadata teknis; Gate security.audit.read harus diberikan eksplisit server-side. Draft retention 90 hari melalui command manual `security:prune-audit`, belum dijadwalkan. Semua 37 FR tetap NOT VERIFIED untuk acceptance implementasi.
+
+## Phase 4 — requirements recovery dan bounded design
+
+Status **PARTIAL/BLOCKED**: Notion berhasil dibaca, tepat 37 FR unik dan detailnya dipulihkan ke [local register](docs/requirements/verification-register.md), [CSV](docs/requirements/requirements-inventory.csv), [RTM](docs/requirements/traceability.md) dan [snapshot sumber](docs/requirements/sources/README.md). Status canonical tetap asli: 18 Supported/Active, 14 Requires Refinement, 5 Blocked by Validation; ini bukan test PASS. Acceptance lokal seluruh 37 FR tetap NOT VERIFIED.
+
+[Desain Patient Identity/Intake](docs/design/patient-identity-intake.md), [ERD](docs/database/logical-erd-draft.md), [dictionary](docs/database/data-dictionary-draft.md) dan [18 planned cases](docs/testing/patient-identity-intake-cases.md) tersedia sebagai draft untuk review. [Open decisions](docs/requirements/open-decisions.md) mencatat matching/re-register, field/consent, akses pasien, privacy/retention dan approval desain. Tidak ada migration/model/API/frontend klinis karena Phase 4C gate belum terpenuhi. Tidak ada Notion write, GitLab internal, data nyata atau Phase 5. Lihat [laporan Phase 4](docs/reports/independent-phase-4.md).
 
 ## Dokumen
 
+- [Laporan Phase 4](docs/reports/independent-phase-4.md)
 - [Laporan Phase 3](docs/reports/independent-phase-3.md)
 - [Laporan Phase 2](docs/reports/independent-phase-2.md)
 - [Laporan Phase 1](docs/reports/independent-phase-1.md)

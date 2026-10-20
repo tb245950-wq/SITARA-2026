@@ -1,0 +1,2350 @@
+{
+  "captured_at_utc": "2026-10-20 12:20:56 UTC",
+  "source": "https://app.notion.com/p/01e3179f7dbf82a7bcbf8195b162b56c",
+  "data_source": "collection://d9a3179f-7dbf-83b3-8a75-871a6b1df28d",
+  "view": "view://cda3179f-7dbf-82de-b727-08574ef57575",
+  "has_more": false,
+  "row_count": 37,
+  "rows": [
+    {
+      "Acceptance Criteria": "Tidak ada universal TKA lifecycle atau auto-scoring; records owner-scoped; base appointment/template/signed document tersedia tanpa auto-closure.",
+      "Requirement": "Psikologi Anak mendukung appointment, form JMC template-backed, dokumen/assessment Draft→Signed, hasil/rekomendasi yang ditulis owner, dan follow-up; instrumen eksternal tetap document-assisted sampai lifecycle tervalidasi.",
+      "Work Item IDs": "S03-UX-02, S04-L-01, S08-UX-01, S09-\\*",
+      "Evidence IDs": "E-15-VN-P, E-FORM-CHILD-PRELIM, E-18-CHAT-INTAKE, E-18-VN-ADMIN-OPS",
+      "Work Item Links": "[\"https://app.notion.com/p/f5b3179f7dbf820ea17e01e1bdcd2dfb\",\"https://app.notion.com/p/52e3179f7dbf822db71c8158eb8282e3\",\"https://app.notion.com/p/c4d3179f7dbf82a28f4e01d00d434800\",\"https://app.notion.com/p/7483179f7dbf83abab58010a29501e4d\",\"https://app.notion.com/p/e8b3179f7dbf82e2b3d581f36f41e3a1\",\"https://app.notion.com/p/e503179f7dbf8325829d816563fc77f9\",\"https://app.notion.com/p/0f83179f7dbf83ef952f0146a738286c\"]",
+      "Blocking Validation": "O-PSY-01, O-PSY-03, O-PSY-04 (lifecycle, rights, dan read policy)",
+      "Decision Links": "[\"https://app.notion.com/p/0d23179f7dbf83c3b8c301ca94c7a9c4\",\"https://app.notion.com/p/7d23179f7dbf82c191f481f8d188d5d9\",\"https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5\"]",
+      "Capability Group": "R09 Psychology Child",
+      "Flow IDs": "F08",
+      "Domain": "Psychology",
+      "Validation Links": "[\"https://app.notion.com/p/d1f3179f7dbf8385be7f812f0ca20893\",\"https://app.notion.com/p/0553179f7dbf827e9be4819e74bb97e6\",\"https://app.notion.com/p/1363179f7dbf8213918b015144737e02\"]",
+      "Evidence Links": "[\"https://app.notion.com/p/44c3179f7dbf8249a795811082561697\",\"https://app.notion.com/p/4b53179f7dbf827d94070131c376a2f5\",\"https://app.notion.com/p/6473179f7dbf8277a4270129dc02f6f2\"]",
+      "Status": "Requires Refinement",
+      "Decision IDs": "D-005, D-006, D-013",
+      "Test / Evidence Required": "Expected synthetic scenarios untuk child appointment, template selection, owner sign, external-document reference, dan deny-by-default read; UAT klinis sesudah authority tersedia.",
+      "Notes": "By-appointment dan child/adult intake variants supported; open authority hanya membatasi lifecycle/output/rights final, bukan baseline state.",
+      "Requirement ID": "R09.1",
+      "url": "https://app.notion.com/p/48a3179f7dbf82eb9519018ea9af39f8"
+    },
+    {
+      "Acceptance Criteria": "Relasi wali/pasien/RM dapat mewakili pasien anak dan kontak utama.",
+      "Requirement": "Patient, Guardian, dan Medical Record dimodelkan sebagai konsep terpisah.",
+      "Work Item IDs": "S04-FS-02",
+      "Evidence IDs": "E-10-VN, E-15-CHAT",
+      "Work Item Links": "[\"https://app.notion.com/p/9f13179f7dbf82b2828f01f8fc1394a6\"]",
+      "Blocking Validation": "",
+      "Decision Links": "[\"https://app.notion.com/p/ed53179f7dbf82dd80db81c6254e0bcb\"]",
+      "Capability Group": "R02 Identity & RM",
+      "Flow IDs": "F01",
+      "Domain": "Identity/RM",
+      "Evidence Links": "[\"https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d\",\"https://app.notion.com/p/9cf3179f7dbf825c97d3818a2e08b19d\"]",
+      "Status": "Supported / Active",
+      "Decision IDs": "D-003",
+      "Test / Evidence Required": "Schema/migration + UI flow test.",
+      "Notes": "",
+      "Requirement ID": "R02.1",
+      "url": "https://app.notion.com/p/8e93179f7dbf82efa005817e7686df5f"
+    },
+    {
+      "Acceptance Criteria": "No real-time coupling; controlled export/import fallback.",
+      "Requirement": "Integration remains readiness/inventory only until target system and owner are identified.",
+      "Work Item IDs": "S04-FS-03",
+      "Evidence IDs": "E-15-CHAT",
+      "Work Item Links": "[\"https://app.notion.com/p/e233179f7dbf83f2a852017a2a851ebe\"]",
+      "Blocking Validation": "O-MGT-04",
+      "Decision Links": "[\"https://app.notion.com/p/6993179f7dbf829ba23e8120c0f2ca58\"]",
+      "Capability Group": "R14 Integration",
+      "Flow IDs": "F14",
+      "Domain": "Integration/UAT",
+      "Validation Links": "[\"https://app.notion.com/p/1903179f7dbf82d3996d8144ccc0744f\"]",
+      "Evidence Links": "[\"https://app.notion.com/p/9cf3179f7dbf825c97d3818a2e08b19d\"]",
+      "Status": "Blocked by Validation",
+      "Decision IDs": "D-011",
+      "Test / Evidence Required": "Interface inventory + failure contract.",
+      "Notes": "",
+      "Requirement ID": "R14.1",
+      "url": "https://app.notion.com/p/cfe3179f7dbf82ef900d0105e31ea2cb"
+    },
+    {
+      "Acceptance Criteria": "Eligible Appointment masuk scheduled reminder/worklist tanpa mengubah Appointment/Attendance/Package/Payment; worklist menyimpan hasil manual send yang diaudit.",
+      "Requirement": "Reminder target dijadwalkan H-1 pukul 15.45 ke satu wali utama melalui worklist/manual-assisted V1; Admin mencatat sent/not-sent/follow-up.",
+      "Work Item IDs": "S03-UX-03, S05-\\*",
+      "Evidence IDs": "E-15-CHAT",
+      "Work Item Links": "[\"https://app.notion.com/p/55a3179f7dbf834186d981807ab2bb47\",\"https://app.notion.com/p/9c63179f7dbf83d587e081822c7f7b49\",\"https://app.notion.com/p/9613179f7dbf829592b6011fd87f17fa\",\"https://app.notion.com/p/1c33179f7dbf82178b2d0145d0a90e8b\",\"https://app.notion.com/p/f843179f7dbf82279a70017bc3de1309\"]",
+      "Blocking Validation": "",
+      "Decision Links": "[\"https://app.notion.com/p/9203179f7dbf8380b7cc81742c089877\",\"https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5\"]",
+      "Capability Group": "R12 Reminder",
+      "Flow IDs": "F10",
+      "Domain": "Reminder",
+      "Evidence Links": "[\"https://app.notion.com/p/9cf3179f7dbf825c97d3818a2e08b19d\"]",
+      "Status": "Supported / Active",
+      "Decision IDs": "D-004, D-013",
+      "Test / Evidence Required": "Synthetic scheduling/timezone/template/worklist outcome tests; assert manual send failure/success has no appointment/package side effect.",
+      "Notes": "",
+      "Requirement ID": "R12.1",
+      "url": "https://app.notion.com/p/a1c3179f7dbf8274900b017be4697500"
+    },
+    {
+      "Acceptance Criteria": "Tidak ada satu counter global pasien; allocation dan balance dapat ditelusuri.",
+      "Requirement": "PackageAllocation dapat dibagi Okupasi–Wicara; Perilaku dan Pedagogi terpisah.",
+      "Work Item IDs": "S05–S07 work",
+      "Evidence IDs": "E-10-VN",
+      "Work Item Links": "[\"https://app.notion.com/p/22a3179f7dbf822fbe8d0158e451982a\",\"https://app.notion.com/p/c2a3179f7dbf833297900133b22ecac5\",\"https://app.notion.com/p/a073179f7dbf825e9578010586fc1002\",\"https://app.notion.com/p/f843179f7dbf82279a70017bc3de1309\"]",
+      "Blocking Validation": "",
+      "Capability Group": "R06 Enrollment & Package",
+      "Flow IDs": "F05",
+      "Domain": "TKA",
+      "Evidence Links": "[\"https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d\"]",
+      "Status": "Supported / Active",
+      "Decision IDs": "",
+      "Test / Evidence Required": "Ledger/allocation tests.",
+      "Notes": "",
+      "Requirement ID": "R06.2",
+      "url": "https://app.notion.com/p/a223179f7dbf82fba69301c8ecc7e019"
+    },
+    {
+      "Acceptance Criteria": "Submission dapat diverifikasi dan berstatus RM pending; candidate duplicate tidak membuat RM kedua; RM terbit hanya melalui tindakan Admin yang diaudit. Unique key/approver final tetap mengikuti authority.",
+      "Requirement": "Satu pasien memakai satu RM walaupun memiliki banyak layanan/praktisi; RM dibuat/diisukan manual oleh Admin, dapat berstatus pending/issued, dan tidak auto-created dari Intake Submission.",
+      "Work Item IDs": "S04-FS-02",
+      "Evidence IDs": "E-10-VN, E-18-CHAT-INTAKE, E-18-VN-ADMIN-OPS",
+      "Work Item Links": "[\"https://app.notion.com/p/9f13179f7dbf82b2828f01f8fc1394a6\",\"https://app.notion.com/p/ee03179f7dbf83fab38581214a129567\"]",
+      "Blocking Validation": "O-ADM-01",
+      "Decision Links": "[\"https://app.notion.com/p/ed53179f7dbf82dd80db81c6254e0bcb\",\"https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5\"]",
+      "Capability Group": "R02 Identity & RM",
+      "Flow IDs": "F01",
+      "Domain": "Identity/RM",
+      "Validation Links": "[\"https://app.notion.com/p/f783179f7dbf8302a4d801f616b9fd9d\"]",
+      "Evidence Links": "[\"https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d\",\"https://app.notion.com/p/a493179f7dbf83f8b99001b5b0a9eecb\",\"https://app.notion.com/p/6473179f7dbf8277a4270129dc02f6f2\"]",
+      "Status": "Requires Refinement",
+      "Decision IDs": "D-003, D-013",
+      "Test / Evidence Required": "Synthetic duplicate scenarios: pasien baru, pasien lama ditemukan, record lama tidak ditemukan, dan RM pending/issued; negative test bahwa submit web tidak membuat/merge RM otomatis.",
+      "Notes": "Manual/asynchronous RM creation dan penerbitannya oleh Admin sudah dikonfirmasi; state Intake Submission dan RM pending/issued dikunci D-013. Unique key/field serta threshold historical matching vs daftar ulang tetap O-ADM-01.",
+      "Requirement ID": "R02.2",
+      "url": "https://app.notion.com/p/7233179f7dbf8387a20c81e6b8d168a0"
+    },
+    {
+      "Acceptance Criteria": "Legacy archive remains controlled reference; new/active records follow approved cut-off.",
+      "Requirement": "Rekam medis historis sejak 2020 tidak ditranskrip massal.",
+      "Work Item IDs": "S04-FS-03",
+      "Evidence IDs": "E-15-VN-M, E-18-VN-ADMIN-OPS",
+      "Work Item Links": "[\"https://app.notion.com/p/e233179f7dbf83f2a852017a2a851ebe\"]",
+      "Blocking Validation": "",
+      "Capability Group": "R13 Migration & Reporting",
+      "Flow IDs": "F11",
+      "Domain": "Migration/Reporting",
+      "Evidence Links": "[\"https://app.notion.com/p/cd13179f7dbf835ea389813f5485861b\",\"https://app.notion.com/p/6473179f7dbf8277a4270129dc02f6f2\"]",
+      "Status": "Supported / Active",
+      "Decision IDs": "",
+      "Test / Evidence Required": "Boundary verification.",
+      "Notes": "No bulk historical RM transcription remains active boundary.",
+      "Requirement ID": "R13.2",
+      "url": "https://app.notion.com/p/01e3179f7dbf8228978d81c3bf4408a9"
+    },
+    {
+      "Acceptance Criteria": "No production/go-live claim before all gates.",
+      "Requirement": "Go-live requires authorized sign-off, 0 open P0/P1, recovery, migration/cutover, operational owner, monitoring, rollback, and residual-risk decision.",
+      "Work Item IDs": "S11–S13 work",
+      "Evidence IDs": "E-ENGINEERING-WF",
+      "Work Item Links": "[\"https://app.notion.com/p/56b3179f7dbf8358b6e401450a43bb3d\",\"https://app.notion.com/p/1993179f7dbf83b1bb0b0134191b5503\",\"https://app.notion.com/p/d533179f7dbf83c78ac501eb5ac61281\",\"https://app.notion.com/p/0233179f7dbf82ca81b9019fa92ff7ed\",\"https://app.notion.com/p/39c3179f7dbf82ddb0b3018950ca33f1\",\"https://app.notion.com/p/9f43179f7dbf8219a788018de82e7f93\",\"https://app.notion.com/p/b243179f7dbf8332b40681d6aed4dfcc\",\"https://app.notion.com/p/1883179f7dbf823ea8ae812c3806d904\",\"https://app.notion.com/p/1613179f7dbf823cb2b481f38780b286\",\"https://app.notion.com/p/8693179f7dbf82f7a2cf01fe08a3c796\",\"https://app.notion.com/p/0de3179f7dbf83eebbb781752007a0d6\",\"https://app.notion.com/p/c4a3179f7dbf83fb8c1901e48debe589\"]",
+      "Blocking Validation": "O-MGT-02, O-MGT-03",
+      "Decision Links": "[\"https://app.notion.com/p/8273179f7dbf8254bf5b81b8e8a1c113\",\"https://app.notion.com/p/6993179f7dbf829ba23e8120c0f2ca58\"]",
+      "Capability Group": "R15 UAT & Production",
+      "Flow IDs": "F14",
+      "Domain": "Integration/UAT",
+      "Validation Links": "[\"https://app.notion.com/p/cc03179f7dbf828fb0d781bdf983f9df\",\"https://app.notion.com/p/6d53179f7dbf836c98970149692931b0\"]",
+      "Evidence Links": "[\"https://app.notion.com/p/f473179f7dbf82fcad5081af1a3f248a\"]",
+      "Status": "Blocked by Validation",
+      "Decision IDs": "D-008, D-011",
+      "Test / Evidence Required": "UAT/recovery/operability evidence.",
+      "Notes": "",
+      "Requirement ID": "R15.2",
+      "url": "https://app.notion.com/p/4f83179f7dbf83babc9501098a84027a"
+    },
+    {
+      "Acceptance Criteria": "Joined order is traceable; Admin may offer an available slot to the earliest waiting candidate and record accept/decline/leave. Capacity/collision configuration remains manual until O-ADM-06 is final.",
+      "Requirement": "Waiting list TKA mengikuti urutan pendaftaran dan Admin mengelola offer/accept/decline.",
+      "Work Item IDs": "S05-\\*",
+      "Evidence IDs": "E-10-VN, E-18-VN-ADMIN-OPS, E-09-OPS-ARTIFACTS",
+      "Work Item Links": "[\"https://app.notion.com/p/14a3179f7dbf8356a64201130eb7c4c2\",\"https://app.notion.com/p/c2a3179f7dbf833297900133b22ecac5\",\"https://app.notion.com/p/a073179f7dbf825e9578010586fc1002\",\"https://app.notion.com/p/db13179f7dbf8365b5bd0199bc991077\"]",
+      "Blocking Validation": "O-ADM-06 (capacity/collision configuration only)",
+      "Capability Group": "R05 Scheduling",
+      "Flow IDs": "F04",
+      "Domain": "Scheduling",
+      "Validation Links": "[\"https://app.notion.com/p/5263179f7dbf8283901c013adae39fbf\"]",
+      "Evidence Links": "[\"https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d\",\"https://app.notion.com/p/6473179f7dbf8277a4270129dc02f6f2\",\"https://app.notion.com/p/2fb3179f7dbf837b989a0163567511dd\"]",
+      "Status": "Supported / Active",
+      "Decision IDs": "",
+      "Test / Evidence Required": "FIFO synthetic scenarios: full slot, ordered waitlist, earliest candidate accepts/declines/leaves, next candidate promoted; verify no hidden auto-reschedule or capacity inference.",
+      "Notes": "FIFO/manual promotion is supported; service-specific capacity and offer expiry remain validation.",
+      "Requirement ID": "R05.2",
+      "url": "https://app.notion.com/p/8d83179f7dbf83d1b79b01e7f3c60d75"
+    },
+    {
+      "Acceptance Criteria": "Unauthorized API access ditolak dan menghasilkan audit/denial evidence.",
+      "Requirement": "RBAC dan object-level authorization menggunakan deny-by-default; UI hiding bukan kontrol keamanan.",
+      "Work Item IDs": "S03-FS-04, S04-FS-01",
+      "Evidence IDs": "E-15-VN-D, E-ENGINEERING-WF",
+      "Work Item Links": "[\"https://app.notion.com/p/2353179f7dbf83e2baaf010e54842c8a\",\"https://app.notion.com/p/8ea3179f7dbf82d389c5812215196ee1\"]",
+      "Blocking Validation": "O-PSY-04",
+      "Decision Links": "[\"https://app.notion.com/p/7d23179f7dbf82c191f481f8d188d5d9\"]",
+      "Capability Group": "R01 Security Foundation",
+      "Flow IDs": "F13",
+      "Domain": "Security",
+      "Validation Links": "[\"https://app.notion.com/p/1363179f7dbf8213918b015144737e02\"]",
+      "Evidence Links": "[\"https://app.notion.com/p/74e3179f7dbf8330bbdb013cc028e048\",\"https://app.notion.com/p/f473179f7dbf82fcad5081af1a3f248a\"]",
+      "Status": "Supported / Active",
+      "Decision IDs": "D-006",
+      "Test / Evidence Required": "Authorization matrix + negative tests.",
+      "Notes": "Cross-role read matrix tetap terbuka.",
+      "Requirement ID": "R01.2",
+      "url": "https://app.notion.com/p/89b3179f7dbf82a4b09981b20a962542"
+    },
+    {
+      "Acceptance Criteria": "Role-based scenarios exist; signer fields remain unassigned until authority confirms.",
+      "Requirement": "UAT participants include Admin, Terapis, and Psikolog; participant is not automatically signer.",
+      "Work Item IDs": "S03-QA-03",
+      "Evidence IDs": "E-15-CHAT",
+      "Work Item Links": "[\"https://app.notion.com/p/18e3179f7dbf835590f80114c6b15876\"]",
+      "Blocking Validation": "O-MGT-03",
+      "Decision Links": "[\"https://app.notion.com/p/8273179f7dbf8254bf5b81b8e8a1c113\"]",
+      "Capability Group": "R15 UAT & Production",
+      "Flow IDs": "F14",
+      "Domain": "Integration/UAT",
+      "Validation Links": "[\"https://app.notion.com/p/6d53179f7dbf836c98970149692931b0\"]",
+      "Evidence Links": "[\"https://app.notion.com/p/9cf3179f7dbf825c97d3818a2e08b19d\"]",
+      "Status": "Requires Refinement",
+      "Decision IDs": "D-008",
+      "Test / Evidence Required": "UAT role matrix.",
+      "Notes": "",
+      "Requirement ID": "R15.1",
+      "url": "https://app.notion.com/p/b6e3179f7dbf83efbae381be29df7fb0"
+    },
+    {
+      "Acceptance Criteria": "Sistem menyimpan Request → Evidence Submitted → Verified/Rejected/Waived/Expired tanpa auto-forfeit/no-show atau auto-mutation.",
+      "Requirement": "Payment Request/Evidence dicatat terpisah dan diverifikasi manual; konsekuensi pembayaran terhadap package/booking tetap keputusan operasional sampai matrix per layanan disahkan.",
+      "Work Item IDs": "S05-\\*",
+      "Evidence IDs": "E-10-VN, E-15-VN-P",
+      "Work Item Links": "[\"https://app.notion.com/p/22a3179f7dbf822fbe8d0158e451982a\",\"https://app.notion.com/p/c2a3179f7dbf833297900133b22ecac5\",\"https://app.notion.com/p/a073179f7dbf825e9578010586fc1002\",\"https://app.notion.com/p/f843179f7dbf82279a70017bc3de1309\",\"https://app.notion.com/p/e3e3179f7dbf82ee9c8801b52eaecc50\",\"https://app.notion.com/p/4d13179f7dbf822188d481dc76001df5\",\"https://app.notion.com/p/a823179f7dbf82cd883301d8ed990e52\",\"https://app.notion.com/p/d0e3179f7dbf823c8a64814c72e1694a\"]",
+      "Blocking Validation": "O-ADM-03 (matriks konsekuensi per layanan)",
+      "Decision Links": "[\"https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5\"]",
+      "Capability Group": "R06 Enrollment & Package",
+      "Flow IDs": "F05",
+      "Domain": "TKA",
+      "Validation Links": "[\"https://app.notion.com/p/d7d3179f7dbf82379bf08109d07b1b2b\"]",
+      "Evidence Links": "[\"https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d\",\"https://app.notion.com/p/44c3179f7dbf8249a795811082561697\",\"https://app.notion.com/p/6473179f7dbf8277a4270129dc02f6f2\"]",
+      "Status": "Requires Refinement",
+      "Decision IDs": "D-013",
+      "Test / Evidence Required": "Synthetic request/evidence/manual-verification scenarios; assert no automatic appointment/package mutation sebelum matrix disetujui.",
+      "Notes": "D-013 mengunci state teknis; O-ADM-03 hanya memblokir policy consequence.",
+      "Requirement ID": "R06.5",
+      "url": "https://app.notion.com/p/dce3179f7dbf8359ba9e01f241579573"
+    },
+    {
+      "Acceptance Criteria": "Actor, time, reason, old/new slot, dan impact tercatat. Known exceptions tetap manual dan tidak memutasi paket/pembayaran otomatis.",
+      "Requirement": "Cancellation, no-show, dan reschedule dicatat sebagai event/state Appointment, bukan overwrite jadwal atau Attendance; konsekuensi paket/pembayaran tetap terpisah dan manual sampai matrix disahkan.",
+      "Work Item IDs": "S05-\\*",
+      "Evidence IDs": "E-10-VN, E-15-VN-P, E-18-VN-ADMIN-OPS, E-09-OPS-ARTIFACTS",
+      "Work Item Links": "[\"https://app.notion.com/p/14a3179f7dbf8356a64201130eb7c4c2\",\"https://app.notion.com/p/c2a3179f7dbf833297900133b22ecac5\",\"https://app.notion.com/p/a073179f7dbf825e9578010586fc1002\",\"https://app.notion.com/p/db13179f7dbf8365b5bd0199bc991077\"]",
+      "Blocking Validation": "O-ADM-03",
+      "Decision Links": "[\"https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5\"]",
+      "Capability Group": "R05 Scheduling",
+      "Flow IDs": "F04, F05",
+      "Domain": "Scheduling",
+      "Validation Links": "[\"https://app.notion.com/p/d7d3179f7dbf82379bf08109d07b1b2b\"]",
+      "Evidence Links": "[\"https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d\",\"https://app.notion.com/p/44c3179f7dbf8249a795811082561697\",\"https://app.notion.com/p/6473179f7dbf8277a4270129dc02f6f2\",\"https://app.notion.com/p/2fb3179f7dbf837b989a0163567511dd\"]",
+      "Status": "Requires Refinement",
+      "Decision IDs": "D-013",
+      "Test / Evidence Required": "Synthetic exception-matrix tests for reschedule with availability, notified cancellation, late/no-show, afternoon/pedagogy prepayment, and Psychology fee; assert no automatic package/payment mutation until matrix is approved.",
+      "Notes": "Observed rules partial dan mungkin beda per layanan; D-013 memisahkan object state, O-ADM-03 tetap diperlukan untuk matrix final.",
+      "Requirement ID": "R05.3",
+      "url": "https://app.notion.com/p/3133179f7dbf83f7bfba01b8841c6401"
+    },
+    {
+      "Acceptance Criteria": "Actor, time, object, action, result, dan reason tersedia untuk event sensitif.",
+      "Requirement": "Sensitive action dan access menghasilkan AuditEvent yang dapat ditelusuri.",
+      "Work Item IDs": "S03-FS-04, S04-FS-01",
+      "Evidence IDs": "E-ENGINEERING-WF",
+      "Work Item Links": "[\"https://app.notion.com/p/2353179f7dbf83e2baaf010e54842c8a\",\"https://app.notion.com/p/8ea3179f7dbf82d389c5812215196ee1\"]",
+      "Blocking Validation": "",
+      "Decision Links": "[\"https://app.notion.com/p/7d23179f7dbf82c191f481f8d188d5d9\"]",
+      "Capability Group": "R01 Security Foundation",
+      "Flow IDs": "F13",
+      "Domain": "Security",
+      "Evidence Links": "[\"https://app.notion.com/p/f473179f7dbf82fcad5081af1a3f248a\"]",
+      "Status": "Supported / Active",
+      "Decision IDs": "D-006",
+      "Test / Evidence Required": "Audit schema + tests.",
+      "Notes": "",
+      "Requirement ID": "R01.3",
+      "url": "https://app.notion.com/p/8a73179f7dbf82a698a9013b404df591"
+    },
+    {
+      "Acceptance Criteria": "Appointment Confirmed + Attendance Present menjadi prasyarat dokumen sesi; assessment/note tidak otomatis memutasi package.",
+      "Requirement": "Sesi pertama TKA yang benar-benar terlaksana dapat menghasilkan assessment + Daily Report oleh practitioner; Package Mutation hanya terjadi sebagai event eksplisit sesuai allocation/rule yang sah.",
+      "Work Item IDs": "S06-\\*",
+      "Evidence IDs": "E-10-VN",
+      "Work Item Links": "[\"https://app.notion.com/p/e3e3179f7dbf82ee9c8801b52eaecc50\",\"https://app.notion.com/p/4d13179f7dbf822188d481dc76001df5\",\"https://app.notion.com/p/a823179f7dbf82cd883301d8ed990e52\",\"https://app.notion.com/p/d0e3179f7dbf823c8a64814c72e1694a\"]",
+      "Blocking Validation": "O-ADM-03 (Package Mutation only)",
+      "Decision Links": "[\"https://app.notion.com/p/b263179f7dbf8318830201ab40b08b1c\",\"https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5\"]",
+      "Capability Group": "R07 TKA Session",
+      "Flow IDs": "F06",
+      "Domain": "TKA",
+      "Evidence Links": "[\"https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d\"]",
+      "Status": "Requires Refinement",
+      "Decision IDs": "D-001, D-013",
+      "Test / Evidence Required": "Synthetic first-session scenarios: confirmed+present creates Draft document; absent/cancelled cannot; assert no automatic package debit.",
+      "Notes": "",
+      "Requirement ID": "R07.1",
+      "url": "https://app.notion.com/p/5623179f7dbf8399a8f701218d6836a5"
+    },
+    {
+      "Acceptance Criteria": "Reason/actor/time tersedia; enrollment lain tetap aktif; Signed Evaluation sendiri tidak mengubah closure.",
+      "Requirement": "Closure berlaku per enrollment; normal closure mengikuti evaluasi dan authority yang disetujui, administrative closure memerlukan recorded confirmation.",
+      "Work Item IDs": "S07-\\*",
+      "Evidence IDs": "E-10-VN",
+      "Work Item Links": "[\"https://app.notion.com/p/e323179f7dbf83b0ad3181f7de68a73d\",\"https://app.notion.com/p/0903179f7dbf8207975a01f41dfd852b\",\"https://app.notion.com/p/a543179f7dbf8338921201a353766453\",\"https://app.notion.com/p/d5b3179f7dbf823d9545014b9c84fbd0\"]",
+      "Blocking Validation": "O-CLN-02",
+      "Decision Links": "[\"https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5\"]",
+      "Capability Group": "R08 Evaluation & Closure",
+      "Flow IDs": "F07",
+      "Domain": "TKA",
+      "Validation Links": "[\"https://app.notion.com/p/9e63179f7dbf8297bf72017e6737c26b\"]",
+      "Evidence Links": "[\"https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d\"]",
+      "Status": "Requires Refinement",
+      "Decision IDs": "D-013",
+      "Test / Evidence Required": "Isolation/authorization/negative auto-closure tests.",
+      "Notes": "",
+      "Requirement ID": "R08.2",
+      "url": "https://app.notion.com/p/ab83179f7dbf83959829018988c055e3"
+    },
+    {
+      "Acceptance Criteria": "Field No/Tanggal/Kode Terapi/Laporan/Paraf tersedia dengan owner, signature eksplisit, versi, dan audit.",
+      "Requirement": "Daily Report TKA mengikuti struktur JMC, bukan SOAP generik, sebagai Clinical Document Draft → Signed → Amended revision.",
+      "Work Item IDs": "S06-\\*",
+      "Evidence IDs": "E-FORM-TKA-DAILY",
+      "Work Item Links": "[\"https://app.notion.com/p/e3e3179f7dbf82ee9c8801b52eaecc50\",\"https://app.notion.com/p/4d13179f7dbf822188d481dc76001df5\",\"https://app.notion.com/p/a823179f7dbf82cd883301d8ed990e52\",\"https://app.notion.com/p/d0e3179f7dbf823c8a64814c72e1694a\"]",
+      "Blocking Validation": "",
+      "Decision Links": "[\"https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5\"]",
+      "Capability Group": "R07 TKA Session",
+      "Flow IDs": "F06",
+      "Domain": "TKA",
+      "Evidence Links": "[\"https://app.notion.com/p/7b73179f7dbf821aada18163734dde0b\"]",
+      "Status": "Supported / Active",
+      "Decision IDs": "D-013",
+      "Test / Evidence Required": "Template mapping + owner-write/sign/amendment/negative-authorization scenarios.",
+      "Notes": "",
+      "Requirement ID": "R07.2",
+      "url": "https://app.notion.com/p/d253179f7dbf82d3869f01af42954746"
+    },
+    {
+      "Acceptance Criteria": "Closure/paket/jadwal satu enrollment tidak diam-diam mengubah enrollment lain.",
+      "Requirement": "ServiceEnrollment memisahkan layanan aktif per pasien dan dapat memiliki banyak practitioner.",
+      "Work Item IDs": "S05–S07 work",
+      "Evidence IDs": "E-10-VN",
+      "Work Item Links": "[\"https://app.notion.com/p/22a3179f7dbf822fbe8d0158e451982a\",\"https://app.notion.com/p/c2a3179f7dbf833297900133b22ecac5\",\"https://app.notion.com/p/a073179f7dbf825e9578010586fc1002\",\"https://app.notion.com/p/f843179f7dbf82279a70017bc3de1309\"]",
+      "Blocking Validation": "",
+      "Decision Links": "[\"https://app.notion.com/p/b263179f7dbf8318830201ab40b08b1c\"]",
+      "Capability Group": "R06 Enrollment & Package",
+      "Flow IDs": "F03",
+      "Domain": "TKA",
+      "Evidence Links": "[\"https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d\"]",
+      "Status": "Supported / Active",
+      "Decision IDs": "D-001",
+      "Test / Evidence Required": "Multi-service isolation tests.",
+      "Notes": "",
+      "Requirement ID": "R06.1",
+      "url": "https://app.notion.com/p/5db3179f7dbf82a993ff811e82d4b5a1"
+    },
+    {
+      "Acceptance Criteria": "Unauthenticated/invalid session ditolak; logout/revocation dan rate limit dapat diuji.",
+      "Requirement": "Authentication dan session control harus ditegakkan server-side.",
+      "Work Item IDs": "S03-FS-02, S04-FS-01",
+      "Evidence IDs": "E-ENGINEERING-WF",
+      "Work Item Links": "[\"https://app.notion.com/p/9e03179f7dbf8398b60001f24beaaf68\",\"https://app.notion.com/p/8ea3179f7dbf82d389c5812215196ee1\"]",
+      "Blocking Validation": "",
+      "Decision Links": "[\"https://app.notion.com/p/7d23179f7dbf82c191f481f8d188d5d9\",\"https://app.notion.com/p/adc3179f7dbf82068ace8178d2fda091\"]",
+      "Capability Group": "R01 Security Foundation",
+      "Flow IDs": "F13",
+      "Domain": "Security",
+      "Evidence Links": "[\"https://app.notion.com/p/f473179f7dbf82fcad5081af1a3f248a\"]",
+      "Status": "Supported / Active",
+      "Decision IDs": "D-006, D-010",
+      "Test / Evidence Required": "Positive/negative auth tests + CI evidence.",
+      "Notes": "",
+      "Requirement ID": "R01.1",
+      "url": "https://app.notion.com/p/5a63179f7dbf8363a9fc01f46b218561"
+    },
+    {
+      "Acceptance Criteria": "Child variant mencakup identitas anak, sekolah/kelas, wali, kontak, domisili, keluhan, dan riwayat terapi. Adult variant mencakup nama, usia, tempat/tanggal lahir, dan alamat. Tidak ada field yang diperlakukan universal tanpa authority.",
+      "Requirement": "Field intake anak dan dewasa mengikuti template operasional terbaru sebagai form variant; field wajib per kanal dan consent final masih memerlukan validasi.",
+      "Work Item IDs": "S03-UX-01",
+      "Evidence IDs": "E-15-CHAT, E-18-CHAT-INTAKE",
+      "Work Item Links": "[\"https://app.notion.com/p/ee03179f7dbf83fab38581214a129567\"]",
+      "Blocking Validation": "O-ADM-07",
+      "Decision Links": "[\"https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5\"]",
+      "Capability Group": "R04 Multi-channel Intake",
+      "Flow IDs": "F01",
+      "Domain": "Intake",
+      "Validation Links": "[\"https://app.notion.com/p/9273179f7dbf8272929f81ec5fad0d7a\"]",
+      "Evidence Links": "[\"https://app.notion.com/p/9cf3179f7dbf825c97d3818a2e08b19d\",\"https://app.notion.com/p/a493179f7dbf83f8b99001b5b0a9eecb\",\"https://app.notion.com/p/6473179f7dbf8277a4270129dc02f6f2\"]",
+      "Status": "Requires Refinement",
+      "Decision IDs": "D-013",
+      "Test / Evidence Required": "Form validation with synthetic child/adult fixtures; date-of-birth/age consistency; missing/optional field states; consent role/error states; no Patient/RM auto-create on submit.",
+      "Notes": "Template awal confirmed sebagai form variant/Template Family; mandatory channel-specific fields dan consent capture tetap O-ADM-07. D-013 tidak mengubah policy consent.",
+      "Requirement ID": "R04.3",
+      "url": "https://app.notion.com/p/fca3179f7dbf83f1aeb2010f33362c7f"
+    },
+    {
+      "Acceptance Criteria": "Kehadiran mencatat actor, waktu, alasan bila ada, dan audit; tidak ada pemotongan paket atau perubahan pembayaran otomatis hanya dari status Present/Absent.",
+      "Requirement": "Attendance untuk Appointment yang Confirmed dicatat sebagai Present atau Absent oleh Admin atau practitioner yang ditugaskan; cancel/reschedule adalah state Appointment, bukan Attendance.",
+      "Work Item IDs": "S05–S07 work",
+      "Evidence IDs": "E-10-VN",
+      "Work Item Links": "[\"https://app.notion.com/p/22a3179f7dbf822fbe8d0158e451982a\",\"https://app.notion.com/p/c2a3179f7dbf833297900133b22ecac5\",\"https://app.notion.com/p/a073179f7dbf825e9578010586fc1002\",\"https://app.notion.com/p/f843179f7dbf82279a70017bc3de1309\",\"https://app.notion.com/p/e3e3179f7dbf82ee9c8801b52eaecc50\",\"https://app.notion.com/p/4d13179f7dbf822188d481dc76001df5\",\"https://app.notion.com/p/a823179f7dbf82cd883301d8ed990e52\",\"https://app.notion.com/p/d0e3179f7dbf823c8a64814c72e1694a\"]",
+      "Blocking Validation": "O-ADM-03 (hanya konsekuensi paket/biaya dan exception)",
+      "Decision Links": "[\"https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5\"]",
+      "Capability Group": "R06 Enrollment & Package",
+      "Flow IDs": "F05",
+      "Domain": "TKA",
+      "Validation Links": "[\"https://app.notion.com/p/d7d3179f7dbf82379bf08109d07b1b2b\"]",
+      "Evidence Links": "[\"https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d\"]",
+      "Status": "Supported / Active",
+      "Decision IDs": "D-013",
+      "Test / Evidence Required": "Synthetic role scenarios Admin/assigned therapist/psychologist/doctor dan negative test unassigned role; assert attendance tidak mengubah Package/Payment.",
+      "Notes": "",
+      "Requirement ID": "R06.3",
+      "url": "https://app.notion.com/p/dd23179f7dbf828c971d01c56d1b9133"
+    },
+    {
+      "Acceptance Criteria": "Only minimum dashboard/export prototype allowed.",
+      "Requirement": "Reporting tidak difinalkan dari pernyataan 'semua rekap'; report catalogue harus memiliki field, audience, frequency, filter/export, dan PII boundary.",
+      "Work Item IDs": "S04-L-03",
+      "Evidence IDs": "E-15-VN-M",
+      "Work Item Links": "[\"https://app.notion.com/p/1583179f7dbf836db46a016e58776957\"]",
+      "Blocking Validation": "O-ADM-05",
+      "Capability Group": "R13 Migration & Reporting",
+      "Flow IDs": "F12",
+      "Domain": "Migration/Reporting",
+      "Validation Links": "[\"https://app.notion.com/p/da53179f7dbf827c9643817b94a246c7\"]",
+      "Evidence Links": "[\"https://app.notion.com/p/cd13179f7dbf835ea389813f5485861b\",\"https://app.notion.com/p/2fb3179f7dbf837b989a0163567511dd\"]",
+      "Status": "Blocked by Validation",
+      "Decision IDs": "",
+      "Test / Evidence Required": "Report acceptance samples.",
+      "Notes": "",
+      "Requirement ID": "R13.3",
+      "url": "https://app.notion.com/p/25d3179f7dbf82dfacdc0172a5fca0f5"
+    },
+    {
+      "Acceptance Criteria": "Template Family yang tepat, label service, owner, signature, versi, dan audit tersedia; tidak ada auto-closure atau cross-role access.",
+      "Requirement": "Form evaluasi JMC pada Okupasi/Wicara/Perilaku yang memiliki pola identik dipetakan sebagai shared Template Family; label service dinormalisasi internal tanpa menetapkan outcome/closure klinis.",
+      "Work Item IDs": "S07-\\*",
+      "Evidence IDs": "E-FORM-EVAL-CONFLICT",
+      "Work Item Links": "[\"https://app.notion.com/p/e323179f7dbf83b0ad3181f7de68a73d\",\"https://app.notion.com/p/a543179f7dbf8338921201a353766453\",\"https://app.notion.com/p/0903179f7dbf8207975a01f41dfd852b\",\"https://app.notion.com/p/d5b3179f7dbf823d9545014b9c84fbd0\"]",
+      "Blocking Validation": "",
+      "Decision Links": "[\"https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5\"]",
+      "Capability Group": "R08 Evaluation & Closure",
+      "Flow IDs": "F07",
+      "Domain": "TKA",
+      "Evidence Links": "[\"https://app.notion.com/p/adc3179f7dbf8338b27801524db3b3d4\"]",
+      "Status": "Supported / Active",
+      "Decision IDs": "D-013",
+      "Test / Evidence Required": "Template/version/authorization synthetic tests untuk Okupasi/Wicara/Perilaku; assert pemilihan template tidak memberi recommendation/closure otomatis.",
+      "Notes": "O-CLN-01 RESOLVED oleh D-013. Provenance file tetap dipertahankan; O-CLN-02/03 tetap mengatur authority outcome/finalisasi.",
+      "Requirement ID": "R08.3",
+      "url": "https://app.notion.com/p/5a43179f7dbf8258aaf101e916b07731"
+    },
+    {
+      "Acceptance Criteria": "Dokumen tidak publik; access/download tercatat; state dan reviewer tercatat; validitas/retention policy tetap dikonfirmasi.",
+      "Requirement": "External Clinical Document disimpan privat sebagai file asli + metadata sumber/tanggal/service context, lalu bergerak dari Received → Linked → Awaiting Review → Reviewed/Not Used; dokumen luar tidak otomatis menjadi diagnosis atau routing.",
+      "Work Item IDs": "S04-FS-02",
+      "Evidence IDs": "E-10-VN",
+      "Work Item Links": "[\"https://app.notion.com/p/9f13179f7dbf82b2828f01f8fc1394a6\",\"https://app.notion.com/p/ee03179f7dbf83fab38581214a129567\"]",
+      "Blocking Validation": "O-MGT-02",
+      "Decision Links": "[\"https://app.notion.com/p/7d23179f7dbf82c191f481f8d188d5d9\",\"https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5\"]",
+      "Capability Group": "R03 Document Archive",
+      "Flow IDs": "F01, F13",
+      "Domain": "Identity/RM",
+      "Validation Links": "[\"https://app.notion.com/p/cc03179f7dbf828fb0d781bdf983f9df\"]",
+      "Evidence Links": "[\"https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d\"]",
+      "Status": "Requires Refinement",
+      "Decision IDs": "D-006, D-013",
+      "Test / Evidence Required": "Synthetic upload/link/review/download authorization scenarios; negative test bahwa dokumen luar tidak mengubah diagnosis/routing otomatis.",
+      "Notes": "D-013 mengunci state teknis; O-MGT-02 hanya untuk policy privacy/retention dan activation.",
+      "Requirement ID": "R03.1",
+      "url": "https://app.notion.com/p/2873179f7dbf8331977f81d80f385eda"
+    },
+    {
+      "Acceptance Criteria": "Slot dan perubahan konflik dapat ditelusuri; hanya transition yang sah yang dapat menghasilkan Appointment Confirmed.",
+      "Requirement": "Appointment menyimpan layanan, practitioner, slot, status Draft/Offered/Reserved/Confirmed/Completed/Cancelled/Rescheduled, dan perubahan yang teraudit.",
+      "Work Item IDs": "S05-\\*",
+      "Evidence IDs": "E-10-VN, E-15-VN-P",
+      "Work Item Links": "[\"https://app.notion.com/p/14a3179f7dbf8356a64201130eb7c4c2\",\"https://app.notion.com/p/c2a3179f7dbf833297900133b22ecac5\",\"https://app.notion.com/p/a073179f7dbf825e9578010586fc1002\",\"https://app.notion.com/p/db13179f7dbf8365b5bd0199bc991077\",\"https://app.notion.com/p/e3e3179f7dbf82ee9c8801b52eaecc50\",\"https://app.notion.com/p/4d13179f7dbf822188d481dc76001df5\",\"https://app.notion.com/p/a823179f7dbf82cd883301d8ed990e52\",\"https://app.notion.com/p/d0e3179f7dbf823c8a64814c72e1694a\"]",
+      "Blocking Validation": "",
+      "Decision Links": "[\"https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5\"]",
+      "Capability Group": "R05 Scheduling",
+      "Flow IDs": "F04",
+      "Domain": "Scheduling",
+      "Evidence Links": "[\"https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d\",\"https://app.notion.com/p/44c3179f7dbf8249a795811082561697\"]",
+      "Status": "Supported / Active",
+      "Decision IDs": "D-013",
+      "Test / Evidence Required": "Synthetic state-transition, schedule-conflict, dan audit scenarios; no Attendance atau Payment consequence dipicu otomatis.",
+      "Notes": "",
+      "Requirement ID": "R05.1",
+      "url": "https://app.notion.com/p/4083179f7dbf82daa57c815a6a458c76"
+    },
+    {
+      "Acceptance Criteria": "No patient PII/secret appears in repo, fixture, screenshot, report, or prototype.",
+      "Requirement": "Test/evidence uses synthetic or de-identified data until real-data authorization.",
+      "Work Item IDs": "S03-QA-02",
+      "Evidence IDs": "E-ENGINEERING-WF",
+      "Work Item Links": "[\"https://app.notion.com/p/6343179f7dbf83279bc4813bc37c656e\"]",
+      "Blocking Validation": "",
+      "Decision Links": "[\"https://app.notion.com/p/adc3179f7dbf82068ace8178d2fda091\"]",
+      "Capability Group": "R15 UAT & Production",
+      "Flow IDs": "F01–F14",
+      "Domain": "Security",
+      "Evidence Links": "[\"https://app.notion.com/p/f473179f7dbf82fcad5081af1a3f248a\"]",
+      "Status": "Supported / Active",
+      "Decision IDs": "D-010",
+      "Test / Evidence Required": "Evidence policy + scan/review.",
+      "Notes": "",
+      "Requirement ID": "R15.3",
+      "url": "https://app.notion.com/p/00b3179f7dbf8271905a01e1f9cbed76"
+    },
+    {
+      "Acceptance Criteria": "Admin memverifikasi dan menyelesaikan duplicate review lebih dahulu; object operasional final dibuat melalui aksi yang diaudit.",
+      "Requirement": "Submission web atau input Admin tidak langsung membuat RM, enrollment, appointment final, atau Payment Request.",
+      "Work Item IDs": "S03-UX-01, S04-FS-02",
+      "Evidence IDs": "E-15-CHAT",
+      "Work Item Links": "[\"https://app.notion.com/p/ee03179f7dbf83fab38581214a129567\",\"https://app.notion.com/p/9f13179f7dbf82b2828f01f8fc1394a6\"]",
+      "Blocking Validation": "",
+      "Decision Links": "[\"https://app.notion.com/p/ed53179f7dbf82dd80db81c6254e0bcb\",\"https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5\"]",
+      "Capability Group": "R04 Multi-channel Intake",
+      "Flow IDs": "F01",
+      "Domain": "Intake",
+      "Evidence Links": "[\"https://app.notion.com/p/9cf3179f7dbf825c97d3818a2e08b19d\"]",
+      "Status": "Supported / Active",
+      "Decision IDs": "D-003, D-013",
+      "Test / Evidence Required": "Negative tests untuk direct creation RM/enrollment/appointment/Payment Request dari submission yang belum Verified.",
+      "Notes": "",
+      "Requirement ID": "R04.2",
+      "url": "https://app.notion.com/p/c283179f7dbf82b2abe481f0314d1e03"
+    },
+    {
+      "Acceptance Criteria": "External instrument bergerak Received → Linked → Awaiting Review → Reviewed/Not Used; data/hasil tetap owner-scoped dan tidak ada auto-score.",
+      "Requirement": "Layanan/tes khusus menyimpan reference/attachment, metadata, owner, review state, dan hasil yang ditulis profesional; tidak ada reproduction, scoring, atau interpretasi otomatis tanpa authority.",
+      "Work Item IDs": "S03-UX-02, S04-L-01, S08-UX-01, S09-*, S10-*",
+      "Evidence IDs": "E-15-VN-D, E-FORM-CHILD-PRELIM",
+      "Work Item Links": "[\"https://app.notion.com/p/f5b3179f7dbf820ea17e01e1bdcd2dfb\",\"https://app.notion.com/p/52e3179f7dbf822db71c8158eb8282e3\",\"https://app.notion.com/p/c4d3179f7dbf82a28f4e01d00d434800\",\"https://app.notion.com/p/7483179f7dbf83abab58010a29501e4d\",\"https://app.notion.com/p/e8b3179f7dbf82e2b3d581f36f41e3a1\",\"https://app.notion.com/p/e503179f7dbf8325829d816563fc77f9\",\"https://app.notion.com/p/0f83179f7dbf83ef952f0146a738286c\",\"https://app.notion.com/p/bff3179f7dbf82dda32a818aa020f3cb\",\"https://app.notion.com/p/4043179f7dbf8228a697819ff98dd078\",\"https://app.notion.com/p/0863179f7dbf83238b3901e03c7bc6e2\"]",
+      "Blocking Validation": "O-PSY-03 (full reproduction, rights, consent, atau scoring instrumen)",
+      "Decision Links": "[\"https://app.notion.com/p/0d23179f7dbf83c3b8c301ca94c7a9c4\",\"https://app.notion.com/p/6993179f7dbf829ba23e8120c0f2ca58\",\"https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5\"]",
+      "Capability Group": "R11 Special Psychology",
+      "Flow IDs": "F08, F09",
+      "Domain": "Psychology",
+      "Validation Links": "[\"https://app.notion.com/p/0553179f7dbf827e9be4819e74bb97e6\"]",
+      "Evidence Links": "[\"https://app.notion.com/p/74e3179f7dbf8330bbdb013cc028e048\",\"https://app.notion.com/p/4b53179f7dbf827d94070131c376a2f5\"]",
+      "Status": "Requires Refinement",
+      "Decision IDs": "D-005, D-011, D-013",
+      "Test / Evidence Required": "Synthetic external-instrument attach/link/review/negative-auto-score scenarios; clinical owner evidence diperlukan hanya untuk digitalisasi penuh.",
+      "Notes": "Form JMC yang diterima bukan blocker; boundary tersisa adalah rights/lifecycle instrumen khusus.",
+      "Requirement ID": "R11.1",
+      "url": "https://app.notion.com/p/1da3179f7dbf83669133818b95651bab"
+    },
+    {
+      "Acceptance Criteria": "Without production provider contract, automated send remains blocked. Delivery failure creates an auditable Admin worklist with a copyable prefilled template (guardian/patient, service, date/time; no RM) and has no appointment/package side effect.",
+      "Requirement": "Production messaging memerlukan provider, consent, template, retry/delivery, cost, dan incident ownership.",
+      "Work Item IDs": "S03-L-02, S04-L-03",
+      "Evidence IDs": "E-15-CHAT",
+      "Work Item Links": "[\"https://app.notion.com/p/c6a3179f7dbf827d8a0201a66c58b5d2\",\"https://app.notion.com/p/1583179f7dbf836db46a016e58776957\"]",
+      "Blocking Validation": "O-MGT-01 (direct provider/API production only)",
+      "Decision Links": "[\"https://app.notion.com/p/9203179f7dbf8380b7cc81742c089877\",\"https://app.notion.com/p/6993179f7dbf829ba23e8120c0f2ca58\",\"https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5\"]",
+      "Capability Group": "R12 Reminder",
+      "Flow IDs": "F10",
+      "Domain": "Reminder",
+      "Validation Links": "[\"https://app.notion.com/p/5a33179f7dbf823ca91101dc99147201\"]",
+      "Evidence Links": "[\"https://app.notion.com/p/9cf3179f7dbf825c97d3818a2e08b19d\"]",
+      "Status": "Blocked by Validation",
+      "Decision IDs": "D-004, D-011, D-013",
+      "Test / Evidence Required": "Synthetic transport-failure scenario: failed send → one idempotent worklist item → prefilled template without RM → Admin manual-send outcome/audit; provider sandbox only after O-MGT-01.",
+      "Notes": "Exact manual fallback D-004 aktif dan O-MGT-01 sekarang DEFERRED; requirement ini hanya melarang/mengatur direct provider production, bukan worklist manual V1.",
+      "Requirement ID": "R12.2",
+      "url": "https://app.notion.com/p/bc63179f7dbf825cab2701dc3909cbc6"
+    },
+    {
+      "Acceptance Criteria": "Cross-owner edit/sign ditolak; metadata Admin dipisahkan dari isi klinis; setiap Sign mencatat account/role/time/version/audit.",
+      "Requirement": "Profesional hanya mengubah dan menandatangani Clinical Document yang menjadi tanggung jawabnya; Admin mengelola metadata operasional tanpa menandatangani isi klinis.",
+      "Work Item IDs": "S03-QA-01, S04-FS-01",
+      "Evidence IDs": "E-10-VN, E-15-VN-D",
+      "Work Item Links": "[\"https://app.notion.com/p/e113179f7dbf83ff9f40810d7f425706\",\"https://app.notion.com/p/8ea3179f7dbf82d389c5812215196ee1\",\"https://app.notion.com/p/e3e3179f7dbf82ee9c8801b52eaecc50\",\"https://app.notion.com/p/4d13179f7dbf822188d481dc76001df5\",\"https://app.notion.com/p/a823179f7dbf82cd883301d8ed990e52\",\"https://app.notion.com/p/d0e3179f7dbf823c8a64814c72e1694a\",\"https://app.notion.com/p/e323179f7dbf83b0ad3181f7de68a73d\",\"https://app.notion.com/p/a543179f7dbf8338921201a353766453\",\"https://app.notion.com/p/0903179f7dbf8207975a01f41dfd852b\",\"https://app.notion.com/p/d5b3179f7dbf823d9545014b9c84fbd0\"]",
+      "Blocking Validation": "O-CLN-03",
+      "Decision Links": "[\"https://app.notion.com/p/7d23179f7dbf82c191f481f8d188d5d9\",\"https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5\"]",
+      "Capability Group": "R07 TKA Session",
+      "Flow IDs": "F13",
+      "Domain": "Security",
+      "Validation Links": "[\"https://app.notion.com/p/59b3179f7dbf825e94578116b36fde7e\"]",
+      "Evidence Links": "[\"https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d\",\"https://app.notion.com/p/74e3179f7dbf8330bbdb013cc028e048\"]",
+      "Status": "Supported / Active",
+      "Decision IDs": "D-006, D-013",
+      "Test / Evidence Required": "Object-ownership dan signature negative tests: Admin/unassigned/cross-owner tidak dapat edit atau sign clinical content.",
+      "Notes": "",
+      "Requirement ID": "R07.3",
+      "url": "https://app.notion.com/p/be83179f7dbf83fabc2501a5202d1273"
+    },
+    {
+      "Acceptance Criteria": "Semua kanal masuk lifecycle Received → Needs Information/Duplicate Review → Verified → Routed/Withdrawn yang konsisten tanpa menghapus kanal existing.",
+      "Requirement": "SITARA menerima intake dari web dan input Admin untuk WA, telepon, serta walk-in dengan source channel tercatat sebagai Intake Submission.",
+      "Work Item IDs": "S03-UX-01, S04-FS-02",
+      "Evidence IDs": "E-10-VN, E-15-CHAT",
+      "Work Item Links": "[\"https://app.notion.com/p/ee03179f7dbf83fab38581214a129567\",\"https://app.notion.com/p/9f13179f7dbf82b2828f01f8fc1394a6\"]",
+      "Blocking Validation": "",
+      "Decision Links": "[\"https://app.notion.com/p/ed53179f7dbf82dd80db81c6254e0bcb\",\"https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5\"]",
+      "Capability Group": "R04 Multi-channel Intake",
+      "Flow IDs": "F01",
+      "Domain": "Intake",
+      "Evidence Links": "[\"https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d\",\"https://app.notion.com/p/9cf3179f7dbf825c97d3818a2e08b19d\"]",
+      "Status": "Supported / Active",
+      "Decision IDs": "D-003, D-013",
+      "Test / Evidence Required": "Synthetic channel-parity scenarios termasuk balasan WhatsApp yang diinput Admin; assert tidak ada Patient/RM/appointment otomatis.",
+      "Notes": "",
+      "Requirement ID": "R04.1",
+      "url": "https://app.notion.com/p/c533179f7dbf82dc934f01839fd783dc"
+    },
+    {
+      "Acceptance Criteria": "Candidate tetap terpisah sampai Admin mengambil keputusan; semua tindakan diaudit.",
+      "Requirement": "Duplicate patient/RM diselesaikan melalui review manual, bukan auto-merge.",
+      "Work Item IDs": "S03-UX-01, S04-FS-02",
+      "Evidence IDs": "E-10-VN",
+      "Work Item Links": "[\"https://app.notion.com/p/9f13179f7dbf82b2828f01f8fc1394a6\"]",
+      "Blocking Validation": "",
+      "Decision Links": "[\"https://app.notion.com/p/ed53179f7dbf82dd80db81c6254e0bcb\",\"https://app.notion.com/p/7d23179f7dbf82c191f481f8d188d5d9\"]",
+      "Capability Group": "R02 Identity & RM",
+      "Flow IDs": "F01",
+      "Domain": "Identity/RM",
+      "Evidence Links": "[\"https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d\",\"https://app.notion.com/p/6473179f7dbf8277a4270129dc02f6f2\"]",
+      "Status": "Supported / Active",
+      "Decision IDs": "D-003, D-006",
+      "Test / Evidence Required": "Duplicate scenario + negative merge test.",
+      "Notes": "",
+      "Requirement ID": "R02.3",
+      "url": "https://app.notion.com/p/8e03179f7dbf828f94d18195fe06d48a"
+    },
+    {
+      "Acceptance Criteria": "Setelah Admin menandai pendaftaran fix, sistem membuat state initial record wajib tanpa memblokir booking; variant anak/dewasa, completion audit, dan handoff/filed ke RM atau kembali ke Admin tersedia. Record tidak hilang bila layanan lanjutan tidak diambil.",
+      "Requirement": "Setelah Admin menandai pendaftaran fix, sistem mewajibkan dan melacak initial record sesuai variant anak/dewasa, lalu mendukung handoff/filed ke RM atau return flow Admin; F02 bukan booking gate. Assessment/evaluasi/tes klinis khusus dimapping terpisah.",
+      "Work Item IDs": "S04-FS-02",
+      "Evidence IDs": "E-15-CHAT, E-FORM-CHILD-PRELIM, E-18-VN-ADMIN-OPS",
+      "Work Item Links": "[\"https://app.notion.com/p/9f13179f7dbf82b2828f01f8fc1394a6\"]",
+      "Blocking Validation": "O-ADM-07 untuk consent/field final; O-CLN/O-PSY untuk mapping assessment/evaluasi/tes klinis khusus bila berlaku.",
+      "Decision Links": "[\"https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5\"]",
+      "Capability Group": "R02 Identity & RM",
+      "Flow IDs": "F02",
+      "Domain": "Identity/RM",
+      "Validation Links": "[\"https://app.notion.com/p/9273179f7dbf8272929f81ec5fad0d7a\"]",
+      "Evidence Links": "[\"https://app.notion.com/p/9cf3179f7dbf825c97d3818a2e08b19d\",\"https://app.notion.com/p/4b53179f7dbf827d94070131c376a2f5\",\"https://app.notion.com/p/6473179f7dbf8277a4270129dc02f6f2\"]",
+      "Status": "Requires Refinement",
+      "Decision IDs": "D-013",
+      "Test / Evidence Required": "Synthetic scenarios: anak menuju Terapis, dewasa menuju Psikolog, konsultasi saja, dan tidak lanjut. Verifikasi F02 required setelah fix, variant anak/dewasa, dapat dilengkapi sambil layanan berjalan, audit handoff/filed, serta tidak ada booking gate atau form klinis khusus yang dipaksakan universal.",
+      "Notes": "Kondisi inti “pendaftaran fix” dan perilaku non-booking-gate sudah didukung oleh Session 1 dan Session 4. O-ADM-02 RESOLVED. Consent/field wajib final tetap O-ADM-07; mapping assessment/evaluasi/tes klinis khusus berada pada owner klinis. D-013 memisahkan form/template dari policy klinis khusus.",
+      "Requirement ID": "R02.4",
+      "url": "https://app.notion.com/p/4ba3179f7dbf82b5b9f08175197fb9c9"
+    },
+    {
+      "Acceptance Criteria": "V1 tidak membuat package counter Psikologi sampai policy resmi berbeda terbukti; base appointment/template/signed document tidak menunggu konflik website selesai.",
+      "Requirement": "Psikologi Dewasa memakai appointment, form JMC template-backed, dan operasi saat ini tanpa package counter; instrumen practitioner/external tetap document-assisted. Konflik website-package tidak di-auto-resolve.",
+      "Work Item IDs": "S03-UX-02, S04-L-01, S08-UX-01, S10-\\*",
+      "Evidence IDs": "E-15-VN-P, E-WEB-PSY, E-18-VN-ADMIN-OPS",
+      "Work Item Links": "[\"https://app.notion.com/p/f5b3179f7dbf820ea17e01e1bdcd2dfb\",\"https://app.notion.com/p/52e3179f7dbf822db71c8158eb8282e3\",\"https://app.notion.com/p/c4d3179f7dbf82a28f4e01d00d434800\",\"https://app.notion.com/p/bff3179f7dbf82dda32a818aa020f3cb\",\"https://app.notion.com/p/4043179f7dbf8228a697819ff98dd078\",\"https://app.notion.com/p/0863179f7dbf83238b3901e03c7bc6e2\"]",
+      "Blocking Validation": "O-PSY-01, O-PSY-02 (lifecycle dan package policy bila berbeda)",
+      "Decision Links": "[\"https://app.notion.com/p/0d23179f7dbf83c3b8c301ca94c7a9c4\",\"https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5\"]",
+      "Capability Group": "R10 Psychology Adult",
+      "Flow IDs": "F09",
+      "Domain": "Psychology",
+      "Validation Links": "[\"https://app.notion.com/p/d1f3179f7dbf8385be7f812f0ca20893\",\"https://app.notion.com/p/4d83179f7dbf8296bd68819cfae265e5\"]",
+      "Evidence Links": "[\"https://app.notion.com/p/44c3179f7dbf8249a795811082561697\",\"https://app.notion.com/p/c113179f7dbf83ea8ffa81cb1715ae54\",\"https://app.notion.com/p/6473179f7dbf8277a4270129dc02f6f2\"]",
+      "Status": "Requires Refinement",
+      "Decision IDs": "D-005, D-013",
+      "Test / Evidence Required": "Catalogue reconciliation + synthetic adult appointment/template/external-instrument scenarios; assert no package counter or auto-scoring.",
+      "Notes": "Admin operational evidence continues to support no-package practice; website conflict remains open and must not be auto-resolved.",
+      "Requirement ID": "R10.1",
+      "url": "https://app.notion.com/p/cef3179f7dbf8357b1190145a2a0a467"
+    },
+    {
+      "Acceptance Criteria": "Saldo dapat direkonsiliasi; setiap debit/correction punya reason, actor, dan link ke keputusan yang sah.",
+      "Requirement": "Package Mutation memakai ledger sebagai event eksplisit dengan reason/actor/audit; mutation tidak otomatis terjadi hanya karena Appointment, Attendance, atau Payment Evidence berubah.",
+      "Work Item IDs": "S05–S07 work",
+      "Evidence IDs": "E-10-VN",
+      "Work Item Links": "[\"https://app.notion.com/p/22a3179f7dbf822fbe8d0158e451982a\",\"https://app.notion.com/p/c2a3179f7dbf833297900133b22ecac5\",\"https://app.notion.com/p/a073179f7dbf825e9578010586fc1002\",\"https://app.notion.com/p/e3e3179f7dbf82ee9c8801b52eaecc50\",\"https://app.notion.com/p/4d13179f7dbf822188d481dc76001df5\",\"https://app.notion.com/p/a823179f7dbf82cd883301d8ed990e52\",\"https://app.notion.com/p/d0e3179f7dbf823c8a64814c72e1694a\"]",
+      "Blocking Validation": "O-ADM-03",
+      "Decision Links": "[\"https://app.notion.com/p/7d23179f7dbf82c191f481f8d188d5d9\",\"https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5\"]",
+      "Capability Group": "R06 Enrollment & Package",
+      "Flow IDs": "F05",
+      "Domain": "TKA",
+      "Validation Links": "[\"https://app.notion.com/p/d7d3179f7dbf82379bf08109d07b1b2b\"]",
+      "Evidence Links": "[\"https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d\"]",
+      "Status": "Requires Refinement",
+      "Decision IDs": "D-006, D-013",
+      "Test / Evidence Required": "Ledger reconciliation/concurrency + negative tests bahwa Present/Absent dan Payment Evidence sendiri tidak memutasi saldo.",
+      "Notes": "",
+      "Requirement ID": "R06.4",
+      "url": "https://app.notion.com/p/3a63179f7dbf83b7a8f601c9bede0063"
+    },
+    {
+      "Acceptance Criteria": "Import has mapping, dry-run, reconciliation, rollback, and signer.",
+      "Requirement": "Migration bertahap mencakup pasien aktif dan jadwal aktif yang disepakati.",
+      "Work Item IDs": "S04-FS-03",
+      "Evidence IDs": "E-15-VN-M, E-18-VN-ADMIN-OPS",
+      "Work Item Links": "[\"https://app.notion.com/p/e233179f7dbf83f2a852017a2a851ebe\"]",
+      "Blocking Validation": "O-ADM-04",
+      "Decision Links": "[\"https://app.notion.com/p/6993179f7dbf829ba23e8120c0f2ca58\"]",
+      "Capability Group": "R13 Migration & Reporting",
+      "Flow IDs": "F11",
+      "Domain": "Migration/Reporting",
+      "Validation Links": "[\"https://app.notion.com/p/f423179f7dbf8283961701bfc21c75e9\"]",
+      "Evidence Links": "[\"https://app.notion.com/p/cd13179f7dbf835ea389813f5485861b\",\"https://app.notion.com/p/6473179f7dbf8277a4270129dc02f6f2\"]",
+      "Status": "Blocked by Validation",
+      "Decision IDs": "D-011",
+      "Test / Evidence Required": "Import rehearsal.",
+      "Notes": "Active patient/schedule staged migration supported; definition/cut-off/fields/balances/signer remain O-ADM-04.",
+      "Requirement ID": "R13.1",
+      "url": "https://app.notion.com/p/56a3179f7dbf83e48e38812a98dbeb45"
+    },
+    {
+      "Acceptance Criteria": "Outcome tersimpan per enrollment dan tidak mengubah layanan lain; closure/recommendation hanya terjadi melalui action/authority yang sah.",
+      "Requirement": "Evaluation menghasilkan continuation, goal baru, layanan tambahan, atau kandidat selesai per enrollment; dokumen Signed tidak otomatis mengubah enrollment atau closure.",
+      "Work Item IDs": "S07-\\*",
+      "Evidence IDs": "E-10-VN, E-WEB-TKA",
+      "Work Item Links": "[\"https://app.notion.com/p/e323179f7dbf83b0ad3181f7de68a73d\",\"https://app.notion.com/p/0903179f7dbf8207975a01f41dfd852b\",\"https://app.notion.com/p/a543179f7dbf8338921201a353766453\",\"https://app.notion.com/p/d5b3179f7dbf823d9545014b9c84fbd0\"]",
+      "Blocking Validation": "O-CLN-02",
+      "Decision Links": "[\"https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5\"]",
+      "Capability Group": "R08 Evaluation & Closure",
+      "Flow IDs": "F07",
+      "Domain": "TKA",
+      "Validation Links": "[\"https://app.notion.com/p/9e63179f7dbf8297bf72017e6737c26b\"]",
+      "Evidence Links": "[\"https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d\",\"https://app.notion.com/p/ad93179f7dbf8345ac790133d35f06ba\"]",
+      "Status": "Requires Refinement",
+      "Decision IDs": "D-013",
+      "Test / Evidence Required": "Per-enrollment outcome + signed-not-auto-close synthetic tests.",
+      "Notes": "",
+      "Requirement ID": "R08.1",
+      "url": "https://app.notion.com/p/2543179f7dbf82adb50401c786197245"
+    }
+  ],
+  "pages": [
+    {
+      "requirement_id": "R09.1",
+      "url": "https://app.notion.com/p/48a3179f7dbf82eb9519018ea9af39f8?pvs=204",
+      "title": "R09.1",
+      "page_last_edited_at": "2026-09-25T17:59:02.359Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Tidak ada universal TKA lifecycle atau auto-scoring; records owner-scoped; base appointment/template/signed document tersedia tanpa auto-closure.",
+        "Blocking Validation": "O-PSY-01, O-PSY-03, O-PSY-04 (lifecycle, rights, dan read policy)",
+        "Capability Group": "R09 Psychology Child",
+        "Decision IDs": "D-005, D-006, D-013",
+        "Decision Links": [
+          "https://app.notion.com/p/0d23179f7dbf83c3b8c301ca94c7a9c4",
+          "https://app.notion.com/p/7d23179f7dbf82c191f481f8d188d5d9",
+          "https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5"
+        ],
+        "Domain": "Psychology",
+        "Evidence IDs": "E-15-VN-P, E-FORM-CHILD-PRELIM, E-18-CHAT-INTAKE, E-18-VN-ADMIN-OPS",
+        "Evidence Links": [
+          "https://app.notion.com/p/44c3179f7dbf8249a795811082561697",
+          "https://app.notion.com/p/4b53179f7dbf827d94070131c376a2f5",
+          "https://app.notion.com/p/6473179f7dbf8277a4270129dc02f6f2"
+        ],
+        "Flow IDs": "F08",
+        "Notes": "By-appointment dan child/adult intake variants supported; open authority hanya membatasi lifecycle/output/rights final, bukan baseline state.",
+        "Requirement": "Psikologi Anak mendukung appointment, form JMC template-backed, dokumen/assessment Draft→Signed, hasil/rekomendasi yang ditulis owner, dan follow-up; instrumen eksternal tetap document-assisted sampai lifecycle tervalidasi.",
+        "Requirement ID": "R09.1",
+        "Status": "Requires Refinement",
+        "Test / Evidence Required": "Expected synthetic scenarios untuk child appointment, template selection, owner sign, external-document reference, dan deny-by-default read; UAT klinis sesudah authority tersedia.",
+        "Validation Links": [
+          "https://app.notion.com/p/d1f3179f7dbf8385be7f812f0ca20893",
+          "https://app.notion.com/p/0553179f7dbf827e9be4819e74bb97e6",
+          "https://app.notion.com/p/1363179f7dbf8213918b015144737e02"
+        ],
+        "Work Item IDs": "S03-UX-02, S04-L-01, S08-UX-01, S09-\\*",
+        "Work Item Links": [
+          "https://app.notion.com/p/f5b3179f7dbf820ea17e01e1bdcd2dfb",
+          "https://app.notion.com/p/52e3179f7dbf822db71c8158eb8282e3",
+          "https://app.notion.com/p/c4d3179f7dbf82a28f4e01d00d434800",
+          "https://app.notion.com/p/7483179f7dbf83abab58010a29501e4d",
+          "https://app.notion.com/p/e8b3179f7dbf82e2b3d581f36f41e3a1",
+          "https://app.notion.com/p/e503179f7dbf8325829d816563fc77f9",
+          "https://app.notion.com/p/0f83179f7dbf83ef952f0146a738286c"
+        ],
+        "url": "https://app.notion.com/p/48a3179f7dbf82eb9519018ea9af39f8"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R02.1",
+      "url": "https://app.notion.com/p/8e93179f7dbf82efa005817e7686df5f?pvs=204",
+      "title": "R02.1",
+      "page_last_edited_at": "2026-09-25T17:59:02.259Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Relasi wali/pasien/RM dapat mewakili pasien anak dan kontak utama.",
+        "Blocking Validation": "",
+        "Capability Group": "R02 Identity & RM",
+        "Decision IDs": "D-003",
+        "Decision Links": [
+          "https://app.notion.com/p/ed53179f7dbf82dd80db81c6254e0bcb"
+        ],
+        "Domain": "Identity/RM",
+        "Evidence IDs": "E-10-VN, E-15-CHAT",
+        "Evidence Links": [
+          "https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d",
+          "https://app.notion.com/p/9cf3179f7dbf825c97d3818a2e08b19d"
+        ],
+        "Flow IDs": "F01",
+        "Notes": "",
+        "Requirement": "Patient, Guardian, dan Medical Record dimodelkan sebagai konsep terpisah.",
+        "Requirement ID": "R02.1",
+        "Status": "Supported / Active",
+        "Test / Evidence Required": "Schema/migration + UI flow test.",
+        "Work Item IDs": "S04-FS-02",
+        "Work Item Links": [
+          "https://app.notion.com/p/9f13179f7dbf82b2828f01f8fc1394a6"
+        ],
+        "url": "https://app.notion.com/p/8e93179f7dbf82efa005817e7686df5f"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R14.1",
+      "url": "https://app.notion.com/p/cfe3179f7dbf82ef900d0105e31ea2cb?pvs=204",
+      "title": "R14.1",
+      "page_last_edited_at": "2026-09-25T17:59:02.155Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "No real-time coupling; controlled export/import fallback.",
+        "Blocking Validation": "O-MGT-04",
+        "Capability Group": "R14 Integration",
+        "Decision IDs": "D-011",
+        "Decision Links": [
+          "https://app.notion.com/p/6993179f7dbf829ba23e8120c0f2ca58"
+        ],
+        "Domain": "Integration/UAT",
+        "Evidence IDs": "E-15-CHAT",
+        "Evidence Links": [
+          "https://app.notion.com/p/9cf3179f7dbf825c97d3818a2e08b19d"
+        ],
+        "Flow IDs": "F14",
+        "Notes": "",
+        "Requirement": "Integration remains readiness/inventory only until target system and owner are identified.",
+        "Requirement ID": "R14.1",
+        "Status": "Blocked by Validation",
+        "Test / Evidence Required": "Interface inventory + failure contract.",
+        "Validation Links": [
+          "https://app.notion.com/p/1903179f7dbf82d3996d8144ccc0744f"
+        ],
+        "Work Item IDs": "S04-FS-03",
+        "Work Item Links": [
+          "https://app.notion.com/p/e233179f7dbf83f2a852017a2a851ebe"
+        ],
+        "url": "https://app.notion.com/p/cfe3179f7dbf82ef900d0105e31ea2cb"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R12.1",
+      "url": "https://app.notion.com/p/a1c3179f7dbf8274900b017be4697500?pvs=204",
+      "title": "R12.1",
+      "page_last_edited_at": "2026-09-25T17:59:01.944Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Eligible Appointment masuk scheduled reminder/worklist tanpa mengubah Appointment/Attendance/Package/Payment; worklist menyimpan hasil manual send yang diaudit.",
+        "Blocking Validation": "",
+        "Capability Group": "R12 Reminder",
+        "Decision IDs": "D-004, D-013",
+        "Decision Links": [
+          "https://app.notion.com/p/9203179f7dbf8380b7cc81742c089877",
+          "https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5"
+        ],
+        "Domain": "Reminder",
+        "Evidence IDs": "E-15-CHAT",
+        "Evidence Links": [
+          "https://app.notion.com/p/9cf3179f7dbf825c97d3818a2e08b19d"
+        ],
+        "Flow IDs": "F10",
+        "Notes": "",
+        "Requirement": "Reminder target dijadwalkan H-1 pukul 15.45 ke satu wali utama melalui worklist/manual-assisted V1; Admin mencatat sent/not-sent/follow-up.",
+        "Requirement ID": "R12.1",
+        "Status": "Supported / Active",
+        "Test / Evidence Required": "Synthetic scheduling/timezone/template/worklist outcome tests; assert manual send failure/success has no appointment/package side effect.",
+        "Work Item IDs": "S03-UX-03, S05-\\*",
+        "Work Item Links": [
+          "https://app.notion.com/p/55a3179f7dbf834186d981807ab2bb47",
+          "https://app.notion.com/p/9c63179f7dbf83d587e081822c7f7b49",
+          "https://app.notion.com/p/9613179f7dbf829592b6011fd87f17fa",
+          "https://app.notion.com/p/1c33179f7dbf82178b2d0145d0a90e8b",
+          "https://app.notion.com/p/f843179f7dbf82279a70017bc3de1309"
+        ],
+        "url": "https://app.notion.com/p/a1c3179f7dbf8274900b017be4697500"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R06.2",
+      "url": "https://app.notion.com/p/a223179f7dbf82fba69301c8ecc7e019?pvs=204",
+      "title": "R06.2",
+      "page_last_edited_at": "2026-09-25T17:59:01.681Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Tidak ada satu counter global pasien; allocation dan balance dapat ditelusuri.",
+        "Blocking Validation": "",
+        "Capability Group": "R06 Enrollment & Package",
+        "Decision IDs": "",
+        "Domain": "TKA",
+        "Evidence IDs": "E-10-VN",
+        "Evidence Links": [
+          "https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d"
+        ],
+        "Flow IDs": "F05",
+        "Notes": "",
+        "Requirement": "PackageAllocation dapat dibagi Okupasi–Wicara; Perilaku dan Pedagogi terpisah.",
+        "Requirement ID": "R06.2",
+        "Status": "Supported / Active",
+        "Test / Evidence Required": "Ledger/allocation tests.",
+        "Work Item IDs": "S05–S07 work",
+        "Work Item Links": [
+          "https://app.notion.com/p/22a3179f7dbf822fbe8d0158e451982a",
+          "https://app.notion.com/p/c2a3179f7dbf833297900133b22ecac5",
+          "https://app.notion.com/p/a073179f7dbf825e9578010586fc1002",
+          "https://app.notion.com/p/f843179f7dbf82279a70017bc3de1309"
+        ],
+        "url": "https://app.notion.com/p/a223179f7dbf82fba69301c8ecc7e019"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R02.2",
+      "url": "https://app.notion.com/p/7233179f7dbf8387a20c81e6b8d168a0?pvs=204",
+      "title": "R02.2",
+      "page_last_edited_at": "2026-09-25T17:59:01.505Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Submission dapat diverifikasi dan berstatus RM pending; candidate duplicate tidak membuat RM kedua; RM terbit hanya melalui tindakan Admin yang diaudit. Unique key/approver final tetap mengikuti authority.",
+        "Blocking Validation": "O-ADM-01",
+        "Capability Group": "R02 Identity & RM",
+        "Decision IDs": "D-003, D-013",
+        "Decision Links": [
+          "https://app.notion.com/p/ed53179f7dbf82dd80db81c6254e0bcb",
+          "https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5"
+        ],
+        "Domain": "Identity/RM",
+        "Evidence IDs": "E-10-VN, E-18-CHAT-INTAKE, E-18-VN-ADMIN-OPS",
+        "Evidence Links": [
+          "https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d",
+          "https://app.notion.com/p/a493179f7dbf83f8b99001b5b0a9eecb",
+          "https://app.notion.com/p/6473179f7dbf8277a4270129dc02f6f2"
+        ],
+        "Flow IDs": "F01",
+        "Notes": "Manual/asynchronous RM creation dan penerbitannya oleh Admin sudah dikonfirmasi; state Intake Submission dan RM pending/issued dikunci D-013. Unique key/field serta threshold historical matching vs daftar ulang tetap O-ADM-01.",
+        "Requirement": "Satu pasien memakai satu RM walaupun memiliki banyak layanan/praktisi; RM dibuat/diisukan manual oleh Admin, dapat berstatus pending/issued, dan tidak auto-created dari Intake Submission.",
+        "Requirement ID": "R02.2",
+        "Status": "Requires Refinement",
+        "Test / Evidence Required": "Synthetic duplicate scenarios: pasien baru, pasien lama ditemukan, record lama tidak ditemukan, dan RM pending/issued; negative test bahwa submit web tidak membuat/merge RM otomatis.",
+        "Validation Links": [
+          "https://app.notion.com/p/f783179f7dbf8302a4d801f616b9fd9d"
+        ],
+        "Work Item IDs": "S04-FS-02",
+        "Work Item Links": [
+          "https://app.notion.com/p/9f13179f7dbf82b2828f01f8fc1394a6",
+          "https://app.notion.com/p/ee03179f7dbf83fab38581214a129567"
+        ],
+        "url": "https://app.notion.com/p/7233179f7dbf8387a20c81e6b8d168a0"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R13.2",
+      "url": "https://app.notion.com/p/01e3179f7dbf8228978d81c3bf4408a9?pvs=204",
+      "title": "R13.2",
+      "page_last_edited_at": "2026-09-25T17:59:01.211Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Legacy archive remains controlled reference; new/active records follow approved cut-off.",
+        "Blocking Validation": "",
+        "Capability Group": "R13 Migration & Reporting",
+        "Decision IDs": "",
+        "Domain": "Migration/Reporting",
+        "Evidence IDs": "E-15-VN-M, E-18-VN-ADMIN-OPS",
+        "Evidence Links": [
+          "https://app.notion.com/p/cd13179f7dbf835ea389813f5485861b",
+          "https://app.notion.com/p/6473179f7dbf8277a4270129dc02f6f2"
+        ],
+        "Flow IDs": "F11",
+        "Notes": "No bulk historical RM transcription remains active boundary.",
+        "Requirement": "Rekam medis historis sejak 2020 tidak ditranskrip massal.",
+        "Requirement ID": "R13.2",
+        "Status": "Supported / Active",
+        "Test / Evidence Required": "Boundary verification.",
+        "Work Item IDs": "S04-FS-03",
+        "Work Item Links": [
+          "https://app.notion.com/p/e233179f7dbf83f2a852017a2a851ebe"
+        ],
+        "url": "https://app.notion.com/p/01e3179f7dbf8228978d81c3bf4408a9"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R15.2",
+      "url": "https://app.notion.com/p/4f83179f7dbf83babc9501098a84027a?pvs=204",
+      "title": "R15.2",
+      "page_last_edited_at": "2026-09-25T17:59:01.021Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "No production/go-live claim before all gates.",
+        "Blocking Validation": "O-MGT-02, O-MGT-03",
+        "Capability Group": "R15 UAT & Production",
+        "Decision IDs": "D-008, D-011",
+        "Decision Links": [
+          "https://app.notion.com/p/8273179f7dbf8254bf5b81b8e8a1c113",
+          "https://app.notion.com/p/6993179f7dbf829ba23e8120c0f2ca58"
+        ],
+        "Domain": "Integration/UAT",
+        "Evidence IDs": "E-ENGINEERING-WF",
+        "Evidence Links": [
+          "https://app.notion.com/p/f473179f7dbf82fcad5081af1a3f248a"
+        ],
+        "Flow IDs": "F14",
+        "Notes": "",
+        "Requirement": "Go-live requires authorized sign-off, 0 open P0/P1, recovery, migration/cutover, operational owner, monitoring, rollback, and residual-risk decision.",
+        "Requirement ID": "R15.2",
+        "Status": "Blocked by Validation",
+        "Test / Evidence Required": "UAT/recovery/operability evidence.",
+        "Validation Links": [
+          "https://app.notion.com/p/cc03179f7dbf828fb0d781bdf983f9df",
+          "https://app.notion.com/p/6d53179f7dbf836c98970149692931b0"
+        ],
+        "Work Item IDs": "S11–S13 work",
+        "Work Item Links": [
+          "https://app.notion.com/p/56b3179f7dbf8358b6e401450a43bb3d",
+          "https://app.notion.com/p/1993179f7dbf83b1bb0b0134191b5503",
+          "https://app.notion.com/p/d533179f7dbf83c78ac501eb5ac61281",
+          "https://app.notion.com/p/0233179f7dbf82ca81b9019fa92ff7ed",
+          "https://app.notion.com/p/39c3179f7dbf82ddb0b3018950ca33f1",
+          "https://app.notion.com/p/9f43179f7dbf8219a788018de82e7f93",
+          "https://app.notion.com/p/b243179f7dbf8332b40681d6aed4dfcc",
+          "https://app.notion.com/p/1883179f7dbf823ea8ae812c3806d904",
+          "https://app.notion.com/p/1613179f7dbf823cb2b481f38780b286",
+          "https://app.notion.com/p/8693179f7dbf82f7a2cf01fe08a3c796",
+          "https://app.notion.com/p/0de3179f7dbf83eebbb781752007a0d6",
+          "https://app.notion.com/p/c4a3179f7dbf83fb8c1901e48debe589"
+        ],
+        "url": "https://app.notion.com/p/4f83179f7dbf83babc9501098a84027a"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R05.2",
+      "url": "https://app.notion.com/p/8d83179f7dbf83d1b79b01e7f3c60d75?pvs=204",
+      "title": "R05.2",
+      "page_last_edited_at": "2026-09-25T17:59:00.713Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Joined order is traceable; Admin may offer an available slot to the earliest waiting candidate and record accept/decline/leave. Capacity/collision configuration remains manual until O-ADM-06 is final.",
+        "Blocking Validation": "O-ADM-06 (capacity/collision configuration only)",
+        "Capability Group": "R05 Scheduling",
+        "Decision IDs": "",
+        "Domain": "Scheduling",
+        "Evidence IDs": "E-10-VN, E-18-VN-ADMIN-OPS, E-09-OPS-ARTIFACTS",
+        "Evidence Links": [
+          "https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d",
+          "https://app.notion.com/p/6473179f7dbf8277a4270129dc02f6f2",
+          "https://app.notion.com/p/2fb3179f7dbf837b989a0163567511dd"
+        ],
+        "Flow IDs": "F04",
+        "Notes": "FIFO/manual promotion is supported; service-specific capacity and offer expiry remain validation.",
+        "Requirement": "Waiting list TKA mengikuti urutan pendaftaran dan Admin mengelola offer/accept/decline.",
+        "Requirement ID": "R05.2",
+        "Status": "Supported / Active",
+        "Test / Evidence Required": "FIFO synthetic scenarios: full slot, ordered waitlist, earliest candidate accepts/declines/leaves, next candidate promoted; verify no hidden auto-reschedule or capacity inference.",
+        "Validation Links": [
+          "https://app.notion.com/p/5263179f7dbf8283901c013adae39fbf"
+        ],
+        "Work Item IDs": "S05-\\*",
+        "Work Item Links": [
+          "https://app.notion.com/p/14a3179f7dbf8356a64201130eb7c4c2",
+          "https://app.notion.com/p/c2a3179f7dbf833297900133b22ecac5",
+          "https://app.notion.com/p/a073179f7dbf825e9578010586fc1002",
+          "https://app.notion.com/p/db13179f7dbf8365b5bd0199bc991077"
+        ],
+        "url": "https://app.notion.com/p/8d83179f7dbf83d1b79b01e7f3c60d75"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R01.2",
+      "url": "https://app.notion.com/p/89b3179f7dbf82a4b09981b20a962542?pvs=204",
+      "title": "R01.2",
+      "page_last_edited_at": "2026-09-25T17:59:00.383Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Unauthorized API access ditolak dan menghasilkan audit/denial evidence.",
+        "Blocking Validation": "O-PSY-04",
+        "Capability Group": "R01 Security Foundation",
+        "Decision IDs": "D-006",
+        "Decision Links": [
+          "https://app.notion.com/p/7d23179f7dbf82c191f481f8d188d5d9"
+        ],
+        "Domain": "Security",
+        "Evidence IDs": "E-15-VN-D, E-ENGINEERING-WF",
+        "Evidence Links": [
+          "https://app.notion.com/p/74e3179f7dbf8330bbdb013cc028e048",
+          "https://app.notion.com/p/f473179f7dbf82fcad5081af1a3f248a"
+        ],
+        "Flow IDs": "F13",
+        "Notes": "Cross-role read matrix tetap terbuka.",
+        "Requirement": "RBAC dan object-level authorization menggunakan deny-by-default; UI hiding bukan kontrol keamanan.",
+        "Requirement ID": "R01.2",
+        "Status": "Supported / Active",
+        "Test / Evidence Required": "Authorization matrix + negative tests.",
+        "Validation Links": [
+          "https://app.notion.com/p/1363179f7dbf8213918b015144737e02"
+        ],
+        "Work Item IDs": "S03-FS-04, S04-FS-01",
+        "Work Item Links": [
+          "https://app.notion.com/p/2353179f7dbf83e2baaf010e54842c8a",
+          "https://app.notion.com/p/8ea3179f7dbf82d389c5812215196ee1"
+        ],
+        "url": "https://app.notion.com/p/89b3179f7dbf82a4b09981b20a962542"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R15.1",
+      "url": "https://app.notion.com/p/b6e3179f7dbf83efbae381be29df7fb0?pvs=204",
+      "title": "R15.1",
+      "page_last_edited_at": "2026-09-25T17:59:00.121Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Role-based scenarios exist; signer fields remain unassigned until authority confirms.",
+        "Blocking Validation": "O-MGT-03",
+        "Capability Group": "R15 UAT & Production",
+        "Decision IDs": "D-008",
+        "Decision Links": [
+          "https://app.notion.com/p/8273179f7dbf8254bf5b81b8e8a1c113"
+        ],
+        "Domain": "Integration/UAT",
+        "Evidence IDs": "E-15-CHAT",
+        "Evidence Links": [
+          "https://app.notion.com/p/9cf3179f7dbf825c97d3818a2e08b19d"
+        ],
+        "Flow IDs": "F14",
+        "Notes": "",
+        "Requirement": "UAT participants include Admin, Terapis, and Psikolog; participant is not automatically signer.",
+        "Requirement ID": "R15.1",
+        "Status": "Requires Refinement",
+        "Test / Evidence Required": "UAT role matrix.",
+        "Validation Links": [
+          "https://app.notion.com/p/6d53179f7dbf836c98970149692931b0"
+        ],
+        "Work Item IDs": "S03-QA-03",
+        "Work Item Links": [
+          "https://app.notion.com/p/18e3179f7dbf835590f80114c6b15876"
+        ],
+        "url": "https://app.notion.com/p/b6e3179f7dbf83efbae381be29df7fb0"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R06.5",
+      "url": "https://app.notion.com/p/dce3179f7dbf8359ba9e01f241579573?pvs=204",
+      "title": "R06.5",
+      "page_last_edited_at": "2026-09-25T17:59:00.067Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Sistem menyimpan Request → Evidence Submitted → Verified/Rejected/Waived/Expired tanpa auto-forfeit/no-show atau auto-mutation.",
+        "Blocking Validation": "O-ADM-03 (matriks konsekuensi per layanan)",
+        "Capability Group": "R06 Enrollment & Package",
+        "Decision IDs": "D-013",
+        "Decision Links": [
+          "https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5"
+        ],
+        "Domain": "TKA",
+        "Evidence IDs": "E-10-VN, E-15-VN-P",
+        "Evidence Links": [
+          "https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d",
+          "https://app.notion.com/p/44c3179f7dbf8249a795811082561697",
+          "https://app.notion.com/p/6473179f7dbf8277a4270129dc02f6f2"
+        ],
+        "Flow IDs": "F05",
+        "Notes": "D-013 mengunci state teknis; O-ADM-03 hanya memblokir policy consequence.",
+        "Requirement": "Payment Request/Evidence dicatat terpisah dan diverifikasi manual; konsekuensi pembayaran terhadap package/booking tetap keputusan operasional sampai matrix per layanan disahkan.",
+        "Requirement ID": "R06.5",
+        "Status": "Requires Refinement",
+        "Test / Evidence Required": "Synthetic request/evidence/manual-verification scenarios; assert no automatic appointment/package mutation sebelum matrix disetujui.",
+        "Validation Links": [
+          "https://app.notion.com/p/d7d3179f7dbf82379bf08109d07b1b2b"
+        ],
+        "Work Item IDs": "S05-\\*",
+        "Work Item Links": [
+          "https://app.notion.com/p/22a3179f7dbf822fbe8d0158e451982a",
+          "https://app.notion.com/p/c2a3179f7dbf833297900133b22ecac5",
+          "https://app.notion.com/p/a073179f7dbf825e9578010586fc1002",
+          "https://app.notion.com/p/f843179f7dbf82279a70017bc3de1309",
+          "https://app.notion.com/p/e3e3179f7dbf82ee9c8801b52eaecc50",
+          "https://app.notion.com/p/4d13179f7dbf822188d481dc76001df5",
+          "https://app.notion.com/p/a823179f7dbf82cd883301d8ed990e52",
+          "https://app.notion.com/p/d0e3179f7dbf823c8a64814c72e1694a"
+        ],
+        "url": "https://app.notion.com/p/dce3179f7dbf8359ba9e01f241579573"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R05.3",
+      "url": "https://app.notion.com/p/3133179f7dbf83f7bfba01b8841c6401?pvs=204",
+      "title": "R05.3",
+      "page_last_edited_at": "2026-09-25T17:59:00.011Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Actor, time, reason, old/new slot, dan impact tercatat. Known exceptions tetap manual dan tidak memutasi paket/pembayaran otomatis.",
+        "Blocking Validation": "O-ADM-03",
+        "Capability Group": "R05 Scheduling",
+        "Decision IDs": "D-013",
+        "Decision Links": [
+          "https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5"
+        ],
+        "Domain": "Scheduling",
+        "Evidence IDs": "E-10-VN, E-15-VN-P, E-18-VN-ADMIN-OPS, E-09-OPS-ARTIFACTS",
+        "Evidence Links": [
+          "https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d",
+          "https://app.notion.com/p/44c3179f7dbf8249a795811082561697",
+          "https://app.notion.com/p/6473179f7dbf8277a4270129dc02f6f2",
+          "https://app.notion.com/p/2fb3179f7dbf837b989a0163567511dd"
+        ],
+        "Flow IDs": "F04, F05",
+        "Notes": "Observed rules partial dan mungkin beda per layanan; D-013 memisahkan object state, O-ADM-03 tetap diperlukan untuk matrix final.",
+        "Requirement": "Cancellation, no-show, dan reschedule dicatat sebagai event/state Appointment, bukan overwrite jadwal atau Attendance; konsekuensi paket/pembayaran tetap terpisah dan manual sampai matrix disahkan.",
+        "Requirement ID": "R05.3",
+        "Status": "Requires Refinement",
+        "Test / Evidence Required": "Synthetic exception-matrix tests for reschedule with availability, notified cancellation, late/no-show, afternoon/pedagogy prepayment, and Psychology fee; assert no automatic package/payment mutation until matrix is approved.",
+        "Validation Links": [
+          "https://app.notion.com/p/d7d3179f7dbf82379bf08109d07b1b2b"
+        ],
+        "Work Item IDs": "S05-\\*",
+        "Work Item Links": [
+          "https://app.notion.com/p/14a3179f7dbf8356a64201130eb7c4c2",
+          "https://app.notion.com/p/c2a3179f7dbf833297900133b22ecac5",
+          "https://app.notion.com/p/a073179f7dbf825e9578010586fc1002",
+          "https://app.notion.com/p/db13179f7dbf8365b5bd0199bc991077"
+        ],
+        "url": "https://app.notion.com/p/3133179f7dbf83f7bfba01b8841c6401"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R01.3",
+      "url": "https://app.notion.com/p/8a73179f7dbf82a698a9013b404df591?pvs=204",
+      "title": "R01.3",
+      "page_last_edited_at": "2026-09-25T17:58:59.932Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Actor, time, object, action, result, dan reason tersedia untuk event sensitif.",
+        "Blocking Validation": "",
+        "Capability Group": "R01 Security Foundation",
+        "Decision IDs": "D-006",
+        "Decision Links": [
+          "https://app.notion.com/p/7d23179f7dbf82c191f481f8d188d5d9"
+        ],
+        "Domain": "Security",
+        "Evidence IDs": "E-ENGINEERING-WF",
+        "Evidence Links": [
+          "https://app.notion.com/p/f473179f7dbf82fcad5081af1a3f248a"
+        ],
+        "Flow IDs": "F13",
+        "Notes": "",
+        "Requirement": "Sensitive action dan access menghasilkan AuditEvent yang dapat ditelusuri.",
+        "Requirement ID": "R01.3",
+        "Status": "Supported / Active",
+        "Test / Evidence Required": "Audit schema + tests.",
+        "Work Item IDs": "S03-FS-04, S04-FS-01",
+        "Work Item Links": [
+          "https://app.notion.com/p/2353179f7dbf83e2baaf010e54842c8a",
+          "https://app.notion.com/p/8ea3179f7dbf82d389c5812215196ee1"
+        ],
+        "url": "https://app.notion.com/p/8a73179f7dbf82a698a9013b404df591"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R07.1",
+      "url": "https://app.notion.com/p/5623179f7dbf8399a8f701218d6836a5?pvs=204",
+      "title": "R07.1",
+      "page_last_edited_at": "2026-09-25T17:58:59.874Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Appointment Confirmed + Attendance Present menjadi prasyarat dokumen sesi; assessment/note tidak otomatis memutasi package.",
+        "Blocking Validation": "O-ADM-03 (Package Mutation only)",
+        "Capability Group": "R07 TKA Session",
+        "Decision IDs": "D-001, D-013",
+        "Decision Links": [
+          "https://app.notion.com/p/b263179f7dbf8318830201ab40b08b1c",
+          "https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5"
+        ],
+        "Domain": "TKA",
+        "Evidence IDs": "E-10-VN",
+        "Evidence Links": [
+          "https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d"
+        ],
+        "Flow IDs": "F06",
+        "Notes": "",
+        "Requirement": "Sesi pertama TKA yang benar-benar terlaksana dapat menghasilkan assessment + Daily Report oleh practitioner; Package Mutation hanya terjadi sebagai event eksplisit sesuai allocation/rule yang sah.",
+        "Requirement ID": "R07.1",
+        "Status": "Requires Refinement",
+        "Test / Evidence Required": "Synthetic first-session scenarios: confirmed+present creates Draft document; absent/cancelled cannot; assert no automatic package debit.",
+        "Work Item IDs": "S06-\\*",
+        "Work Item Links": [
+          "https://app.notion.com/p/e3e3179f7dbf82ee9c8801b52eaecc50",
+          "https://app.notion.com/p/4d13179f7dbf822188d481dc76001df5",
+          "https://app.notion.com/p/a823179f7dbf82cd883301d8ed990e52",
+          "https://app.notion.com/p/d0e3179f7dbf823c8a64814c72e1694a"
+        ],
+        "url": "https://app.notion.com/p/5623179f7dbf8399a8f701218d6836a5"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R08.2",
+      "url": "https://app.notion.com/p/ab83179f7dbf83959829018988c055e3?pvs=204",
+      "title": "R08.2",
+      "page_last_edited_at": "2026-09-25T17:58:59.813Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Reason/actor/time tersedia; enrollment lain tetap aktif; Signed Evaluation sendiri tidak mengubah closure.",
+        "Blocking Validation": "O-CLN-02",
+        "Capability Group": "R08 Evaluation & Closure",
+        "Decision IDs": "D-013",
+        "Decision Links": [
+          "https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5"
+        ],
+        "Domain": "TKA",
+        "Evidence IDs": "E-10-VN",
+        "Evidence Links": [
+          "https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d"
+        ],
+        "Flow IDs": "F07",
+        "Notes": "",
+        "Requirement": "Closure berlaku per enrollment; normal closure mengikuti evaluasi dan authority yang disetujui, administrative closure memerlukan recorded confirmation.",
+        "Requirement ID": "R08.2",
+        "Status": "Requires Refinement",
+        "Test / Evidence Required": "Isolation/authorization/negative auto-closure tests.",
+        "Validation Links": [
+          "https://app.notion.com/p/9e63179f7dbf8297bf72017e6737c26b"
+        ],
+        "Work Item IDs": "S07-\\*",
+        "Work Item Links": [
+          "https://app.notion.com/p/e323179f7dbf83b0ad3181f7de68a73d",
+          "https://app.notion.com/p/0903179f7dbf8207975a01f41dfd852b",
+          "https://app.notion.com/p/a543179f7dbf8338921201a353766453",
+          "https://app.notion.com/p/d5b3179f7dbf823d9545014b9c84fbd0"
+        ],
+        "url": "https://app.notion.com/p/ab83179f7dbf83959829018988c055e3"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R07.2",
+      "url": "https://app.notion.com/p/d253179f7dbf82d3869f01af42954746?pvs=204",
+      "title": "R07.2",
+      "page_last_edited_at": "2026-09-25T17:58:59.724Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Field No/Tanggal/Kode Terapi/Laporan/Paraf tersedia dengan owner, signature eksplisit, versi, dan audit.",
+        "Blocking Validation": "",
+        "Capability Group": "R07 TKA Session",
+        "Decision IDs": "D-013",
+        "Decision Links": [
+          "https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5"
+        ],
+        "Domain": "TKA",
+        "Evidence IDs": "E-FORM-TKA-DAILY",
+        "Evidence Links": [
+          "https://app.notion.com/p/7b73179f7dbf821aada18163734dde0b"
+        ],
+        "Flow IDs": "F06",
+        "Notes": "",
+        "Requirement": "Daily Report TKA mengikuti struktur JMC, bukan SOAP generik, sebagai Clinical Document Draft → Signed → Amended revision.",
+        "Requirement ID": "R07.2",
+        "Status": "Supported / Active",
+        "Test / Evidence Required": "Template mapping + owner-write/sign/amendment/negative-authorization scenarios.",
+        "Work Item IDs": "S06-\\*",
+        "Work Item Links": [
+          "https://app.notion.com/p/e3e3179f7dbf82ee9c8801b52eaecc50",
+          "https://app.notion.com/p/4d13179f7dbf822188d481dc76001df5",
+          "https://app.notion.com/p/a823179f7dbf82cd883301d8ed990e52",
+          "https://app.notion.com/p/d0e3179f7dbf823c8a64814c72e1694a"
+        ],
+        "url": "https://app.notion.com/p/d253179f7dbf82d3869f01af42954746"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R06.1",
+      "url": "https://app.notion.com/p/5db3179f7dbf82a993ff811e82d4b5a1?pvs=204",
+      "title": "R06.1",
+      "page_last_edited_at": "2026-09-25T17:58:58.982Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Closure/paket/jadwal satu enrollment tidak diam-diam mengubah enrollment lain.",
+        "Blocking Validation": "",
+        "Capability Group": "R06 Enrollment & Package",
+        "Decision IDs": "D-001",
+        "Decision Links": [
+          "https://app.notion.com/p/b263179f7dbf8318830201ab40b08b1c"
+        ],
+        "Domain": "TKA",
+        "Evidence IDs": "E-10-VN",
+        "Evidence Links": [
+          "https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d"
+        ],
+        "Flow IDs": "F03",
+        "Notes": "",
+        "Requirement": "ServiceEnrollment memisahkan layanan aktif per pasien dan dapat memiliki banyak practitioner.",
+        "Requirement ID": "R06.1",
+        "Status": "Supported / Active",
+        "Test / Evidence Required": "Multi-service isolation tests.",
+        "Work Item IDs": "S05–S07 work",
+        "Work Item Links": [
+          "https://app.notion.com/p/22a3179f7dbf822fbe8d0158e451982a",
+          "https://app.notion.com/p/c2a3179f7dbf833297900133b22ecac5",
+          "https://app.notion.com/p/a073179f7dbf825e9578010586fc1002",
+          "https://app.notion.com/p/f843179f7dbf82279a70017bc3de1309"
+        ],
+        "url": "https://app.notion.com/p/5db3179f7dbf82a993ff811e82d4b5a1"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R01.1",
+      "url": "https://app.notion.com/p/5a63179f7dbf8363a9fc01f46b218561?pvs=204",
+      "title": "R01.1",
+      "page_last_edited_at": "2026-09-25T17:58:58.924Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Unauthenticated/invalid session ditolak; logout/revocation dan rate limit dapat diuji.",
+        "Blocking Validation": "",
+        "Capability Group": "R01 Security Foundation",
+        "Decision IDs": "D-006, D-010",
+        "Decision Links": [
+          "https://app.notion.com/p/7d23179f7dbf82c191f481f8d188d5d9",
+          "https://app.notion.com/p/adc3179f7dbf82068ace8178d2fda091"
+        ],
+        "Domain": "Security",
+        "Evidence IDs": "E-ENGINEERING-WF",
+        "Evidence Links": [
+          "https://app.notion.com/p/f473179f7dbf82fcad5081af1a3f248a"
+        ],
+        "Flow IDs": "F13",
+        "Notes": "",
+        "Requirement": "Authentication dan session control harus ditegakkan server-side.",
+        "Requirement ID": "R01.1",
+        "Status": "Supported / Active",
+        "Test / Evidence Required": "Positive/negative auth tests + CI evidence.",
+        "Work Item IDs": "S03-FS-02, S04-FS-01",
+        "Work Item Links": [
+          "https://app.notion.com/p/9e03179f7dbf8398b60001f24beaaf68",
+          "https://app.notion.com/p/8ea3179f7dbf82d389c5812215196ee1"
+        ],
+        "url": "https://app.notion.com/p/5a63179f7dbf8363a9fc01f46b218561"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R04.3",
+      "url": "https://app.notion.com/p/fca3179f7dbf83f1aeb2010f33362c7f?pvs=204",
+      "title": "R04.3",
+      "page_last_edited_at": "2026-09-25T17:58:58.872Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Child variant mencakup identitas anak, sekolah/kelas, wali, kontak, domisili, keluhan, dan riwayat terapi. Adult variant mencakup nama, usia, tempat/tanggal lahir, dan alamat. Tidak ada field yang diperlakukan universal tanpa authority.",
+        "Blocking Validation": "O-ADM-07",
+        "Capability Group": "R04 Multi-channel Intake",
+        "Decision IDs": "D-013",
+        "Decision Links": [
+          "https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5"
+        ],
+        "Domain": "Intake",
+        "Evidence IDs": "E-15-CHAT, E-18-CHAT-INTAKE",
+        "Evidence Links": [
+          "https://app.notion.com/p/9cf3179f7dbf825c97d3818a2e08b19d",
+          "https://app.notion.com/p/a493179f7dbf83f8b99001b5b0a9eecb",
+          "https://app.notion.com/p/6473179f7dbf8277a4270129dc02f6f2"
+        ],
+        "Flow IDs": "F01",
+        "Notes": "Template awal confirmed sebagai form variant/Template Family; mandatory channel-specific fields dan consent capture tetap O-ADM-07. D-013 tidak mengubah policy consent.",
+        "Requirement": "Field intake anak dan dewasa mengikuti template operasional terbaru sebagai form variant; field wajib per kanal dan consent final masih memerlukan validasi.",
+        "Requirement ID": "R04.3",
+        "Status": "Requires Refinement",
+        "Test / Evidence Required": "Form validation with synthetic child/adult fixtures; date-of-birth/age consistency; missing/optional field states; consent role/error states; no Patient/RM auto-create on submit.",
+        "Validation Links": [
+          "https://app.notion.com/p/9273179f7dbf8272929f81ec5fad0d7a"
+        ],
+        "Work Item IDs": "S03-UX-01",
+        "Work Item Links": [
+          "https://app.notion.com/p/ee03179f7dbf83fab38581214a129567"
+        ],
+        "url": "https://app.notion.com/p/fca3179f7dbf83f1aeb2010f33362c7f"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R06.3",
+      "url": "https://app.notion.com/p/dd23179f7dbf828c971d01c56d1b9133?pvs=204",
+      "title": "R06.3",
+      "page_last_edited_at": "2026-09-25T17:58:58.818Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Kehadiran mencatat actor, waktu, alasan bila ada, dan audit; tidak ada pemotongan paket atau perubahan pembayaran otomatis hanya dari status Present/Absent.",
+        "Blocking Validation": "O-ADM-03 (hanya konsekuensi paket/biaya dan exception)",
+        "Capability Group": "R06 Enrollment & Package",
+        "Decision IDs": "D-013",
+        "Decision Links": [
+          "https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5"
+        ],
+        "Domain": "TKA",
+        "Evidence IDs": "E-10-VN",
+        "Evidence Links": [
+          "https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d"
+        ],
+        "Flow IDs": "F05",
+        "Notes": "",
+        "Requirement": "Attendance untuk Appointment yang Confirmed dicatat sebagai Present atau Absent oleh Admin atau practitioner yang ditugaskan; cancel/reschedule adalah state Appointment, bukan Attendance.",
+        "Requirement ID": "R06.3",
+        "Status": "Supported / Active",
+        "Test / Evidence Required": "Synthetic role scenarios Admin/assigned therapist/psychologist/doctor dan negative test unassigned role; assert attendance tidak mengubah Package/Payment.",
+        "Validation Links": [
+          "https://app.notion.com/p/d7d3179f7dbf82379bf08109d07b1b2b"
+        ],
+        "Work Item IDs": "S05–S07 work",
+        "Work Item Links": [
+          "https://app.notion.com/p/22a3179f7dbf822fbe8d0158e451982a",
+          "https://app.notion.com/p/c2a3179f7dbf833297900133b22ecac5",
+          "https://app.notion.com/p/a073179f7dbf825e9578010586fc1002",
+          "https://app.notion.com/p/f843179f7dbf82279a70017bc3de1309",
+          "https://app.notion.com/p/e3e3179f7dbf82ee9c8801b52eaecc50",
+          "https://app.notion.com/p/4d13179f7dbf822188d481dc76001df5",
+          "https://app.notion.com/p/a823179f7dbf82cd883301d8ed990e52",
+          "https://app.notion.com/p/d0e3179f7dbf823c8a64814c72e1694a"
+        ],
+        "url": "https://app.notion.com/p/dd23179f7dbf828c971d01c56d1b9133"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R13.3",
+      "url": "https://app.notion.com/p/25d3179f7dbf82dfacdc0172a5fca0f5?pvs=204",
+      "title": "R13.3",
+      "page_last_edited_at": "2026-09-25T17:58:58.736Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Only minimum dashboard/export prototype allowed.",
+        "Blocking Validation": "O-ADM-05",
+        "Capability Group": "R13 Migration & Reporting",
+        "Decision IDs": "",
+        "Domain": "Migration/Reporting",
+        "Evidence IDs": "E-15-VN-M",
+        "Evidence Links": [
+          "https://app.notion.com/p/cd13179f7dbf835ea389813f5485861b",
+          "https://app.notion.com/p/2fb3179f7dbf837b989a0163567511dd"
+        ],
+        "Flow IDs": "F12",
+        "Notes": "",
+        "Requirement": "Reporting tidak difinalkan dari pernyataan 'semua rekap'; report catalogue harus memiliki field, audience, frequency, filter/export, dan PII boundary.",
+        "Requirement ID": "R13.3",
+        "Status": "Blocked by Validation",
+        "Test / Evidence Required": "Report acceptance samples.",
+        "Validation Links": [
+          "https://app.notion.com/p/da53179f7dbf827c9643817b94a246c7"
+        ],
+        "Work Item IDs": "S04-L-03",
+        "Work Item Links": [
+          "https://app.notion.com/p/1583179f7dbf836db46a016e58776957"
+        ],
+        "url": "https://app.notion.com/p/25d3179f7dbf82dfacdc0172a5fca0f5"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R08.3",
+      "url": "https://app.notion.com/p/5a43179f7dbf8258aaf101e916b07731?pvs=204",
+      "title": "R08.3",
+      "page_last_edited_at": "2026-09-25T17:58:58.679Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Template Family yang tepat, label service, owner, signature, versi, dan audit tersedia; tidak ada auto-closure atau cross-role access.",
+        "Blocking Validation": "",
+        "Capability Group": "R08 Evaluation & Closure",
+        "Decision IDs": "D-013",
+        "Decision Links": [
+          "https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5"
+        ],
+        "Domain": "TKA",
+        "Evidence IDs": "E-FORM-EVAL-CONFLICT",
+        "Evidence Links": [
+          "https://app.notion.com/p/adc3179f7dbf8338b27801524db3b3d4"
+        ],
+        "Flow IDs": "F07",
+        "Notes": "O-CLN-01 RESOLVED oleh D-013. Provenance file tetap dipertahankan; O-CLN-02/03 tetap mengatur authority outcome/finalisasi.",
+        "Requirement": "Form evaluasi JMC pada Okupasi/Wicara/Perilaku yang memiliki pola identik dipetakan sebagai shared Template Family; label service dinormalisasi internal tanpa menetapkan outcome/closure klinis.",
+        "Requirement ID": "R08.3",
+        "Status": "Supported / Active",
+        "Test / Evidence Required": "Template/version/authorization synthetic tests untuk Okupasi/Wicara/Perilaku; assert pemilihan template tidak memberi recommendation/closure otomatis.",
+        "Work Item IDs": "S07-\\*",
+        "Work Item Links": [
+          "https://app.notion.com/p/e323179f7dbf83b0ad3181f7de68a73d",
+          "https://app.notion.com/p/a543179f7dbf8338921201a353766453",
+          "https://app.notion.com/p/0903179f7dbf8207975a01f41dfd852b",
+          "https://app.notion.com/p/d5b3179f7dbf823d9545014b9c84fbd0"
+        ],
+        "url": "https://app.notion.com/p/5a43179f7dbf8258aaf101e916b07731"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R03.1",
+      "url": "https://app.notion.com/p/2873179f7dbf8331977f81d80f385eda?pvs=204",
+      "title": "R03.1",
+      "page_last_edited_at": "2026-09-25T17:58:58.623Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Dokumen tidak publik; access/download tercatat; state dan reviewer tercatat; validitas/retention policy tetap dikonfirmasi.",
+        "Blocking Validation": "O-MGT-02",
+        "Capability Group": "R03 Document Archive",
+        "Decision IDs": "D-006, D-013",
+        "Decision Links": [
+          "https://app.notion.com/p/7d23179f7dbf82c191f481f8d188d5d9",
+          "https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5"
+        ],
+        "Domain": "Identity/RM",
+        "Evidence IDs": "E-10-VN",
+        "Evidence Links": [
+          "https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d"
+        ],
+        "Flow IDs": "F01, F13",
+        "Notes": "D-013 mengunci state teknis; O-MGT-02 hanya untuk policy privacy/retention dan activation.",
+        "Requirement": "External Clinical Document disimpan privat sebagai file asli + metadata sumber/tanggal/service context, lalu bergerak dari Received → Linked → Awaiting Review → Reviewed/Not Used; dokumen luar tidak otomatis menjadi diagnosis atau routing.",
+        "Requirement ID": "R03.1",
+        "Status": "Requires Refinement",
+        "Test / Evidence Required": "Synthetic upload/link/review/download authorization scenarios; negative test bahwa dokumen luar tidak mengubah diagnosis/routing otomatis.",
+        "Validation Links": [
+          "https://app.notion.com/p/cc03179f7dbf828fb0d781bdf983f9df"
+        ],
+        "Work Item IDs": "S04-FS-02",
+        "Work Item Links": [
+          "https://app.notion.com/p/9f13179f7dbf82b2828f01f8fc1394a6",
+          "https://app.notion.com/p/ee03179f7dbf83fab38581214a129567"
+        ],
+        "url": "https://app.notion.com/p/2873179f7dbf8331977f81d80f385eda"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R05.1",
+      "url": "https://app.notion.com/p/4083179f7dbf82daa57c815a6a458c76?pvs=204",
+      "title": "R05.1",
+      "page_last_edited_at": "2026-09-25T17:58:58.566Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Slot dan perubahan konflik dapat ditelusuri; hanya transition yang sah yang dapat menghasilkan Appointment Confirmed.",
+        "Blocking Validation": "",
+        "Capability Group": "R05 Scheduling",
+        "Decision IDs": "D-013",
+        "Decision Links": [
+          "https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5"
+        ],
+        "Domain": "Scheduling",
+        "Evidence IDs": "E-10-VN, E-15-VN-P",
+        "Evidence Links": [
+          "https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d",
+          "https://app.notion.com/p/44c3179f7dbf8249a795811082561697"
+        ],
+        "Flow IDs": "F04",
+        "Notes": "",
+        "Requirement": "Appointment menyimpan layanan, practitioner, slot, status Draft/Offered/Reserved/Confirmed/Completed/Cancelled/Rescheduled, dan perubahan yang teraudit.",
+        "Requirement ID": "R05.1",
+        "Status": "Supported / Active",
+        "Test / Evidence Required": "Synthetic state-transition, schedule-conflict, dan audit scenarios; no Attendance atau Payment consequence dipicu otomatis.",
+        "Work Item IDs": "S05-\\*",
+        "Work Item Links": [
+          "https://app.notion.com/p/14a3179f7dbf8356a64201130eb7c4c2",
+          "https://app.notion.com/p/c2a3179f7dbf833297900133b22ecac5",
+          "https://app.notion.com/p/a073179f7dbf825e9578010586fc1002",
+          "https://app.notion.com/p/db13179f7dbf8365b5bd0199bc991077",
+          "https://app.notion.com/p/e3e3179f7dbf82ee9c8801b52eaecc50",
+          "https://app.notion.com/p/4d13179f7dbf822188d481dc76001df5",
+          "https://app.notion.com/p/a823179f7dbf82cd883301d8ed990e52",
+          "https://app.notion.com/p/d0e3179f7dbf823c8a64814c72e1694a"
+        ],
+        "url": "https://app.notion.com/p/4083179f7dbf82daa57c815a6a458c76"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R15.3",
+      "url": "https://app.notion.com/p/00b3179f7dbf8271905a01e1f9cbed76?pvs=204",
+      "title": "R15.3",
+      "page_last_edited_at": "2026-09-25T17:58:58.508Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "No patient PII/secret appears in repo, fixture, screenshot, report, or prototype.",
+        "Blocking Validation": "",
+        "Capability Group": "R15 UAT & Production",
+        "Decision IDs": "D-010",
+        "Decision Links": [
+          "https://app.notion.com/p/adc3179f7dbf82068ace8178d2fda091"
+        ],
+        "Domain": "Security",
+        "Evidence IDs": "E-ENGINEERING-WF",
+        "Evidence Links": [
+          "https://app.notion.com/p/f473179f7dbf82fcad5081af1a3f248a"
+        ],
+        "Flow IDs": "F01–F14",
+        "Notes": "",
+        "Requirement": "Test/evidence uses synthetic or de-identified data until real-data authorization.",
+        "Requirement ID": "R15.3",
+        "Status": "Supported / Active",
+        "Test / Evidence Required": "Evidence policy + scan/review.",
+        "Work Item IDs": "S03-QA-02",
+        "Work Item Links": [
+          "https://app.notion.com/p/6343179f7dbf83279bc4813bc37c656e"
+        ],
+        "url": "https://app.notion.com/p/00b3179f7dbf8271905a01e1f9cbed76"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R04.2",
+      "url": "https://app.notion.com/p/c283179f7dbf82b2abe481f0314d1e03?pvs=204",
+      "title": "R04.2",
+      "page_last_edited_at": "2026-09-25T17:58:58.454Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Admin memverifikasi dan menyelesaikan duplicate review lebih dahulu; object operasional final dibuat melalui aksi yang diaudit.",
+        "Blocking Validation": "",
+        "Capability Group": "R04 Multi-channel Intake",
+        "Decision IDs": "D-003, D-013",
+        "Decision Links": [
+          "https://app.notion.com/p/ed53179f7dbf82dd80db81c6254e0bcb",
+          "https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5"
+        ],
+        "Domain": "Intake",
+        "Evidence IDs": "E-15-CHAT",
+        "Evidence Links": [
+          "https://app.notion.com/p/9cf3179f7dbf825c97d3818a2e08b19d"
+        ],
+        "Flow IDs": "F01",
+        "Notes": "",
+        "Requirement": "Submission web atau input Admin tidak langsung membuat RM, enrollment, appointment final, atau Payment Request.",
+        "Requirement ID": "R04.2",
+        "Status": "Supported / Active",
+        "Test / Evidence Required": "Negative tests untuk direct creation RM/enrollment/appointment/Payment Request dari submission yang belum Verified.",
+        "Work Item IDs": "S03-UX-01, S04-FS-02",
+        "Work Item Links": [
+          "https://app.notion.com/p/ee03179f7dbf83fab38581214a129567",
+          "https://app.notion.com/p/9f13179f7dbf82b2828f01f8fc1394a6"
+        ],
+        "url": "https://app.notion.com/p/c283179f7dbf82b2abe481f0314d1e03"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R11.1",
+      "url": "https://app.notion.com/p/1da3179f7dbf83669133818b95651bab?pvs=204",
+      "title": "R11.1",
+      "page_last_edited_at": "2026-09-25T17:58:57.096Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "External instrument bergerak Received → Linked → Awaiting Review → Reviewed/Not Used; data/hasil tetap owner-scoped dan tidak ada auto-score.",
+        "Blocking Validation": "O-PSY-03 (full reproduction, rights, consent, atau scoring instrumen)",
+        "Capability Group": "R11 Special Psychology",
+        "Decision IDs": "D-005, D-011, D-013",
+        "Decision Links": [
+          "https://app.notion.com/p/0d23179f7dbf83c3b8c301ca94c7a9c4",
+          "https://app.notion.com/p/6993179f7dbf829ba23e8120c0f2ca58",
+          "https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5"
+        ],
+        "Domain": "Psychology",
+        "Evidence IDs": "E-15-VN-D, E-FORM-CHILD-PRELIM",
+        "Evidence Links": [
+          "https://app.notion.com/p/74e3179f7dbf8330bbdb013cc028e048",
+          "https://app.notion.com/p/4b53179f7dbf827d94070131c376a2f5"
+        ],
+        "Flow IDs": "F08, F09",
+        "Notes": "Form JMC yang diterima bukan blocker; boundary tersisa adalah rights/lifecycle instrumen khusus.",
+        "Requirement": "Layanan/tes khusus menyimpan reference/attachment, metadata, owner, review state, dan hasil yang ditulis profesional; tidak ada reproduction, scoring, atau interpretasi otomatis tanpa authority.",
+        "Requirement ID": "R11.1",
+        "Status": "Requires Refinement",
+        "Test / Evidence Required": "Synthetic external-instrument attach/link/review/negative-auto-score scenarios; clinical owner evidence diperlukan hanya untuk digitalisasi penuh.",
+        "Validation Links": [
+          "https://app.notion.com/p/0553179f7dbf827e9be4819e74bb97e6"
+        ],
+        "Work Item IDs": "S03-UX-02, S04-L-01, S08-UX-01, S09-*, S10-*",
+        "Work Item Links": [
+          "https://app.notion.com/p/f5b3179f7dbf820ea17e01e1bdcd2dfb",
+          "https://app.notion.com/p/52e3179f7dbf822db71c8158eb8282e3",
+          "https://app.notion.com/p/c4d3179f7dbf82a28f4e01d00d434800",
+          "https://app.notion.com/p/7483179f7dbf83abab58010a29501e4d",
+          "https://app.notion.com/p/e8b3179f7dbf82e2b3d581f36f41e3a1",
+          "https://app.notion.com/p/e503179f7dbf8325829d816563fc77f9",
+          "https://app.notion.com/p/0f83179f7dbf83ef952f0146a738286c",
+          "https://app.notion.com/p/bff3179f7dbf82dda32a818aa020f3cb",
+          "https://app.notion.com/p/4043179f7dbf8228a697819ff98dd078",
+          "https://app.notion.com/p/0863179f7dbf83238b3901e03c7bc6e2"
+        ],
+        "url": "https://app.notion.com/p/1da3179f7dbf83669133818b95651bab"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R12.2",
+      "url": "https://app.notion.com/p/bc63179f7dbf825cab2701dc3909cbc6?pvs=204",
+      "title": "R12.2",
+      "page_last_edited_at": "2026-09-25T17:58:57.042Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Without production provider contract, automated send remains blocked. Delivery failure creates an auditable Admin worklist with a copyable prefilled template (guardian/patient, service, date/time; no RM) and has no appointment/package side effect.",
+        "Blocking Validation": "O-MGT-01 (direct provider/API production only)",
+        "Capability Group": "R12 Reminder",
+        "Decision IDs": "D-004, D-011, D-013",
+        "Decision Links": [
+          "https://app.notion.com/p/9203179f7dbf8380b7cc81742c089877",
+          "https://app.notion.com/p/6993179f7dbf829ba23e8120c0f2ca58",
+          "https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5"
+        ],
+        "Domain": "Reminder",
+        "Evidence IDs": "E-15-CHAT",
+        "Evidence Links": [
+          "https://app.notion.com/p/9cf3179f7dbf825c97d3818a2e08b19d"
+        ],
+        "Flow IDs": "F10",
+        "Notes": "Exact manual fallback D-004 aktif dan O-MGT-01 sekarang DEFERRED; requirement ini hanya melarang/mengatur direct provider production, bukan worklist manual V1.",
+        "Requirement": "Production messaging memerlukan provider, consent, template, retry/delivery, cost, dan incident ownership.",
+        "Requirement ID": "R12.2",
+        "Status": "Blocked by Validation",
+        "Test / Evidence Required": "Synthetic transport-failure scenario: failed send → one idempotent worklist item → prefilled template without RM → Admin manual-send outcome/audit; provider sandbox only after O-MGT-01.",
+        "Validation Links": [
+          "https://app.notion.com/p/5a33179f7dbf823ca91101dc99147201"
+        ],
+        "Work Item IDs": "S03-L-02, S04-L-03",
+        "Work Item Links": [
+          "https://app.notion.com/p/c6a3179f7dbf827d8a0201a66c58b5d2",
+          "https://app.notion.com/p/1583179f7dbf836db46a016e58776957"
+        ],
+        "url": "https://app.notion.com/p/bc63179f7dbf825cab2701dc3909cbc6"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R07.3",
+      "url": "https://app.notion.com/p/be83179f7dbf83fabc2501a5202d1273?pvs=204",
+      "title": "R07.3",
+      "page_last_edited_at": "2026-09-25T17:58:56.990Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Cross-owner edit/sign ditolak; metadata Admin dipisahkan dari isi klinis; setiap Sign mencatat account/role/time/version/audit.",
+        "Blocking Validation": "O-CLN-03",
+        "Capability Group": "R07 TKA Session",
+        "Decision IDs": "D-006, D-013",
+        "Decision Links": [
+          "https://app.notion.com/p/7d23179f7dbf82c191f481f8d188d5d9",
+          "https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5"
+        ],
+        "Domain": "Security",
+        "Evidence IDs": "E-10-VN, E-15-VN-D",
+        "Evidence Links": [
+          "https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d",
+          "https://app.notion.com/p/74e3179f7dbf8330bbdb013cc028e048"
+        ],
+        "Flow IDs": "F13",
+        "Notes": "",
+        "Requirement": "Profesional hanya mengubah dan menandatangani Clinical Document yang menjadi tanggung jawabnya; Admin mengelola metadata operasional tanpa menandatangani isi klinis.",
+        "Requirement ID": "R07.3",
+        "Status": "Supported / Active",
+        "Test / Evidence Required": "Object-ownership dan signature negative tests: Admin/unassigned/cross-owner tidak dapat edit atau sign clinical content.",
+        "Validation Links": [
+          "https://app.notion.com/p/59b3179f7dbf825e94578116b36fde7e"
+        ],
+        "Work Item IDs": "S03-QA-01, S04-FS-01",
+        "Work Item Links": [
+          "https://app.notion.com/p/e113179f7dbf83ff9f40810d7f425706",
+          "https://app.notion.com/p/8ea3179f7dbf82d389c5812215196ee1",
+          "https://app.notion.com/p/e3e3179f7dbf82ee9c8801b52eaecc50",
+          "https://app.notion.com/p/4d13179f7dbf822188d481dc76001df5",
+          "https://app.notion.com/p/a823179f7dbf82cd883301d8ed990e52",
+          "https://app.notion.com/p/d0e3179f7dbf823c8a64814c72e1694a",
+          "https://app.notion.com/p/e323179f7dbf83b0ad3181f7de68a73d",
+          "https://app.notion.com/p/a543179f7dbf8338921201a353766453",
+          "https://app.notion.com/p/0903179f7dbf8207975a01f41dfd852b",
+          "https://app.notion.com/p/d5b3179f7dbf823d9545014b9c84fbd0"
+        ],
+        "url": "https://app.notion.com/p/be83179f7dbf83fabc2501a5202d1273"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R04.1",
+      "url": "https://app.notion.com/p/c533179f7dbf82dc934f01839fd783dc?pvs=204",
+      "title": "R04.1",
+      "page_last_edited_at": "2026-09-25T17:58:56.938Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Semua kanal masuk lifecycle Received → Needs Information/Duplicate Review → Verified → Routed/Withdrawn yang konsisten tanpa menghapus kanal existing.",
+        "Blocking Validation": "",
+        "Capability Group": "R04 Multi-channel Intake",
+        "Decision IDs": "D-003, D-013",
+        "Decision Links": [
+          "https://app.notion.com/p/ed53179f7dbf82dd80db81c6254e0bcb",
+          "https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5"
+        ],
+        "Domain": "Intake",
+        "Evidence IDs": "E-10-VN, E-15-CHAT",
+        "Evidence Links": [
+          "https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d",
+          "https://app.notion.com/p/9cf3179f7dbf825c97d3818a2e08b19d"
+        ],
+        "Flow IDs": "F01",
+        "Notes": "",
+        "Requirement": "SITARA menerima intake dari web dan input Admin untuk WA, telepon, serta walk-in dengan source channel tercatat sebagai Intake Submission.",
+        "Requirement ID": "R04.1",
+        "Status": "Supported / Active",
+        "Test / Evidence Required": "Synthetic channel-parity scenarios termasuk balasan WhatsApp yang diinput Admin; assert tidak ada Patient/RM/appointment otomatis.",
+        "Work Item IDs": "S03-UX-01, S04-FS-02",
+        "Work Item Links": [
+          "https://app.notion.com/p/ee03179f7dbf83fab38581214a129567",
+          "https://app.notion.com/p/9f13179f7dbf82b2828f01f8fc1394a6"
+        ],
+        "url": "https://app.notion.com/p/c533179f7dbf82dc934f01839fd783dc"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R02.3",
+      "url": "https://app.notion.com/p/8e03179f7dbf828f94d18195fe06d48a?pvs=204",
+      "title": "R02.3",
+      "page_last_edited_at": "2026-09-25T17:58:56.892Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Candidate tetap terpisah sampai Admin mengambil keputusan; semua tindakan diaudit.",
+        "Blocking Validation": "",
+        "Capability Group": "R02 Identity & RM",
+        "Decision IDs": "D-003, D-006",
+        "Decision Links": [
+          "https://app.notion.com/p/ed53179f7dbf82dd80db81c6254e0bcb",
+          "https://app.notion.com/p/7d23179f7dbf82c191f481f8d188d5d9"
+        ],
+        "Domain": "Identity/RM",
+        "Evidence IDs": "E-10-VN",
+        "Evidence Links": [
+          "https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d",
+          "https://app.notion.com/p/6473179f7dbf8277a4270129dc02f6f2"
+        ],
+        "Flow IDs": "F01",
+        "Notes": "",
+        "Requirement": "Duplicate patient/RM diselesaikan melalui review manual, bukan auto-merge.",
+        "Requirement ID": "R02.3",
+        "Status": "Supported / Active",
+        "Test / Evidence Required": "Duplicate scenario + negative merge test.",
+        "Work Item IDs": "S03-UX-01, S04-FS-02",
+        "Work Item Links": [
+          "https://app.notion.com/p/9f13179f7dbf82b2828f01f8fc1394a6"
+        ],
+        "url": "https://app.notion.com/p/8e03179f7dbf828f94d18195fe06d48a"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R02.4",
+      "url": "https://app.notion.com/p/4ba3179f7dbf82b5b9f08175197fb9c9?pvs=204",
+      "title": "R02.4",
+      "page_last_edited_at": "2026-09-25T17:58:56.838Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Setelah Admin menandai pendaftaran fix, sistem membuat state initial record wajib tanpa memblokir booking; variant anak/dewasa, completion audit, dan handoff/filed ke RM atau kembali ke Admin tersedia. Record tidak hilang bila layanan lanjutan tidak diambil.",
+        "Blocking Validation": "O-ADM-07 untuk consent/field final; O-CLN/O-PSY untuk mapping assessment/evaluasi/tes klinis khusus bila berlaku.",
+        "Capability Group": "R02 Identity & RM",
+        "Decision IDs": "D-013",
+        "Decision Links": [
+          "https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5"
+        ],
+        "Domain": "Identity/RM",
+        "Evidence IDs": "E-15-CHAT, E-FORM-CHILD-PRELIM, E-18-VN-ADMIN-OPS",
+        "Evidence Links": [
+          "https://app.notion.com/p/9cf3179f7dbf825c97d3818a2e08b19d",
+          "https://app.notion.com/p/4b53179f7dbf827d94070131c376a2f5",
+          "https://app.notion.com/p/6473179f7dbf8277a4270129dc02f6f2"
+        ],
+        "Flow IDs": "F02",
+        "Notes": "Kondisi inti “pendaftaran fix” dan perilaku non-booking-gate sudah didukung oleh Session 1 dan Session 4. O-ADM-02 RESOLVED. Consent/field wajib final tetap O-ADM-07; mapping assessment/evaluasi/tes klinis khusus berada pada owner klinis. D-013 memisahkan form/template dari policy klinis khusus.",
+        "Requirement": "Setelah Admin menandai pendaftaran fix, sistem mewajibkan dan melacak initial record sesuai variant anak/dewasa, lalu mendukung handoff/filed ke RM atau return flow Admin; F02 bukan booking gate. Assessment/evaluasi/tes klinis khusus dimapping terpisah.",
+        "Requirement ID": "R02.4",
+        "Status": "Requires Refinement",
+        "Test / Evidence Required": "Synthetic scenarios: anak menuju Terapis, dewasa menuju Psikolog, konsultasi saja, dan tidak lanjut. Verifikasi F02 required setelah fix, variant anak/dewasa, dapat dilengkapi sambil layanan berjalan, audit handoff/filed, serta tidak ada booking gate atau form klinis khusus yang dipaksakan universal.",
+        "Validation Links": [
+          "https://app.notion.com/p/9273179f7dbf8272929f81ec5fad0d7a"
+        ],
+        "Work Item IDs": "S04-FS-02",
+        "Work Item Links": [
+          "https://app.notion.com/p/9f13179f7dbf82b2828f01f8fc1394a6"
+        ],
+        "url": "https://app.notion.com/p/4ba3179f7dbf82b5b9f08175197fb9c9"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R10.1",
+      "url": "https://app.notion.com/p/cef3179f7dbf8357b1190145a2a0a467?pvs=204",
+      "title": "R10.1",
+      "page_last_edited_at": "2026-09-25T17:58:56.788Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "V1 tidak membuat package counter Psikologi sampai policy resmi berbeda terbukti; base appointment/template/signed document tidak menunggu konflik website selesai.",
+        "Blocking Validation": "O-PSY-01, O-PSY-02 (lifecycle dan package policy bila berbeda)",
+        "Capability Group": "R10 Psychology Adult",
+        "Decision IDs": "D-005, D-013",
+        "Decision Links": [
+          "https://app.notion.com/p/0d23179f7dbf83c3b8c301ca94c7a9c4",
+          "https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5"
+        ],
+        "Domain": "Psychology",
+        "Evidence IDs": "E-15-VN-P, E-WEB-PSY, E-18-VN-ADMIN-OPS",
+        "Evidence Links": [
+          "https://app.notion.com/p/44c3179f7dbf8249a795811082561697",
+          "https://app.notion.com/p/c113179f7dbf83ea8ffa81cb1715ae54",
+          "https://app.notion.com/p/6473179f7dbf8277a4270129dc02f6f2"
+        ],
+        "Flow IDs": "F09",
+        "Notes": "Admin operational evidence continues to support no-package practice; website conflict remains open and must not be auto-resolved.",
+        "Requirement": "Psikologi Dewasa memakai appointment, form JMC template-backed, dan operasi saat ini tanpa package counter; instrumen practitioner/external tetap document-assisted. Konflik website-package tidak di-auto-resolve.",
+        "Requirement ID": "R10.1",
+        "Status": "Requires Refinement",
+        "Test / Evidence Required": "Catalogue reconciliation + synthetic adult appointment/template/external-instrument scenarios; assert no package counter or auto-scoring.",
+        "Validation Links": [
+          "https://app.notion.com/p/d1f3179f7dbf8385be7f812f0ca20893",
+          "https://app.notion.com/p/4d83179f7dbf8296bd68819cfae265e5"
+        ],
+        "Work Item IDs": "S03-UX-02, S04-L-01, S08-UX-01, S10-\\*",
+        "Work Item Links": [
+          "https://app.notion.com/p/f5b3179f7dbf820ea17e01e1bdcd2dfb",
+          "https://app.notion.com/p/52e3179f7dbf822db71c8158eb8282e3",
+          "https://app.notion.com/p/c4d3179f7dbf82a28f4e01d00d434800",
+          "https://app.notion.com/p/bff3179f7dbf82dda32a818aa020f3cb",
+          "https://app.notion.com/p/4043179f7dbf8228a697819ff98dd078",
+          "https://app.notion.com/p/0863179f7dbf83238b3901e03c7bc6e2"
+        ],
+        "url": "https://app.notion.com/p/cef3179f7dbf8357b1190145a2a0a467"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R06.4",
+      "url": "https://app.notion.com/p/3a63179f7dbf83b7a8f601c9bede0063?pvs=204",
+      "title": "R06.4",
+      "page_last_edited_at": "2026-09-25T17:58:56.738Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Saldo dapat direkonsiliasi; setiap debit/correction punya reason, actor, dan link ke keputusan yang sah.",
+        "Blocking Validation": "O-ADM-03",
+        "Capability Group": "R06 Enrollment & Package",
+        "Decision IDs": "D-006, D-013",
+        "Decision Links": [
+          "https://app.notion.com/p/7d23179f7dbf82c191f481f8d188d5d9",
+          "https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5"
+        ],
+        "Domain": "TKA",
+        "Evidence IDs": "E-10-VN",
+        "Evidence Links": [
+          "https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d"
+        ],
+        "Flow IDs": "F05",
+        "Notes": "",
+        "Requirement": "Package Mutation memakai ledger sebagai event eksplisit dengan reason/actor/audit; mutation tidak otomatis terjadi hanya karena Appointment, Attendance, atau Payment Evidence berubah.",
+        "Requirement ID": "R06.4",
+        "Status": "Requires Refinement",
+        "Test / Evidence Required": "Ledger reconciliation/concurrency + negative tests bahwa Present/Absent dan Payment Evidence sendiri tidak memutasi saldo.",
+        "Validation Links": [
+          "https://app.notion.com/p/d7d3179f7dbf82379bf08109d07b1b2b"
+        ],
+        "Work Item IDs": "S05–S07 work",
+        "Work Item Links": [
+          "https://app.notion.com/p/22a3179f7dbf822fbe8d0158e451982a",
+          "https://app.notion.com/p/c2a3179f7dbf833297900133b22ecac5",
+          "https://app.notion.com/p/a073179f7dbf825e9578010586fc1002",
+          "https://app.notion.com/p/e3e3179f7dbf82ee9c8801b52eaecc50",
+          "https://app.notion.com/p/4d13179f7dbf822188d481dc76001df5",
+          "https://app.notion.com/p/a823179f7dbf82cd883301d8ed990e52",
+          "https://app.notion.com/p/d0e3179f7dbf823c8a64814c72e1694a"
+        ],
+        "url": "https://app.notion.com/p/3a63179f7dbf83b7a8f601c9bede0063"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R13.1",
+      "url": "https://app.notion.com/p/56a3179f7dbf83e48e38812a98dbeb45?pvs=204",
+      "title": "R13.1",
+      "page_last_edited_at": "2026-09-25T17:58:56.690Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Import has mapping, dry-run, reconciliation, rollback, and signer.",
+        "Blocking Validation": "O-ADM-04",
+        "Capability Group": "R13 Migration & Reporting",
+        "Decision IDs": "D-011",
+        "Decision Links": [
+          "https://app.notion.com/p/6993179f7dbf829ba23e8120c0f2ca58"
+        ],
+        "Domain": "Migration/Reporting",
+        "Evidence IDs": "E-15-VN-M, E-18-VN-ADMIN-OPS",
+        "Evidence Links": [
+          "https://app.notion.com/p/cd13179f7dbf835ea389813f5485861b",
+          "https://app.notion.com/p/6473179f7dbf8277a4270129dc02f6f2"
+        ],
+        "Flow IDs": "F11",
+        "Notes": "Active patient/schedule staged migration supported; definition/cut-off/fields/balances/signer remain O-ADM-04.",
+        "Requirement": "Migration bertahap mencakup pasien aktif dan jadwal aktif yang disepakati.",
+        "Requirement ID": "R13.1",
+        "Status": "Blocked by Validation",
+        "Test / Evidence Required": "Import rehearsal.",
+        "Validation Links": [
+          "https://app.notion.com/p/f423179f7dbf8283961701bfc21c75e9"
+        ],
+        "Work Item IDs": "S04-FS-03",
+        "Work Item Links": [
+          "https://app.notion.com/p/e233179f7dbf83f2a852017a2a851ebe"
+        ],
+        "url": "https://app.notion.com/p/56a3179f7dbf83e48e38812a98dbeb45"
+      },
+      "body": ""
+    },
+    {
+      "requirement_id": "R08.1",
+      "url": "https://app.notion.com/p/2543179f7dbf82adb50401c786197245?pvs=204",
+      "title": "R08.1",
+      "page_last_edited_at": "2026-09-25T17:58:56.644Z",
+      "native_verification": {
+        "state": "unverified"
+      },
+      "truncated": null,
+      "unknown_block_count": null,
+      "unknown_block_ids": null,
+      "properties": {
+        "Acceptance Criteria": "Outcome tersimpan per enrollment dan tidak mengubah layanan lain; closure/recommendation hanya terjadi melalui action/authority yang sah.",
+        "Blocking Validation": "O-CLN-02",
+        "Capability Group": "R08 Evaluation & Closure",
+        "Decision IDs": "D-013",
+        "Decision Links": [
+          "https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5"
+        ],
+        "Domain": "TKA",
+        "Evidence IDs": "E-10-VN, E-WEB-TKA",
+        "Evidence Links": [
+          "https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d",
+          "https://app.notion.com/p/ad93179f7dbf8345ac790133d35f06ba"
+        ],
+        "Flow IDs": "F07",
+        "Notes": "",
+        "Requirement": "Evaluation menghasilkan continuation, goal baru, layanan tambahan, atau kandidat selesai per enrollment; dokumen Signed tidak otomatis mengubah enrollment atau closure.",
+        "Requirement ID": "R08.1",
+        "Status": "Requires Refinement",
+        "Test / Evidence Required": "Per-enrollment outcome + signed-not-auto-close synthetic tests.",
+        "Validation Links": [
+          "https://app.notion.com/p/9e63179f7dbf8297bf72017e6737c26b"
+        ],
+        "Work Item IDs": "S07-\\*",
+        "Work Item Links": [
+          "https://app.notion.com/p/e323179f7dbf83b0ad3181f7de68a73d",
+          "https://app.notion.com/p/0903179f7dbf8207975a01f41dfd852b",
+          "https://app.notion.com/p/a543179f7dbf8338921201a353766453",
+          "https://app.notion.com/p/d5b3179f7dbf823d9545014b9c84fbd0"
+        ],
+        "url": "https://app.notion.com/p/2543179f7dbf82adb50401c786197245"
+      },
+      "body": ""
+    }
+  ],
+  "property_comparison": []
+}

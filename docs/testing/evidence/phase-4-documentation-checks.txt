@@ -1,0 +1,24 @@
+Phase 4 documentation/source checks; not product test execution.
+
+PASS 37 unique canonical FR; default view read completely (has_more=false)
+PASS 37 requirement detail pages recovered
+PASS all eight core properties agree between each row and page detail
+PASS all returned requirement page bodies empty; properties contain the requirement
+PASS canonical status counts preserved (18/14/5)
+PASS CSV contains the exact 37 FR IDs
+PASS CSV canonical property values match captured rows exactly
+PASS all 37 local implementation acceptance statuses remain NOT VERIFIED
+PASS RTM covers exact 37 canonical IDs
+PASS human register has 37 individual FR entries
+PASS all 16 captured artifact SHA256 values valid
+PASS decisions returned view fully read (19 rows)
+PASS validations returned view fully read (21 rows)
+PASS evidence returned view fully read (20 rows)
+PASS six source text/relation discrepancies retained and reported
+PASS read-only Notion recheck recorded unchanged 37-row source
+PASS 18 planned cases explicitly marked not executed
+PASS only README/docs changed; no application/dependency/migration/runtime changes
+PASS 142 local Markdown links resolve (raw source snapshots excluded)
+PASS Git remotes remain absent
+PASS baseline diff whitespace check passes; staged check required before commit
+EXIT_CODE=0

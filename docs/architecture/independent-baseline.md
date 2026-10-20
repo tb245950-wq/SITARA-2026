@@ -1,6 +1,6 @@
 # Architecture baseline — independent modular monolith
 
-Status: PASS untuk foundation Phase 1 yang telah diuji. Target domain dan keputusan terbuka tetap NOT VERIFIED; lihat ADR dan laporan Phase 1 untuk batas implementasi. Tidak mengklaim sesuai S04-FS-05 canonical yang belum dibaca.
+Status: foundation Phase 1–3 telah diuji sesuai laporan masing-masing. Phase 4 memulihkan 37 FR dan kontrak dokumentasi S04-FS-05 dari Notion; tidak mengakses accepted engineering artifacts di GitLab. Target domain dan acceptance seluruh 37 FR tetap NOT VERIFIED; [bounded design](../design/patient-identity-intake.md) belum melewati implementation gate.
 
 ```mermaid
 flowchart LR
@@ -38,7 +38,7 @@ Health API yang disetujui adalah `/api/health`, pengecualian foundation terhadap
 
 CORS hanya origin development eksplisit GET/OPTIONS; credentials false. Error API generik JSON menyimpan status dan header seperti Allow, tanpa stack trace. Log Laravel JSON stderr. APP_DEBUG=false. Credentials development dibuat secara lokal, diabaikan Git dan Docker build context. Semua service memakai user non-root; hanya Nginx publish loopback. Detail evidence aktual dan keterbatasan ada di laporan Phase 1.
 
-Sanctum tetap target Phase 3 dan belum diinstal karena foundation tidak memiliki endpoint autentikasi. Implementasi cookie/auth harus diverifikasi dengan FR dan keputusan keamanan terkait. Tidak ada klaim verifikasi terhadap S04-FS-05 atau 37 FR canonical.
+Sanctum SPA/session authentication telah diimplementasikan pada Phase 3; lihat IND-013 dan laporan Phase 3. Source recovery Phase 4 memetakan foundation sebagai evidence relevan saja, bukan canonical acceptance R01.x atau persetujuan patient role/object matrix. Tidak ada klinis yang diimplementasikan.
 
 ## Phase 2 database foundation
 

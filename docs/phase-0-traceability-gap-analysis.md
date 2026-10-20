@@ -2,9 +2,9 @@
 
 Matriks dan gap di bawah penanda HISTORIS adalah snapshot audit sebelumnya. G01 tidak lagi menjadi blocker: repository lama tidak digunakan. Tidak boleh mengakses GitLab internal.
 
-Register aktif: [requirement verification](requirements/verification-register.md). Matriks aktif: [traceability](requirements/traceability.md). Seluruh target 37 FR tetap NOT VERIFIED karena register canonical tidak dapat dibaca. Tidak dibuat ID atau teks FR rekaan.
+Register aktif: [requirement verification](requirements/verification-register.md). Matriks aktif: [traceability](requirements/traceability.md). Pembaruan Phase 4 (2026-10-20): register canonical kini berhasil dibaca melalui connected Notion, dengan tepat 37 ID asli/detail. Acceptance implementasi seluruh 37 FR tetap NOT VERIFIED; tidak dibuat ID/teks rekaan. Kegagalan akses di bawah adalah snapshot historis, bukan blocker akses saat ini.
 
-Gap aktif: akses isi canonical dan dokumen pendukung; rekonsiliasi keputusan historis; definisi domain untuk ERD/dictionary; evidence validasi. Foundation independen tidak bergantung pada repository perusahaan.
+Gap aktif: refinement/konflik source, matching/re-register, field/consent, patient access approval, review ERD/dictionary dan evidence acceptance. Lihat [open decisions Phase 4](requirements/open-decisions.md). Foundation independen tidak bergantung pada repository perusahaan.
 
 ---
 

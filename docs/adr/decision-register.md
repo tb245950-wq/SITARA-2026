@@ -33,3 +33,9 @@ Lihat [IND-011](IND-011-foundation-scaffold.md) untuk keputusan implementasi yan
 - [IND-013](IND-013-spa-security.md): Sanctum SPA session/CSRF, technical permission default deny, audit minimization and draft retention, reviewed auth migrations. Authorized by Phase 3 APPROVED WITH CONDITIONS on 2026-10-20.
 - IND-004 is implemented for local development. IND-010 clinical roles/permissions remain OPEN/NOT VERIFIED. No clinical RBAC matrix has been established.
 - Earlier phase paragraphs describe their historical scope; Phase 3 authorization supersedes the auth gate only. Phase 4 remains gated by separate approval.
+
+## Phase 4 recovered product decisions
+
+Phase 4 telah diotorisasi untuk recovery/desain bersumber dengan implementation gate. Canonical Decision Register Notion berhasil dibaca (19 rows); [snapshot](../requirements/sources/decisions-register.json) dan [source index](../requirements/sources/README.md). ID D-001 dst adalah keputusan produk canonical; IND-001 dst tetap keputusan lokal independent rebuild, tidak digabung atau ditulis kembali ke Notion.
+
+Desain bounded mengikuti D-003/D-006/D-010/D-013, dengan unknown/konflik pada [open decisions](../requirements/open-decisions.md). Tidak ada ADR/schema klinis baru yang dianggap approved. Phase 4C gate belum terpenuhi; Phase 5 tetap membutuhkan persetujuan terpisah. Paragraf fase sebelumnya adalah konteks historis, bukan status otorisasi aktif.

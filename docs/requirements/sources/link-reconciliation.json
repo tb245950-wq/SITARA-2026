@@ -1,0 +1,50 @@
+[
+  {
+    "id": "R09.1",
+    "type": "evidence",
+    "ids_without_relation": [
+      "E-18-CHAT-INTAKE"
+    ],
+    "relations_without_id": []
+  },
+  {
+    "id": "R06.5",
+    "type": "evidence",
+    "ids_without_relation": [],
+    "relations_without_id": [
+      "E-18-VN-ADMIN-OPS"
+    ]
+  },
+  {
+    "id": "R07.1",
+    "type": "validations",
+    "ids_without_relation": [
+      "O-ADM-03"
+    ],
+    "relations_without_id": []
+  },
+  {
+    "id": "R04.3",
+    "type": "evidence",
+    "ids_without_relation": [],
+    "relations_without_id": [
+      "E-18-VN-ADMIN-OPS"
+    ]
+  },
+  {
+    "id": "R13.3",
+    "type": "evidence",
+    "ids_without_relation": [],
+    "relations_without_id": [
+      "E-09-OPS-ARTIFACTS"
+    ]
+  },
+  {
+    "id": "R02.3",
+    "type": "evidence",
+    "ids_without_relation": [],
+    "relations_without_id": [
+      "E-18-VN-ADMIN-OPS"
+    ]
+  }
+]
