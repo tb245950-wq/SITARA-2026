@@ -1,3 +1,15 @@
+## Pembaruan aktif — Independent Fresh Rebuild (2026-10-20)
+
+Matriks dan gap di bawah penanda HISTORIS adalah snapshot audit sebelumnya. G01 tidak lagi menjadi blocker: repository lama tidak digunakan. Tidak boleh mengakses GitLab internal.
+
+Register aktif: [requirement verification](requirements/verification-register.md). Matriks aktif: [traceability](requirements/traceability.md). Seluruh target 37 FR tetap NOT VERIFIED karena register canonical tidak dapat dibaca. Tidak dibuat ID atau teks FR rekaan.
+
+Gap aktif: akses isi canonical dan dokumen pendukung; rekonsiliasi keputusan historis; definisi domain untuk ERD/dictionary; evidence validasi. Foundation independen tidak bergantung pada repository perusahaan.
+
+---
+
+## HISTORIS — snapshot discovery awal (superseded)
+
 # SITARA — Requirement Traceability & Gap Analysis
 
 Status: **BLOCKED** untuk pemetaan individual; **NOT VERIFIED** untuk kelengkapan canonical.

@@ -1,3 +1,22 @@
+## Pembaruan aktif — Independent Fresh Rebuild (2026-10-20)
+
+Keputusan pengguna menggantikan rencana pemulihan repository lama. Semua bagian di bawah penanda HISTORIS merekam audit sebelumnya dan bukan instruksi aktif.
+
+- PASS: audit ulang menemukan tepat tiga dokumen Phase 0, tanpa source code atau repository yang perlu dipertahankan.
+- PASS: Git lokal diinisialisasi pada `main`, tanpa remote. Versi asli ketiga dokumen dipertahankan dalam commit `ec674bb`.
+- PASS: baseline architecture independen, register keputusan, roadmap, serta draft database dan register requirement disusun di folder docs.
+- NOT VERIFIED: register Notion tidak dapat dibaca melalui alat web, baik URL lengkap maupun URL tanpa query. Error alat: `URL ... is not accessible via this tool.` Tidak ada isi FR yang berhasil dibaca.
+- NOT VERIFIED: PRD, glossary, ADR canonical, ERD, dictionary, validation/evidence register serta ringkasan tiga percakapan belum tersedia.
+- NOT VERIFIED: kelengkapan baseline domain S04-FS-05 dan 37 FR; 0 dari target 37 teridentifikasi dari sumber canonical.
+
+GitLab internal dikeluarkan dari dependency dan blocker aktif. Dilarang mengaksesnya, melakukan clone lama, atau memasang remote. Pengembangan foundation independen dapat diajukan tanpa menunggu VPS atau repository perusahaan. Ketidaktersediaan FR menahan desain dan implementasi domain terkait, bukan pekerjaan foundation.
+
+Status Phase 0: PASS untuk paket dokumentasi baseline independen; NOT VERIFIED untuk kelengkapan requirement/domain. Phase 1 belum dimulai dan menunggu persetujuan pengguna. Lihat [laporan aktif](reports/independent-phase-0.md).
+
+---
+
+## HISTORIS — snapshot discovery awal (superseded)
+
 # SITARA Phase 0 — Discovery & Baseline Recovery
 
 Tanggal audit: 2026-10-20. Workspace: `/home/sec0/SITARA-BACKUP`.

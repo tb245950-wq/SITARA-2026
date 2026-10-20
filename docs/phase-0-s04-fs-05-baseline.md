@@ -1,3 +1,18 @@
+## Pembaruan aktif — Independent Fresh Rebuild (2026-10-20)
+
+Dokumen di bawah penanda HISTORIS dipertahankan untuk provenance. Baseline architecture independen kini tersedia berdasarkan instruksi teknis pengguna, bukan hasil verifikasi FR/ADR lama.
+
+- Architecture teknis: PASS sebagai dokumen baseline baru, lihat [architecture](architecture/independent-baseline.md).
+- Logical ERD domain: NOT VERIFIED, lihat [draft](database/logical-erd-draft.md).
+- Data dictionary domain: NOT VERIFIED, lihat [draft](database/data-dictionary-draft.md).
+- Kesesuaian dengan S04-FS-05 canonical: NOT VERIFIED; isi sumber belum dibaca.
+
+Tidak ada entitas klinis, aturan bisnis, migration, atau klaim persetujuan klinis baru. Menyiapkan foundation tidak menunggu GitLab/VPS perusahaan. Phase 1 tetap memerlukan persetujuan pengguna.
+
+---
+
+## HISTORIS — snapshot discovery awal (superseded)
+
 # SITARA S04-FS-05 — Baseline Recovery Register
 
 Status keseluruhan: **BLOCKED**. Nama S04-FS-05 dan fokus tiga artefak berasal dari instruksi pengguna; isi, tipe identifier, cakupan, dan status canonical belum dibaca. Dokumen ini mencatat kebutuhan pemulihan dan pemeriksaan, bukan desain pengganti.
