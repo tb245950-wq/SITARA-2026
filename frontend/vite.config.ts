@@ -6,7 +6,7 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: true,
-    // Nginx preserves localhost/127.0.0.1 Host; never allow arbitrary hosts.
-    allowedHosts: ['localhost', '127.0.0.1'],
+    // Preserve explicit local and Cloudflare tunnel hostnames; never allow arbitrary hosts.
+    allowedHosts: ['localhost', '127.0.0.1', 'sitaradev.my.id'],
   },
 })
