@@ -41,8 +41,8 @@ const evidence = process.env.SITARA_BROWSER_EVIDENCE || path.join(__dirname, 'ev
   await page.getByRole('heading', { name: 'Selamat Datang' }).waitFor()
   await page.evaluate(() => document.fonts.ready)
   await page.screenshot({ path: path.join(evidence, 'login-desktop.png'), fullPage: true })
-  assert.equal(await page.locator('.role-visual button:disabled').count(), 3)
-  assert.equal(await page.getByRole('button', { name: 'Lupa kata sandi?' }).isDisabled(), true)
+  assert.equal(await page.locator('.role-visual').count(), 0)
+  assert.equal(await page.getByRole('link', { name: 'Lupa kata sandi?' }).getAttribute('href'), '/forgot-password')
   await page.keyboard.press('Tab')
   assert.equal(await page.locator('#email').evaluate(el => el === document.activeElement), true)
   await page.getByLabel('Email', { exact: true }).fill('browser-demo@example.invalid')
@@ -55,7 +55,7 @@ const evidence = process.env.SITARA_BROWSER_EVIDENCE || path.join(__dirname, 'ev
   await page.getByRole('button', { name: 'Masuk', exact: true }).click()
   await page.getByRole('alert').filter({ hasText: 'Terlalu banyak' }).waitFor()
   assert.equal(await page.locator('#password').inputValue(), '')
-  results.push('PASS password visibility, disabled role/reset controls, keyboard label focus, throttle error and password clearing')
+  results.push('PASS password visibility, removed role selector, recovery link, keyboard label focus, throttle error and password clearing')
   await page.screenshot({ path: path.join(evidence, 'login-error.png'), fullPage: true })
   await page.locator('#password').fill('synthetic-browser-password')
   loginMode = 'pending'
@@ -82,8 +82,8 @@ const evidence = process.env.SITARA_BROWSER_EVIDENCE || path.join(__dirname, 'ev
       assert.equal(await page.evaluate(() => document.fonts.check('14px "Instrument Sans"')), true)
       if (screen === 'login' && width === 1440) {
         const card = await page.locator('.auth-card').boundingBox()
-        assert.deepEqual(card, { x: 486, y: 219, width: 468, height: 513 })
-        results.push('PASS login card geometry matches inspected Figma 1:150 at 1440×900')
+        assert.deepEqual(card, { x: 486, y: 256, width: 468, height: 439 })
+        results.push('PASS compact login geometry after user-requested role removal at 1440×900')
       }
       const missing = await page.locator('img').evaluateAll(images => images.filter(img => !img.complete || img.naturalWidth === 0).map(img => img.getAttribute('src')))
       assert.deepEqual(missing, [])

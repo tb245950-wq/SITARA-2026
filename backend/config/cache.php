@@ -33,6 +33,12 @@ return [
     */
 
     'stores' => [
+        'local_staff' => [
+            'driver' => 'redis',
+            'connection' => env('REDIS_CACHE_CONNECTION', 'cache'),
+            'lock_connection' => env('REDIS_CACHE_LOCK_CONNECTION', 'default'),
+            'prefix' => 'local-staff-'.env('DB_DATABASE', 'unconfigured').'-v1:',
+        ],
 
         'array' => [
             'driver' => 'array',

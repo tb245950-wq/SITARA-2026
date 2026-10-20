@@ -11,3 +11,4 @@ docs
 backend/bootstrap/cache/*.php
 backend/storage/framework/testing/*
 .backups
+.local

@@ -1,0 +1,13 @@
+{
+  "mode": "real isolated Vue/Laravel/PostgreSQL/Redis; no response mocks; secrets never saved",
+  "results": [
+    "PASS role selector removed; real offline support alert matches requested text",
+    "PASS three real demo credentials land in server-selected previews, without audit permission",
+    "PASS real heartbeat/chat/reply, escaped text, non-admin 403 and visitor conversation isolation",
+    "PASS generic forgot response; random private inbox link delivered only via CLI",
+    "PASS reset success, token replay rejection, old session/password rejection, new password login and unaffected other account",
+    "PASS real admin logout removes online presence",
+    "PASS four auth/help pages at four viewport widths without page overflow"
+  ],
+  "errors": []
+}

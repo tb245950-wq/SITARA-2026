@@ -1,4 +1,6 @@
 # JMC frontend design system
+
+User-requested local staff-help override after F2: login role buttons removed, compact card minimum 439px, recovery/support links enabled with [gated local contracts](../security/local-staff-help.md). Existing source Figma frame/specifications remain recorded below; this override is not attributed to Figma or stakeholder approval. New helper pages reuse existing typography/assets/tokens.
 2026-10-20. Extracted from four inspected Figma nodes; see [inventory](figma-screen-inventory.md). Implementation uses plain CSS, Vue 3 and existing dependencies. No UI library or Tailwind added.
 
 | Element | Observed specification |

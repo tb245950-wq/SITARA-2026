@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\RequireCsrfToken;
+use App\Http\Middleware\VerifySessionPassword;
 use App\Security\Audit;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -19,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->statefulApi();
         $middleware->redirectGuestsTo('/login');
         $middleware->web(replace: [PreventRequestForgery::class => RequireCsrfToken::class]);
+        $middleware->web(append: [VerifySessionPassword::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

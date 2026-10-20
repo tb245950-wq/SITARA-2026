@@ -1,0 +1,995 @@
+{
+  "fixture": "synthetic API; no real clinical data; not live backend E2E",
+  "results": [
+    "PASS anonymous development preview redirects to login",
+    "PASS password visibility, removed role selector, recovery link, keyboard label focus, throttle error and password clearing",
+    "PASS synthetic browser login/loading, email-password-only payload and empty localStorage",
+    "PASS login reflow and assets at 320px",
+    "PASS login reflow and assets at 375px",
+    "PASS login reflow and assets at 768px",
+    "PASS login reflow and assets at 1024px",
+    "PASS compact login geometry after user-requested role removal at 1440×900",
+    "PASS login reflow and assets at 1440px",
+    "PASS login reflow and assets at 1588px",
+    "PASS admin reflow and assets at 320px",
+    "PASS admin reflow and assets at 375px",
+    "PASS admin reflow and assets at 768px",
+    "PASS admin reflow and assets at 1024px",
+    "PASS admin reflow and assets at 1440px",
+    "PASS admin reflow and assets at 1588px",
+    "PASS psychologist reflow and assets at 320px",
+    "PASS psychologist reflow and assets at 375px",
+    "PASS psychologist reflow and assets at 768px",
+    "PASS psychologist reflow and assets at 1024px",
+    "PASS psychologist reflow and assets at 1440px",
+    "PASS psychologist reflow and assets at 1588px",
+    "PASS tka reflow and assets at 320px",
+    "PASS tka reflow and assets at 375px",
+    "PASS tka reflow and assets at 768px",
+    "PASS tka reflow and assets at 1024px",
+    "PASS tka reflow and assets at 1440px",
+    "PASS tka reflow and assets at 1588px",
+    "PASS synthetic browser logout and protected-route redirect"
+  ],
+  "errors": [],
+  "assets": [
+    {
+      "screen": "login",
+      "width": 375,
+      "images": [
+        {
+          "src": "/assets/jmc/login-imgLogoJmcTransparant2.png",
+          "width": 1675.3123779296875,
+          "height": 761.60009765625,
+          "naturalWidth": 3374,
+          "naturalHeight": 1534
+        },
+        {
+          "src": "/assets/jmc/login-imgMail.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/login-imgLock.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='eye'%3e%3cpath%20id='Vector'%20d='M1.54628%209.26174C1.48377%209.09335%201.48377%208.90812%201.54628%208.73974C2.15505%207.26363%203.18842%206.00152%204.51536%205.11341C5.8423%204.22531%207.40306%203.7512%208.99978%203.7512C10.5965%203.7512%2012.1573%204.22531%2013.4842%205.11341C14.8111%206.00152%2015.8445%207.26363%2016.4533%208.73974C16.5158%208.90812%2016.5158%209.09335%2016.4533%209.26174C15.8445%2010.7378%2014.8111%2012%2013.4842%2012.8881C12.1573%2013.7762%2010.5965%2014.2503%208.99978%2014.2503C7.40306%2014.2503%205.8423%2013.7762%204.51536%2012.8881C3.18842%2012%202.15505%2010.7378%201.54628%209.26174ZM11.2501%209.00047C11.2501%2010.2431%2010.2428%2011.2505%209.00013%2011.2505C7.75749%2011.2505%206.75013%2010.2431%206.75013%209.00047C6.75013%207.75783%207.75749%206.75047%209.00013%206.75047C10.2428%206.75047%2011.2501%207.75783%2011.2501%209.00047Z'%20stroke-linecap='round'%20stroke='%23697573'/%3e%3c/g%3e%3c/svg%3e",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        }
+      ]
+    },
+    {
+      "screen": "login",
+      "width": 1440,
+      "images": [
+        {
+          "src": "/assets/jmc/login-imgLogoJmcTransparant2.png",
+          "width": 2094.140625,
+          "height": 952,
+          "naturalWidth": 3374,
+          "naturalHeight": 1534
+        },
+        {
+          "src": "/assets/jmc/login-imgMail.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/login-imgLock.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='eye'%3e%3cpath%20id='Vector'%20d='M1.54628%209.26174C1.48377%209.09335%201.48377%208.90812%201.54628%208.73974C2.15505%207.26363%203.18842%206.00152%204.51536%205.11341C5.8423%204.22531%207.40306%203.7512%208.99978%203.7512C10.5965%203.7512%2012.1573%204.22531%2013.4842%205.11341C14.8111%206.00152%2015.8445%207.26363%2016.4533%208.73974C16.5158%208.90812%2016.5158%209.09335%2016.4533%209.26174C15.8445%2010.7378%2014.8111%2012%2013.4842%2012.8881C12.1573%2013.7762%2010.5965%2014.2503%208.99978%2014.2503C7.40306%2014.2503%205.8423%2013.7762%204.51536%2012.8881C3.18842%2012%202.15505%2010.7378%201.54628%209.26174ZM11.2501%209.00047C11.2501%2010.2431%2010.2428%2011.2505%209.00013%2011.2505C7.75749%2011.2505%206.75013%2010.2431%206.75013%209.00047C6.75013%207.75783%207.75749%206.75047%209.00013%206.75047C10.2428%206.75047%2011.2501%207.75783%2011.2501%209.00047Z'%20stroke-linecap='round'%20stroke='%23697573'/%3e%3c/g%3e%3c/svg%3e",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        }
+      ]
+    },
+    {
+      "screen": "admin",
+      "width": 375,
+      "images": [
+        {
+          "src": "/assets/jmc/admin-imgLogoJmcTransparant1.png",
+          "width": 141,
+          "height": 64,
+          "naturalWidth": 3374,
+          "naturalHeight": 1534
+        },
+        {
+          "src": "/assets/jmc/admin-imgLayoutGrid.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/admin-imgUsers.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/admin-imgUsers.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/admin-imgImg1.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/admin-imgCalendarRange.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/admin-imgCalendarRange.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/admin-imgImg1.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/admin-imgCalendarRange.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/admin-imgImg1.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/admin-imgImg1.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/admin-imgImg1.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/admin-imgSettings.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/admin-imgEllipse.svg",
+          "width": 8,
+          "height": 8,
+          "naturalWidth": 8,
+          "naturalHeight": 8
+        },
+        {
+          "src": "/assets/jmc/admin-imgCalendar.svg",
+          "width": 14,
+          "height": 14,
+          "naturalWidth": 14,
+          "naturalHeight": 14
+        },
+        {
+          "src": "/assets/jmc/admin-imgClock.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        },
+        {
+          "src": "/assets/jmc/admin-imgBed.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        },
+        {
+          "src": "/assets/jmc/admin-imgStethoscope.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        }
+      ]
+    },
+    {
+      "screen": "admin",
+      "width": 1588,
+      "images": [
+        {
+          "src": "/assets/jmc/admin-imgLogoJmcTransparant1.png",
+          "width": 141,
+          "height": 64,
+          "naturalWidth": 3374,
+          "naturalHeight": 1534
+        },
+        {
+          "src": "/assets/jmc/admin-imgLayoutGrid.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/admin-imgUsers.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/admin-imgUsers.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/admin-imgImg1.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/admin-imgCalendarRange.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/admin-imgCalendarRange.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/admin-imgImg1.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/admin-imgCalendarRange.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/admin-imgImg1.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/admin-imgImg1.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/admin-imgImg1.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/admin-imgSettings.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/admin-imgEllipse.svg",
+          "width": 8,
+          "height": 8,
+          "naturalWidth": 8,
+          "naturalHeight": 8
+        },
+        {
+          "src": "/assets/jmc/admin-imgCalendar.svg",
+          "width": 14,
+          "height": 14,
+          "naturalWidth": 14,
+          "naturalHeight": 14
+        },
+        {
+          "src": "/assets/jmc/admin-imgClock.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        },
+        {
+          "src": "/assets/jmc/admin-imgBed.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        },
+        {
+          "src": "/assets/jmc/admin-imgStethoscope.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        }
+      ]
+    },
+    {
+      "screen": "psychologist",
+      "width": 375,
+      "images": [
+        {
+          "src": "/assets/jmc/psychologist-imgLogoJmcTransparant1.png",
+          "width": 141,
+          "height": 64,
+          "naturalWidth": 3374,
+          "naturalHeight": 1534
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgLayoutGrid.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgUsers.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgUsers.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgImg1.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgCalendarRange.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgCalendarRange.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgImg1.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgImg1.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgSettings.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgSearch.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgBell.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgPlus.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgClipboardCheck.svg",
+          "width": 17,
+          "height": 17,
+          "naturalWidth": 17,
+          "naturalHeight": 17
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgUserRoundSearch.svg",
+          "width": 17,
+          "height": 17,
+          "naturalWidth": 17,
+          "naturalHeight": 17
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgFileChartColumn.svg",
+          "width": 17,
+          "height": 17,
+          "naturalWidth": 17,
+          "naturalHeight": 17
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgCalendarRange1.svg",
+          "width": 17,
+          "height": 17,
+          "naturalWidth": 17,
+          "naturalHeight": 17
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgFileText.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgFileText.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgFileText.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgChevronRight.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgChevronRight.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgChevronRight.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        }
+      ]
+    },
+    {
+      "screen": "psychologist",
+      "width": 1588,
+      "images": [
+        {
+          "src": "/assets/jmc/psychologist-imgLogoJmcTransparant1.png",
+          "width": 141,
+          "height": 64,
+          "naturalWidth": 3374,
+          "naturalHeight": 1534
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgLayoutGrid.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgUsers.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgUsers.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgImg1.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgCalendarRange.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgCalendarRange.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgImg1.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgImg1.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgSettings.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgSearch.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgBell.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgPlus.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgClipboardCheck.svg",
+          "width": 17,
+          "height": 17,
+          "naturalWidth": 17,
+          "naturalHeight": 17
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgUserRoundSearch.svg",
+          "width": 17,
+          "height": 17,
+          "naturalWidth": 17,
+          "naturalHeight": 17
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgFileChartColumn.svg",
+          "width": 17,
+          "height": 17,
+          "naturalWidth": 17,
+          "naturalHeight": 17
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgCalendarRange1.svg",
+          "width": 17,
+          "height": 17,
+          "naturalWidth": 17,
+          "naturalHeight": 17
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgFileText.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgFileText.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgFileText.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgChevronRight.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgChevronRight.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        },
+        {
+          "src": "/assets/jmc/psychologist-imgChevronRight.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        }
+      ]
+    },
+    {
+      "screen": "tka",
+      "width": 375,
+      "images": [
+        {
+          "src": "/assets/jmc/tka-imgLogoJmcTransparant1.png",
+          "width": 141,
+          "height": 64,
+          "naturalWidth": 3374,
+          "naturalHeight": 1534
+        },
+        {
+          "src": "/assets/jmc/tka-imgLayoutGrid.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/tka-imgUsers.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/tka-imgUsers.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/tka-imgImg1.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/tka-imgCalendarRange.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/tka-imgCalendarRange.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/tka-imgImg1.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/tka-imgImg1.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/tka-imgSettings.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/tka-imgSearch.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        },
+        {
+          "src": "/assets/jmc/tka-imgBell.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/tka-imgPlus.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        },
+        {
+          "src": "/assets/jmc/tka-imgCalendarClock.svg",
+          "width": 17,
+          "height": 17,
+          "naturalWidth": 17,
+          "naturalHeight": 17
+        },
+        {
+          "src": "/assets/jmc/tka-imgUsersRound.svg",
+          "width": 17,
+          "height": 17,
+          "naturalWidth": 17,
+          "naturalHeight": 17
+        },
+        {
+          "src": "/assets/jmc/tka-imgNotebookPen.svg",
+          "width": 17,
+          "height": 17,
+          "naturalWidth": 17,
+          "naturalHeight": 17
+        },
+        {
+          "src": "/assets/jmc/tka-imgListChecks.svg",
+          "width": 17,
+          "height": 17,
+          "naturalWidth": 17,
+          "naturalHeight": 17
+        },
+        {
+          "src": "/assets/jmc/tka-imgFilePenLine.svg",
+          "width": 17,
+          "height": 17,
+          "naturalWidth": 17,
+          "naturalHeight": 17
+        },
+        {
+          "src": "/assets/jmc/tka-imgBookOpenText.svg",
+          "width": 17,
+          "height": 17,
+          "naturalWidth": 17,
+          "naturalHeight": 17
+        },
+        {
+          "src": "/assets/jmc/tka-imgSend.svg",
+          "width": 17,
+          "height": 17,
+          "naturalWidth": 17,
+          "naturalHeight": 17
+        }
+      ]
+    },
+    {
+      "screen": "tka",
+      "width": 1588,
+      "images": [
+        {
+          "src": "/assets/jmc/tka-imgLogoJmcTransparant1.png",
+          "width": 141,
+          "height": 64,
+          "naturalWidth": 3374,
+          "naturalHeight": 1534
+        },
+        {
+          "src": "/assets/jmc/tka-imgLayoutGrid.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/tka-imgUsers.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/tka-imgUsers.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/tka-imgImg1.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/tka-imgCalendarRange.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/tka-imgCalendarRange.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/tka-imgImg1.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/tka-imgImg1.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/tka-imgSettings.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/tka-imgSearch.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        },
+        {
+          "src": "/assets/jmc/tka-imgBell.svg",
+          "width": 18,
+          "height": 18,
+          "naturalWidth": 18,
+          "naturalHeight": 18
+        },
+        {
+          "src": "/assets/jmc/tka-imgPlus.svg",
+          "width": 16,
+          "height": 16,
+          "naturalWidth": 16,
+          "naturalHeight": 16
+        },
+        {
+          "src": "/assets/jmc/tka-imgCalendarClock.svg",
+          "width": 17,
+          "height": 17,
+          "naturalWidth": 17,
+          "naturalHeight": 17
+        },
+        {
+          "src": "/assets/jmc/tka-imgUsersRound.svg",
+          "width": 17,
+          "height": 17,
+          "naturalWidth": 17,
+          "naturalHeight": 17
+        },
+        {
+          "src": "/assets/jmc/tka-imgNotebookPen.svg",
+          "width": 17,
+          "height": 17,
+          "naturalWidth": 17,
+          "naturalHeight": 17
+        },
+        {
+          "src": "/assets/jmc/tka-imgListChecks.svg",
+          "width": 17,
+          "height": 17,
+          "naturalWidth": 17,
+          "naturalHeight": 17
+        },
+        {
+          "src": "/assets/jmc/tka-imgFilePenLine.svg",
+          "width": 17,
+          "height": 17,
+          "naturalWidth": 17,
+          "naturalHeight": 17
+        },
+        {
+          "src": "/assets/jmc/tka-imgBookOpenText.svg",
+          "width": 17,
+          "height": 17,
+          "naturalWidth": 17,
+          "naturalHeight": 17
+        },
+        {
+          "src": "/assets/jmc/tka-imgSend.svg",
+          "width": 17,
+          "height": 17,
+          "naturalWidth": 17,
+          "naturalHeight": 17
+        }
+      ]
+    }
+  ]
+}

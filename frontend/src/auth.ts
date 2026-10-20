@@ -1,6 +1,6 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
-export interface User { id: number; email: string }
+export interface User { id: number; email: string; demo_workspace?: 'admin' | 'tka' | 'psychologist' }
 export class ApiError extends Error {
   status: number
   constructor(status: number) { super(`Request failed (${status})`); this.status = status }

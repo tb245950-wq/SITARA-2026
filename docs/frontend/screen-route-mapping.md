@@ -1,4 +1,6 @@
 # Screen, route and permission mapping
+
+Local staff-help follow-up (2026-10-20, after F2): login role buttons removed by explicit user request. New public pages /forgot-password, /reset-password and /support use [local demo recovery/support contracts](../security/local-staff-help.md). Three provisioned synthetic identities receive optional server demo_workspace metadata and default to their corresponding development previews; this does not add clinical permission mapping. The F1 mapping below remains historical for its original scope; disabled-recovery notes are superseded only by this gated local follow-up.
 2026-10-20. Visual labels never grant permissions. Canonical requirements remain the local recovered [FR register](../requirements/verification-register.md), backed by Notion snapshots; no FR acceptance or canonical status is changed.
 
 | Figma | Route | Implementation | Gate / data |

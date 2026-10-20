@@ -1,7 +1,7 @@
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { useAuth } from '../src/auth'
-import { authGuard, router, safeRedirect } from '../src/router'
+import { authGuard, router, safeRedirect, sessionHome } from '../src/router'
 
 const user = { id: 1, email: 'dummy@example.invalid' }
 function reply(status: number, body?: unknown) {
@@ -14,6 +14,21 @@ beforeEach(() => {
 })
 afterEach(() => vi.unstubAllGlobals())
 describe('SPA session foundation', () => {
+  it('uses only supported server demo metadata for the development landing page', () => {
+    for (const workspace of ['admin', 'tka', 'psychologist'] as const) {
+      useAuth().user = { ...user, demo_workspace: workspace }
+      expect(sessionHome()).toBe(`/preview/${workspace}`)
+    }
+    useAuth().user = user
+    expect(sessionHome()).toBe('/')
+  })
+  it('keeps recovery/support public even when session restoration is unavailable', async () => {
+    vi.mocked(fetch).mockRejectedValue(new Error('offline'))
+    for (const path of ['/forgot-password', '/reset-password', '/support']) {
+      expect(await authGuard(router.resolve(path))).toBe(true)
+      expect(router.resolve(path).meta.requiresAuth).not.toBe(true)
+    }
+  })
   it('restores the current user once, including concurrent guards', async () => {
     vi.mocked(fetch).mockResolvedValue(reply(200, { user }))
     const auth = useAuth()

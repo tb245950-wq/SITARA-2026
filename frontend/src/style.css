@@ -25,7 +25,7 @@ button img, .input-wrap > img, .nav-item img { flex: none; }
 .auth-layout { min-height: 100svh; display: grid; place-items: center; padding: 40px 16px; background: var(--color-page); position: relative; isolation: isolate; overflow: hidden; }
 .auth-watermark { position: absolute; z-index: -1; width: 918px; height: 952px; left: calc(50% - 459px); top: calc(50% - 476px); overflow: hidden; opacity: .42; pointer-events: none; }
 .auth-watermark img { position: absolute; width: 228.12%; height: 100%; max-width: none; left: -.03%; }
-.auth-card { width: min(468px, 100%); min-height: 513px; padding: 18px 40px 26px; border: 1px solid var(--color-border); border-radius: 18px; background: white; box-shadow: 0 16px 50px -8px rgb(36 50 71 / 11%); transform: translateY(25.5px); }
+.auth-card { width: min(468px, 100%); min-height: 439px; padding: 18px 40px 26px; border: 1px solid var(--color-border); border-radius: 18px; background: white; box-shadow: 0 16px 50px -8px rgb(36 50 71 / 11%); transform: translateY(25.5px); }
 .auth-heading h1 { line-height: 34px; }
 .auth-heading { text-align: center; margin-bottom: 27px; }.auth-heading p { color: var(--color-muted); font-size: 14px; line-height: 1.5; margin-top: 9px; }
 .auth-card form { display: grid; gap: 18px; }
@@ -36,7 +36,6 @@ button img, .input-wrap > img, .nav-item img { flex: none; }
 .input-wrap input::placeholder { color: #74817e; opacity: 1; }.input-wrap input:focus-visible { outline: none; }
 .password-toggle { display: grid; place-items: center; padding: 0; border: 0; background: transparent; min-width: 28px; min-height: 36px; margin-right: -5px; }.password-toggle img { width: 18px; height: 18px; }
 .password-group { display: grid; gap: 7px; }.text-action { padding: 0; border: 0; background: transparent; color: #006c9b; font-size: 12px; font-weight: 600; }.forgot { justify-self: end; line-height: 15px; }
-.role-visual { display: flex; align-items: center; gap: 12px; padding: 5px 9px; width: min(377px, 100%); height: 56px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-input); }
 .role-visual button { flex: 1; height: 43px; border: 1px solid var(--color-border); border-radius: 12px; box-shadow: 0 1px 4px rgb(0 0 0 / 25%); background: white; color: var(--color-muted); font-weight: 600; font-size: 20px; padding: 0; }.role-visual button:first-child { border-color: #e6f2ff; }
 .app-button { height: 52px; padding: 0 20px; border: 1px solid transparent; border-radius: 12px; background: var(--color-primary); color: #07354e; font-size: 14px; font-weight: 600; width: 100%; }.app-button:disabled { opacity: .65; }
 .support-note { line-height: 15px; margin-top: 27px; text-align: center; color: var(--color-muted); font-size: 12px; }.support-note > span:first-child { color: #006c9b; font-weight: 600; }
@@ -79,3 +78,20 @@ progress { display: block; appearance: none; border: 0; border-radius: 999px; wi
 
 /* F2: original report/task icon containers; SVG intrinsic dimensions retained. */
 .report-icon { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 8px; background: white; }.report-icon img { margin: 0; }.tka .report-icon { width: 34px; height: 34px; background: #fff0f2; }.tka .report-item:nth-of-type(3) .report-icon { background: #eaf0ff; }
+
+.auth-back { text-align: center; margin-top: 20px; font-size: 14px; }
+.support-note a { font-weight: 600; }
+.sidebar-tools { margin: auto 3px 0; padding: 16px 12px 0; display: grid; gap: 12px; font-size: 13px; }
+.sidebar-tools a { color: #d3ff98; }.sidebar-tools button { min-height: 40px; border: 1px solid #697573; border-radius: 8px; background: transparent; color: white; }
+.sidebar-profile { margin-top: 14px; }
+.support-page { max-width: 960px; margin: 40px auto; padding: 24px; display: grid; gap: 20px; }
+.support-page h1 { margin-top: 5px; }.support-page .page-header p { line-height: 1.6; }
+.online-status { padding: 12px 16px; border-radius: 8px; background: #e6f7f1; color: #087551; font-size: 14px; }
+.support-chat { padding: 20px; border: 1px solid var(--color-border); border-radius: 12px; min-width: 0; }
+.chat-messages { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 12px; max-height: 420px; overflow-y: auto; }
+.chat-messages li { padding: 12px 16px; border-radius: 10px; background: var(--color-input); max-width: 90%; overflow-wrap: anywhere; font-size: 14px; }
+.chat-messages li.admin { justify-self: end; background: #e6f2ff; }.chat-messages li strong { font-size: 12px; }.chat-messages li p { white-space: pre-wrap; line-height: 1.5; margin: 6px 0; }.chat-messages time { color: var(--color-muted); font-size: 11px; }
+.chat-form { display: grid; gap: 10px; margin-top: 18px; }.chat-form label, .thread-picker { font-size: 13px; font-weight: 600; }
+.chat-form textarea { resize: vertical; min-height: 90px; max-width: 100%; width: 100%; font: inherit; padding: 12px; border: 1px solid var(--color-border); background: var(--color-input); border-radius: 8px; }
+.thread-picker { display: grid; gap: 8px; }.thread-picker select { font: inherit; padding: 10px; border: 1px solid var(--color-border); border-radius: 8px; background: white; min-width: 0; max-width: 100%; }
+@media (max-width: 700px) { .sidebar-tools { margin: 12px 0 0; padding: 0; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }.sidebar-tools button { padding: 8px 20px; }.support-page { margin: 12px auto; padding: 16px; }.support-chat { padding: 14px; } }

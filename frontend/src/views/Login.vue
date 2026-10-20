@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuth } from '../auth'
-import { safeRedirect } from '../router'
+import { safeRedirect, sessionHome } from '../router'
 import AuthLayout from '../components/AuthLayout.vue'
 import FormField from '../components/FormField.vue'
 import AppButton from '../components/AppButton.vue'
@@ -11,7 +11,7 @@ const auth = useAuth(), route = useRoute(), router = useRouter()
 const email = ref(''), password = ref('')
 const showPassword = ref(false)
 async function submit() {
-  try { await auth.login(email.value, password.value); await router.replace(safeRedirect(route.query.redirect)) }
+  try { await auth.login(email.value, password.value); await router.replace(route.query.redirect && route.query.redirect !== '/' ? safeRedirect(route.query.redirect) : sessionHome()) }
   catch { /* Store provides a generic accessible error. */ }
   finally { password.value = ''; showPassword.value = false }
 }
@@ -30,14 +30,11 @@ async function submit() {
         <input id="password" v-model="password" :type="showPassword ? 'text' : 'password'" autocomplete="current-password" placeholder="Masukkan kata sandi" maxlength="1024" required :disabled="auth.loading" :aria-describedby="auth.error ? 'login-error' : undefined">
         <button type="button" class="password-toggle" :aria-label="showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'" :aria-pressed="showPassword" :disabled="auth.loading" @click="showPassword = !showPassword"><img src="/assets/jmc/login-imgEye.svg" alt=""></button>
       </FormField>
-      <button type="button" class="text-action forgot" disabled title="Pemulihan akun belum tersedia. Hubungi administrator internal.">Lupa kata sandi?</button>
-    </div>
-    <div class="role-visual" role="group" aria-label="Referensi workspace; pilihan belum tersedia dan tidak menentukan hak akses">
-      <button v-for="role in ['Admin', 'Terapis', 'Psikolog']" :key="role" type="button" disabled>{{ role }}</button>
+      <RouterLink to="/forgot-password" class="text-action forgot">Lupa kata sandi?</RouterLink>
     </div>
     <StateMessage v-if="auth.error" id="login-error" kind="error">{{ auth.error }}</StateMessage>
     <AppButton type="submit" :disabled="auth.loading">{{ auth.loading ? 'Memproses…' : 'Masuk' }}</AppButton>
   </form>
-  <p class="support-note">Butuh bantuan? <span>Hubungi dukungan</span><span class="sr-only"> melalui administrator internal.</span></p>
+  <p class="support-note">Butuh bantuan? <RouterLink to="/support">Hubungi dukungan</RouterLink></p>
   </AuthLayout>
 </template>

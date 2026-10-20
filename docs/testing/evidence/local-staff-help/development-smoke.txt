@@ -1,0 +1,3 @@
+$ SITARA_PLAYWRIGHT=/tmp/sitara-visual/node_modules/playwright node docs/testing/local-staff-main-smoke.cjs
+PASS three provisioned local identities: login, correct preview, session reload, logout; support offline after logout
+EXIT_CODE=0

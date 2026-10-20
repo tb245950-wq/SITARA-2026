@@ -47,4 +47,6 @@ Draft retention is 90 days, pending policy approval. `docker compose exec -T bac
 
 ## Verification limits
 
+Later local staff-help implementation: [contract and private demo-account instructions](local-staff-help.md). Recovery/online support is gated to the local synthetic demo; it does not approve clinical roles or production email delivery. The original Phase 3 verification limits below are historical; newer browser evidence is linked in the corresponding local staff-help report.
+
 Automated store/route tests, TypeScript build, backend feature tests with CSRF enforced, actual HTTP/Redis checks, and Nginx smoke provide technical foundation evidence. Interactive browser E2E, assistive-technology audit, production/TLS, canonical identities/roles, account onboarding/recovery, and clinical UAT remain NOT VERIFIED or out of scope. No FR is promoted by these technical checks. Phase 4 requires separate approval.

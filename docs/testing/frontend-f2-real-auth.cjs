@@ -64,9 +64,8 @@ async function run() {
   assert.equal(await page.locator('#password').inputValue(), '')
   assert.equal(await apiStatus('/api/auth/user'), 401)
   results.push('PASS real missing-CSRF 419 (proxy strips one request header); generic UI error; remains anonymous')
-  stage = 'role selector tampering and login'
-  assert.equal(await page.locator('.role-visual button:disabled').count(), 3)
-  await page.locator('.role-visual button').first().evaluate(button => { button.disabled = false; button.click() })
+  stage = 'role selector removal and login'
+  assert.equal(await page.locator('.role-visual').count(), 0)
   assert.equal(await apiStatus('/api/auth/user'), 401)
   const response = await login(config.password)
   assert.equal(response.status(), 200)
@@ -74,7 +73,7 @@ async function run() {
   await page.waitForURL(base + '/')
   assert.equal(await apiStatus('/api/security/audit'), 403)
   assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), [])
-  results.push('PASS UI role tampering grants no session/permission; real login 200 sends email/password only; audit 403; localStorage empty')
+  results.push('PASS role selector absent; real login 200 sends email/password only; audit 403; localStorage empty')
   stage = 'session persistence'
   await page.reload()
   await page.getByRole('button', { name: 'Keluar' }).waitFor()

@@ -1,0 +1,6 @@
+$ docker compose run --rm --no-deps -T -e DB_DATABASE=sitara_p3_e0a22ab80c79 -e DB_URL= -e SITARA_LOCAL_DEMO=true backend php artisan demo:create-accounts
+Created three local synthetic accounts with empty permissions; no credential output.
+time="2026-10-20T13:47:59-04:00" level=warning msg="Found orphan containers (sitara-f2-http-9d3b8328, sitara-p3-http-39e0f455, sitara-p3-http-b122d864, sitara-p3-http-44e8e84c, sitara-p3-http-059a39da, sitara-p3-http-c216cac4, sitara-p3-http-efbbd99f, sitara-p3-http-34d70aab, sitara-p3-http-cea872ae) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container sitara-independent-backend-run-4f0d070336d8 Creating
+ Container sitara-independent-backend-run-4f0d070336d8 Created
+EXIT_CODE=0
