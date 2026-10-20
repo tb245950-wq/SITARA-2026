@@ -1,0 +1,218 @@
+{
+  "frontend/public/assets/jmc/tka-imgChevronRight.svg": {
+    "bytes": 280,
+    "sha256": "c073acca4da3648ad4f37930517fd884db374b831e0ba92ab841c92648285cf5"
+  },
+  "frontend/public/assets/jmc/tka-imgUsersRound.svg": {
+    "bytes": 940,
+    "sha256": "64a49dfaa8af313d975df6e223cace527a2ff70b210c0b6a861af000a4014f94"
+  },
+  "frontend/public/assets/jmc/tka-imgSettings.svg": {
+    "bytes": 2768,
+    "sha256": "1e29528f6a5405a731cd923f0af58581980eea2ffc3f1e916f65b40ba816ac3e"
+  },
+  "frontend/public/assets/jmc/admin-imgLogoJmcTransparant1.png": {
+    "bytes": 877862,
+    "sha256": "c1494ce0d0d98f9cb077411b66026df28a54825e0eb7a651b0ef8ee05ac06aa0"
+  },
+  "frontend/public/assets/jmc/psychologist-imgFileText.svg": {
+    "bytes": 1006,
+    "sha256": "accb29ac9e2e914ad073b0e144d3f6fc02efc66cbf80ca06db22e98ae5703b9c"
+  },
+  "frontend/public/assets/jmc/admin-imgEllipse.svg": {
+    "bytes": 227,
+    "sha256": "9336ebdf955e6183e2a779f2479079be3815d75df278dcbf82388c49e3168b93"
+  },
+  "frontend/public/assets/jmc/tka-imgLayoutGrid.svg": {
+    "bytes": 945,
+    "sha256": "a6038777fb69368c35a4db59ef47db0351c5f2c08fa02b7b056e6ca8eeb78e60"
+  },
+  "frontend/public/assets/jmc/psychologist-imgChevronRight.svg": {
+    "bytes": 280,
+    "sha256": "c073acca4da3648ad4f37930517fd884db374b831e0ba92ab841c92648285cf5"
+  },
+  "frontend/public/assets/jmc/tka-imgLogoJmcTransparant1.png": {
+    "bytes": 877862,
+    "sha256": "c1494ce0d0d98f9cb077411b66026df28a54825e0eb7a651b0ef8ee05ac06aa0"
+  },
+  "frontend/public/assets/jmc/tka-imgUsers.svg": {
+    "bytes": 989,
+    "sha256": "df8a47d7f69061d9991c719b48f486d7a0b4265e8addec36e16fe05e33a5f238"
+  },
+  "frontend/public/assets/jmc/admin-imgLayoutGrid.svg": {
+    "bytes": 945,
+    "sha256": "a6038777fb69368c35a4db59ef47db0351c5f2c08fa02b7b056e6ca8eeb78e60"
+  },
+  "frontend/public/assets/jmc/psychologist-imgImg1.svg": {
+    "bytes": 883,
+    "sha256": "4a8611a916260d04daa8151bfd8eaef8e7aa8dea6b51050652e4989bcd34579d"
+  },
+  "frontend/public/assets/jmc/tka-imgImg1.svg": {
+    "bytes": 883,
+    "sha256": "4a8611a916260d04daa8151bfd8eaef8e7aa8dea6b51050652e4989bcd34579d"
+  },
+  "frontend/public/assets/jmc/tka-imgSend.svg": {
+    "bytes": 1240,
+    "sha256": "280acff6550fa46c1776a3f26d7f099a28bc011978bad7195f32e2e18dd8d4ac"
+  },
+  "frontend/public/assets/jmc/psychologist-imgCalendarRange1.svg": {
+    "bytes": 786,
+    "sha256": "3ac9b7de83637643e6f528bd446d91fa5fe5c8408d12b252ac88db0d6f82c953"
+  },
+  "frontend/public/assets/jmc/psychologist-imgFileChartColumn.svg": {
+    "bytes": 1018,
+    "sha256": "0d8f5662eedd62dce0a65c3d5ad605d657e73b1b337c23452d77f1c05cc8fc29"
+  },
+  "frontend/public/assets/jmc/tka-imgCalendarClock.svg": {
+    "bytes": 1026,
+    "sha256": "978a7e9cc61e3246f40b343bf31464974d1fa2d0e1494739baed3f2906a4a215"
+  },
+  "frontend/public/assets/jmc/tka-imgEllipsis.svg": {
+    "bytes": 817,
+    "sha256": "23eebf043b2e6afae917aba308097f38cfbf89b3238ac6eea1b2f4551afa10e5"
+  },
+  "frontend/public/assets/jmc/admin-imgClock.svg": {
+    "bytes": 603,
+    "sha256": "3e83cc17ab147d54f5e46987a00feec8b5df0937784d86bd1bcf540c5274bb35"
+  },
+  "frontend/public/assets/jmc/tka-imgSearch.svg": {
+    "bytes": 464,
+    "sha256": "49e4d925628ba5346983a56806516e571543ac90d8dc44b833a3c18cfb6c1e88"
+  },
+  "frontend/public/assets/jmc/psychologist-imgUsers.svg": {
+    "bytes": 989,
+    "sha256": "df8a47d7f69061d9991c719b48f486d7a0b4265e8addec36e16fe05e33a5f238"
+  },
+  "frontend/public/assets/jmc/admin-imgArrowRight1.svg": {
+    "bytes": 463,
+    "sha256": "9bea2713bc816bc7808a6a262cb2c1f9207579bcbe47cbfd9848bbf2545d3f8a"
+  },
+  "frontend/public/assets/jmc/admin-imgCalendar.svg": {
+    "bytes": 814,
+    "sha256": "e27f1263db9a1de2a2aa679db30e3a5bd73bd17362151a83f85481f1e0ae2100"
+  },
+  "frontend/public/assets/jmc/psychologist-imgCalendarRange.svg": {
+    "bytes": 720,
+    "sha256": "90fd73875e2974680b2038708b61eca868f99805fb64877cd2831143f47307f7"
+  },
+  "frontend/public/assets/jmc/psychologist-imgLayoutGrid.svg": {
+    "bytes": 945,
+    "sha256": "a6038777fb69368c35a4db59ef47db0351c5f2c08fa02b7b056e6ca8eeb78e60"
+  },
+  "frontend/public/assets/jmc/psychologist-imgPlus.svg": {
+    "bytes": 301,
+    "sha256": "824d582ce202a3f8f64d3631e5aa63e7fe1eab6e4f801571e026bb05e1d40167"
+  },
+  "frontend/public/assets/jmc/admin-imgImg1.svg": {
+    "bytes": 883,
+    "sha256": "4a8611a916260d04daa8151bfd8eaef8e7aa8dea6b51050652e4989bcd34579d"
+  },
+  "frontend/public/assets/jmc/tka-imgPlus.svg": {
+    "bytes": 301,
+    "sha256": "824d582ce202a3f8f64d3631e5aa63e7fe1eab6e4f801571e026bb05e1d40167"
+  },
+  "frontend/public/assets/jmc/tka-imgFilePenLine.svg": {
+    "bytes": 1426,
+    "sha256": "c63826a4f59155148534d704d291c6fd87aad00921adfee8a618c1f55d823cb5"
+  },
+  "frontend/public/assets/jmc/psychologist-imgLogoJmcTransparant1.png": {
+    "bytes": 877862,
+    "sha256": "c1494ce0d0d98f9cb077411b66026df28a54825e0eb7a651b0ef8ee05ac06aa0"
+  },
+  "frontend/public/assets/jmc/login-imgLock.svg": {
+    "bytes": 695,
+    "sha256": "aa71238760110cbc0faf967c2ab4a153d9966a78feb788b2fc2f49f61ada29cc"
+  },
+  "frontend/public/assets/jmc/admin-imgUsers.svg": {
+    "bytes": 989,
+    "sha256": "df8a47d7f69061d9991c719b48f486d7a0b4265e8addec36e16fe05e33a5f238"
+  },
+  "frontend/public/assets/jmc/tka-imgCalendarRange.svg": {
+    "bytes": 720,
+    "sha256": "90fd73875e2974680b2038708b61eca868f99805fb64877cd2831143f47307f7"
+  },
+  "frontend/public/assets/jmc/psychologist-imgUserRoundSearch.svg": {
+    "bytes": 985,
+    "sha256": "320f21249ea9aaee95aec8a2eed7ad8a0eaf369971007f902a2f9afde0766082"
+  },
+  "frontend/public/assets/jmc/login-imgEye.svg": {
+    "bytes": 947,
+    "sha256": "1a47b0671fe065812288b6375205d67e196622e34bc6ca051b35ba0a6d295f3f"
+  },
+  "frontend/public/assets/jmc/tka-imgNotebookPen.svg": {
+    "bytes": 1558,
+    "sha256": "09c640a80538fc516a83027ba3384a6bc8e36ac3bf8712bcaa2807351f6fc599"
+  },
+  "frontend/public/assets/jmc/admin-imgSettings.svg": {
+    "bytes": 2768,
+    "sha256": "1e29528f6a5405a731cd923f0af58581980eea2ffc3f1e916f65b40ba816ac3e"
+  },
+  "frontend/public/assets/jmc/login-imgLogoJmcTransparant2.png": {
+    "bytes": 877862,
+    "sha256": "c1494ce0d0d98f9cb077411b66026df28a54825e0eb7a651b0ef8ee05ac06aa0"
+  },
+  "frontend/public/assets/jmc/psychologist-imgClipboardCheck.svg": {
+    "bytes": 1016,
+    "sha256": "27f0fc4dc781b7f72fd053838534ebde305516d2ee878486d1d9a6ac172490c8"
+  },
+  "frontend/public/assets/jmc/admin-imgStethoscope.svg": {
+    "bytes": 1224,
+    "sha256": "461ea1d46377d22e53d99262ebb2a776285b8281ac48571a6a3e7a27fdce966a"
+  },
+  "frontend/public/assets/jmc/psychologist-imgBell.svg": {
+    "bytes": 1147,
+    "sha256": "4401e4458b79e126b298a10a8f1de8699aa3af519f02b632fc9e30ebe42e768a"
+  },
+  "frontend/public/assets/jmc/tka-imgBell.svg": {
+    "bytes": 1147,
+    "sha256": "4401e4458b79e126b298a10a8f1de8699aa3af519f02b632fc9e30ebe42e768a"
+  },
+  "frontend/public/assets/jmc/admin-imgCalendarRange.svg": {
+    "bytes": 720,
+    "sha256": "90fd73875e2974680b2038708b61eca868f99805fb64877cd2831143f47307f7"
+  },
+  "frontend/public/assets/jmc/login-imgMail.svg": {
+    "bytes": 661,
+    "sha256": "e73b7de8a69ad50c2e3d40e0476bc8c9f0f6457c5773cb25f7504f298fc4517c"
+  },
+  "frontend/public/assets/jmc/psychologist-imgSettings.svg": {
+    "bytes": 2768,
+    "sha256": "1e29528f6a5405a731cd923f0af58581980eea2ffc3f1e916f65b40ba816ac3e"
+  },
+  "frontend/public/assets/jmc/psychologist-imgSearch.svg": {
+    "bytes": 464,
+    "sha256": "49e4d925628ba5346983a56806516e571543ac90d8dc44b833a3c18cfb6c1e88"
+  },
+  "frontend/public/assets/jmc/tka-imgBookOpenText.svg": {
+    "bytes": 1157,
+    "sha256": "3291736c5817edce536ddaf98536a48710f98fa259fe382440d5caf712f952be"
+  },
+  "frontend/public/assets/jmc/admin-imgBed.svg": {
+    "bytes": 573,
+    "sha256": "18fdc8e780dfda14e433b1a697c963a2ae2462fed4c2b67a8439a4e01b28374b"
+  },
+  "frontend/public/assets/jmc/tka-imgListChecks.svg": {
+    "bytes": 415,
+    "sha256": "5e9f10ab53c2ce6ac3e00b52f15086e0199d049aa55c2a7acb2b0390db48c9a3"
+  },
+  "frontend/public/assets/fonts/instrument-sans-400.ttf": {
+    "bytes": 48616,
+    "sha256": "01689ad055025ff1891607b077513c9389f73360d471dcffa036e326af179b00"
+  },
+  "frontend/public/assets/fonts/OFL.txt": {
+    "bytes": 4402,
+    "sha256": "bc29b497c4e8316b2d248322a9cea670c2f0afc24ae0eb7bbaa54e02e00eebab"
+  },
+  "frontend/public/assets/fonts/instrument-sans-700.ttf": {
+    "bytes": 48552,
+    "sha256": "d25efe5b0dcf3b36607d9a0fb046932547a5dfec407ea17162ca126d63b33d42"
+  },
+  "frontend/public/assets/fonts/instrument-sans-500.ttf": {
+    "bytes": 48732,
+    "sha256": "a7bcb84cb01f6e33eecdd2cbff3f97ff1674c0e8e37c6921b6cd717b8c854d98"
+  },
+  "frontend/public/assets/fonts/instrument-sans-600.ttf": {
+    "bytes": 48732,
+    "sha256": "5e39a358a65a72b6b74b56b384bbe17a61d8899d33cc255d49112e6522e3df0d"
+  }
+}

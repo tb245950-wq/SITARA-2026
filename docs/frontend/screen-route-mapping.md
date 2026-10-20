@@ -1,29 +1,25 @@
-# Figma screen → Vue route → component → API → FR
+# Screen, route and permission mapping
+2026-10-20. Visual labels never grant permissions. Canonical requirements remain the local recovered [FR register](../requirements/verification-register.md), backed by Notion snapshots; no FR acceptance or canonical status is changed.
 
-2026-10-20. **PARTIAL mapping: existing runtime confirmed, Figma mapping BLOCKED.** [Source-access evidence](figma-screen-inventory.md), [design-system audit](design-system.md). No Figma node is falsely bound to an assumed screen. FR IDs come from the recovered atomic register, not the inconsistent PRD group numbering.
-
-## Existing routes and operations
-
-| Figma screen / node | Actual Vue route | Existing component / behavior | Actual API endpoint(s) | Relevant FR / scope | Mapping status |
-|---|---|---|---|---|---|
-| UNKNOWN, no login frame read | /login (name login) | views/Login.vue; useAuth.login; safeRedirect | GET /sanctum/csrf-cookie then POST /api/auth/login; GET /api/auth/user for restoration | R01.1; R01.2 route guard foundation; R15.3 synthetic evidence | Runtime VERIFIED by source/regression; visual mapping NOT VERIFIED |
-| UNKNOWN, no authenticated frame read | / (name home, requiresAuth) | views/Home.vue; technical session summary, not clinical dashboard | GET /api/auth/user; logout GET /sanctum/csrf-cookie then POST /api/auth/logout | R01.1/R01.2 foundation | Runtime exists; no dashboard FR completion or Figma match claimed |
-| UNKNOWN | Catch-all route redirects to / | Router config; no separate 404 screen | None dedicated | Routing foundation, not a new FR | No Figma 404 frame assumed |
-| UNKNOWN | No frontend audit route exists | Backend endpoint only; technical Gate security.audit.read | GET /api/security/audit | R01.2/R01.3 partial technical coverage | Do not invent an audit screen or general patient-audit permission |
-| UNKNOWN | No health screen route exists | health helper/test remains; API available independently | GET /api/health | Foundation health, not an atomic clinical FR | Not a presumed dashboard widget or Figma screen |
-
-Source: `frontend/src/router.ts`, `auth.ts`, `views/Login.vue`, `views/Home.vue`, `health.ts`, `backend/routes/web.php`, `backend/routes/api.php`, Sanctum CSRF route. No endpoint naming or authentication mutation is proposed. Canonical acceptance for all 37 FR remains NOT VERIFIED; an existing technical endpoint does not satisfy the full business FR.
-
-## Requirement-driven future candidates — no discovered Figma screens or implementation
-
-| Figma screen/node | Route/component/API | Source capability to map if design is recovered | Gate |
+| Figma | Route | Implementation | Gate / data |
 |---|---|---|---|
-| UNKNOWN | TBD; no patient endpoint/route implemented | Identity/Guardian/RM R02.1/2/3; initial record R02.4 | Phase 4B matching/field/access/ERD review and explicit Phase 4C approval |
-| UNKNOWN | TBD; no intake endpoint/route implemented | Intake R04.1/2/3 | Approved field/channel/consent/access and backend contract; Figma alone insufficient |
-| UNKNOWN | TBD; no private-document UI/API implemented | R03.1 private external document workflow | Rights/privacy/read policy and implementation gate |
+| 1:124 | /login | Login.vue + AuthLayout/FormField/AppButton | Existing session login; anonymous UI, authenticated users redirected by existing guard |
+| No role-specific production mapping | / | Home.vue | Existing requiresAuth; technical session screen |
+| 4:9 | /preview/admin | WorkspacePreview + shared shell | Development-only route + existing requiresAuth; synthetic config |
+| 14:1975 | /preview/psychologist | Same shared shell | Development-only route + existing requiresAuth; synthetic config |
+| 14:987 (visible Terapis) | /preview/tka | Same shared shell | Development-only route + existing requiresAuth; synthetic config |
+| All other URLs | Existing catch-all to / | Existing router | Existing session guard still applies |
 
-These rows are a coverage backlog, not an inventory of existing design pages. No clinical Vue routes, placeholder menus, fake records, API mocks or roles are added. Scheduling/TKA/Psychology/reminder/report screens cannot be inferred from the file title and remain future scope.
+Preview routes and their lazy view import are conditional on import.meta.env.DEV; Vite production compilation removes them. The root's preview link is also development-only. Preview navigation does not choose an authenticated role; any authenticated development user may inspect the synthetic visual references. No clinical queries are issued.
 
-## Mapping completion rule
+Existing API contracts are unchanged:
+- GET /sanctum/csrf-cookie, POST /api/auth/login with email/password only.
+- GET /api/auth/user returns user id/email; POST /api/auth/logout.
+- GET /api/security/audit remains guarded by the existing technical security.audit.read permission and is not integrated into these dashboards.
 
-After source access: one row per actual screen/state with page/node/name, exact revision/export/hash and dimensions; bind to actual/proposed route and component with separately labeled backend status, atomic FR and validation dependencies. Map prototype transitions explicitly; mark decorative or unsupported controls as requiring product review instead of building guessed business behavior. A screen can be visually ready but implementation-blocked. A backend can exist while visual mapping remains unknown.
+No server-authorized clinical workspace permission metadata exists in the current user response. Do not infer roles from email, ID, label, route, browser storage or login selection. Clinical role/object/field/action mapping remains blocked by the existing approval package, particularly O-PSY-04/O-CLN-03. No new permission strings or role mappings were invented.
+
+## Navigation contract
+Admin and clinical navigation labels are separate visual arrays in workspaces.ts. Only Dashboard's in-page anchor and preview-reference links work. All other menu items, search, notifications, assessment/session actions, recovery and row actions are disabled. There are no patient-facing routes, patient accounts, intake forms, clinical APIs or score calculations. No preview contains actual clinical data.
+
+Phase 4C remains NO-GO; this frontend task does not resolve its approval groups.

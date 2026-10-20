@@ -26,6 +26,14 @@ describe('SPA session foundation', () => {
     expect(await authGuard(router.resolve('/'))).toEqual({ name: 'login', query: { redirect: '/' } })
     expect(useAuth().user).toBeNull()
   })
+  it('requires a restored session even for development previews', async () => {
+    vi.mocked(fetch).mockResolvedValue(reply(401))
+    for (const workspace of ['admin', 'psychologist', 'tka']) {
+      const path = `/preview/${workspace}`
+      expect(router.resolve(path).meta.requiresAuth).toBe(true)
+      expect(await authGuard(router.resolve(path))).toEqual({ name: 'login', query: { redirect: path } })
+    }
+  })
   it('fails closed on restoration outages and permits retry', async () => {
     vi.mocked(fetch).mockRejectedValueOnce(new Error('offline')).mockResolvedValue(reply(200, { user }))
     expect(await authGuard(router.resolve('/'))).toMatchObject({ name: 'login' })
@@ -43,6 +51,7 @@ describe('SPA session foundation', () => {
     await auth.login(user.email, 'synthetic-password')
     expect(vi.mocked(fetch).mock.calls[0]?.[0]).toBe('/sanctum/csrf-cookie')
     expect(vi.mocked(fetch).mock.calls[1]?.[1]).toMatchObject({ credentials: 'same-origin', headers: { 'X-XSRF-TOKEN': 'synthetic=' } })
+    expect(JSON.parse(vi.mocked(fetch).mock.calls[1]?.[1]?.body as string)).toEqual({ email: user.email, password: 'synthetic-password' })
     expect(auth.user).toEqual(user); expect(auth.loading).toBe(false)
     expect(JSON.stringify(auth.$state)).not.toContain('synthetic-password')
   })

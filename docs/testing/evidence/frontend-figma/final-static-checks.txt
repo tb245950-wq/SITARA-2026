@@ -1,0 +1,6 @@
+PASS 30 local documentation links
+PASS 54 asset/font checksums
+PASS final production preview exclusion
+PASS frontend source equals running container
+PASS backend/infrastructure/dependencies unchanged
+PASS git whitespace

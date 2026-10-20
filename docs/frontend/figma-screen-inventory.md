@@ -1,47 +1,21 @@
-# Figma Jogja Medical Center — screen inventory audit
+# Figma screen inventory
+Audit: 2026-10-20. This supersedes the earlier access-blocked audit. Figma MCP get_design_context returned code, hierarchy-linked node IDs and screenshots for all four supplied nodes. get_screenshot supplied export dimensions. Reference: https://www.figma.com/design/9W6mpPOw7FkKMU79zgVqHI/Jogja-Medical-Center
 
-2026-10-20. **BLOCKED — source content unreadable in this session. Audit/mapping only; implementation not approved.**
+| Supplied screen | Node | Actual observed content | Natural frame / screenshot | Evidence |
+|---|---|---|---|---|
+| Login — Default | 1:124 | Selamat Datang, email/password, role visual, recovery/support copy, cropped JMC watermark | 1440×900 / 1024×640 | [login](../testing/evidence/frontend-figma/login.png) |
+| Workspace Admin | 4:9 | Clinical Operations command, four statistics, capacity/flow charts, three data tables | 1588×1712 / 950×1024 | [admin](../testing/evidence/frontend-figma/admin.png) |
+| Workspace Psikolog | 14:1975 | Ikhtisar Klinis, four statistics, assessment/report panels, schedule | 1588×1161 / 1024×749 | [psychologist](../testing/evidence/frontend-figma/psychologist.png) |
+| Workspace TKA | 14:987 | Visible WORKSPACE TERAPIS / Hari Saya, statistics, schedule/priorities, clients | 1588×1161 / 1024×749 | [tka](../testing/evidence/frontend-figma/tka.png) |
 
-Design URL supplied by user: https://www.figma.com/design/9W6mpPOw7FkKMU79zgVqHI/Jogja-Medical-Center?node-id=0-1
+The psychologist response contains a sidebar layer of height 1274, exceeding the 1161 frame; screenshot export follows the frame. Do not infer a responsive rule from that discrepancy.
 
-File key from URL: `9W6mpPOw7FkKMU79zgVqHI`; supplied node locator `0:1`. The title “Jogja Medical Center” and locator are user-provided, not verified file metadata. A node locator does not prove a frame/page name or the number of screens.
+## Repeated structure inspected
+Context responses expose sidebar links, page headings/actions, statistic cards, section headers, report items, schedule cards and table rows. Login hierarchy additionally inspected via get_metadata: card 1:150 at (486,219), 468×513; heading 1:151; form 1:154; email 1:155; password 1:161; role visual 14:2842; primary 1:172; support 1:174. Responses identify these as frames/layers; published component sets, variants, variable aliases/modes and interactive prototype behavior were not verified. No claim of a complete file/library audit.
 
-## Access evidence and coverage
+Role visual labels Admin/Terapis/Psikolog are confirmed visually only. Additional sidebar labels Dokumen Saya/Settings (clinical), Reminder/Dokumen/Rekap/Settings (admin) are present. They remain disabled in previews. Figma spelling “Dasboard” is normalized to “Dashboard”.
 
-| Check | Observed result | Limit |
-|---|---|---|
-| Available callable tools searched for Figma capabilities | No Figma reader/metadata/screenshot/variables tool exposed | Does not imply the file or connector is absent |
-| Plugin discovery for Figma | Exact Figma connector found, installed=true and status=ENABLED | Installed is not proof of callable tools, authenticated file access, Dev Mode access or file sharing |
-| Web open supplied design URL | “URL ... is not accessible via this tool.” | Not an HTTP 403 determination or proof the user cannot open it |
-| Web open design URL without query | Same inaccessible-via-tool result | No page, frame metadata or screenshot obtained |
-| Workspace export search | No .fig, SVG, PNG, JPEG, WebP, PDF, ZIP or identifiable Figma document metadata export found outside excluded dependencies/credentials/backups | Search scoped to this workspace; not unrelated folders or remote accounts |
+## Assets and coverage
+49 original source assets downloaded: login 4, admin 12, psychologist 16, TKA 17. Files live in frontend/public/assets/jmc. [Byte/hash inventory](../testing/evidence/frontend-figma/assets.json). Original SVG bytes are preserved. Reference screenshots are documentation artifacts only, never runtime UI. Instrument Sans 400/500/600/700 is self-hosted separately from Google Fonts with OFL license.
 
-[Machine-readable access evidence](../testing/evidence/figma-reference-access.json). No plugin install/permission change, external file write, generic replacement design or generated assets were performed. Plugin discovery used the plugin-management skill; no new suggestion was made because Figma is already installed.
-
-## Inventory status
-
-| Category requested | Verified items | Coverage / missing evidence |
-|---|---|---|
-| Pages | 0 read; total UNKNOWN | Page list/document tree not obtained |
-| Frames/screens | 0 read; total UNKNOWN | Frame names, IDs, hierarchy, dimensions and visibility unknown |
-| Components/instances/variants | 0 read; total UNKNOWN | Component library and component-set properties unavailable |
-| Prototype/user flows | 0 read; total UNKNOWN | Starting frames, interaction links, states and overlays unavailable |
-| Login design | NOT VERIFIED | Cannot confirm a login frame exists or compare to Phase 3 |
-| Responsive variants | NOT VERIFIED | No desktop/mobile/tablet frame evidence |
-| Assets/fonts/icons/tokens | NOT VERIFIED | No exported vectors/images/fonts, styles, variables or licenses |
-
-These zero counts measure **read coverage**, not an empty Figma file. No fictional login/dashboard/patient frames are entered as discovered screens. The [route mapping](screen-route-mapping.md) records actual existing implementation and explicit unknown Figma columns.
-
-## Required handoff to unblock
-
-Provide either a functioning read integration for this file or exported design artifacts:
-
-1. Full page/frame list with node IDs, hierarchy, names and prototype flow links; identify the intended SITARA scope and design revision/date.
-2. PNG/PDF exports of **all in-scope frames**, original dimensions and scale; include login if present, authenticated shell if present, mobile/tablet/desktop variants, overlays and loading/empty/error/disabled states that exist. If a state/frame does not exist, say so rather than inventing it.
-3. Component/variant inventory and design styles/variables export (JSON/CSS or documented values), including aliases/modes, font families/weights/line height, colors/opacity, spacing, grid, breakpoints, radius, shadows and interaction states.
-4. Original SVG/logo/icon and image exports plus permitted font/assets usage information. Use only fictional/redacted display content; no original patient data in exports.
-5. Prototype interaction notes or recording with starting frames, destinations and business-neutral UI behavior. Screens are a visual reference, never clinical policy/FR authority.
-
-Raster screenshots permit visual comparison but do not alone prove exact tokens, constraints or prototype links. Mark unsupported details unknown until metadata or explicit design approval is supplied. After recovery, every inventory row must cite node ID, source revision/export and image path/hash; do not claim full-file coverage until pagination/tree traversal is complete.
-
-**Audit stopped at source access gate.** No frontend implementation or pixel-perfect claim; no screenshot comparison/visual regression baseline is possible yet. Patient matching/access/consent must still follow the independent [Phase 4B review gate](../reviews/phase-4b-decision-package.md).
+No mobile frames, hover/focus/error/loading/empty variants, font licensing notes within Figma, or complete library inventory were returned. Responsive behavior and accessible states are engineering additions and require review. All application demo names are explicit “Contoh” identities; original Figma display names are not reused in runtime fixtures. Figma screenshots retain reference copy and do not establish clinical rules or source data provenance.

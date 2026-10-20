@@ -16,6 +16,7 @@ export async function authGuard(to: RouteLocationNormalized) {
 export const router = createRouter({ history: typeof window === 'undefined' ? createMemoryHistory() : createWebHistory(), routes: [
   { path: '/login', name: 'login', component: Login },
   { path: '/', name: 'home', component: Home, meta: { requiresAuth: true } },
+  ...(import.meta.env.DEV ? [{ path: '/preview/:workspace(admin|psychologist|tka)', name: 'workspace-preview', component: () => import('./views/WorkspacePreview.vue'), meta: { requiresAuth: true } }] : []),
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ] })
 router.beforeEach(authGuard)

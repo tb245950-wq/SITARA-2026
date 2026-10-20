@@ -1,1 +1,1 @@
-<template><main><RouterView /></main></template>
+<template><RouterView /></template>

@@ -1,0 +1,147 @@
+#3 DONE 2.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 223B done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/node:22-alpine@sha256:0a7108bf6c7bf5de370ffb1a3ed6be93d405b43ff159f681a8d18c0e2bc2e402
+#5 resolve docker.io/library/node:22-alpine@sha256:0a7108bf6c7bf5de370ffb1a3ed6be93d405b43ff159f681a8d18c0e2bc2e402 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 30.28kB 0.1s done
+#6 DONE 0.1s
+
+#7 [2/6] WORKDIR /app
+#7 CACHED
+
+#8 [3/6] RUN chown node:node /app
+#8 CACHED
+
+#9 [4/6] COPY --chown=node:node frontend/package*.json ./
+#9 CACHED
+
+#10 [5/6] RUN npm ci --no-audit --no-fund
+#10 CACHED
+
+#11 [6/6] COPY --chown=node:node frontend/ ./
+#11 DONE 0.1s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 0.7s done
+#12 exporting manifest sha256:36ea148ca2c618d15812222925b7b9ad13a4f30c5a00df316afdfa870e71087d 0.0s done
+#12 exporting config sha256:531281b4dc9f2d8a4ca39a933978db5f616d33cdc52ab2de5a72e60992af9d74 0.0s done
+#12 exporting attestation manifest sha256:44d02bd4afd47caccd3ca73d04a90cfa05a8c33bc123b939897868b261bc0824 0.0s done
+#12 exporting manifest list sha256:28315d3472306124eaeea91f78baa80289c62c0c34eef584bd2c2c2ce5cf0e84 0.0s done
+#12 naming to docker.io/library/sitara-independent-frontend:latest done
+#12 unpacking to docker.io/library/sitara-independent-frontend:latest 0.1s done
+#12 DONE 0.9s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+ Image sitara-independent-frontend Built
+time="2026-10-20T12:46:39-04:00" level=warning msg="Found orphan containers (sitara-p3-http-39e0f455, sitara-p3-http-b122d864, sitara-p3-http-44e8e84c, sitara-p3-http-059a39da, sitara-p3-http-c216cac4, sitara-p3-http-efbbd99f, sitara-p3-http-34d70aab, sitara-p3-http-cea872ae) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container sitara-independent-frontend-1 Recreate
+ Container sitara-independent-frontend-1 Recreated
+ Container sitara-independent-frontend-1 Starting
+ Container sitara-independent-frontend-1 Started
+
+> sitara-frontend@0.0.0 typecheck
+> vue-tsc -b
+
+
+> sitara-frontend@0.0.0 test
+> vitest run
+
+
+ RUN  v5.0.5 /app
+
+ ✓ tests/health.test.ts (3 tests) 73ms
+ ✓ tests/auth.test.ts (8 tests) 47ms
+
+ Test Files  2 passed (2)
+      Tests  11 passed (11)
+   Start at  16:46:46
+   Duration  864ms (transform 53%, import 29%, tests 15%, worker 3%)
+
+
+> sitara-frontend@0.0.0 build
+> vue-tsc -b && vite build
+
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 39 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.39 kB │ gzip:  0.26 kB
+dist/assets/index-CaSoziel.css   13.14 kB │ gzip:  3.42 kB
+dist/assets/index-DlZQikNB.js   106.44 kB │ gzip: 41.23 kB
+
+✓ built in 439ms
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   height: 514.15625,
+-   height: 513,
+    width: 468,
+    x: 486,
++   y: 218.421875
+-   y: 219
+  }
+    at /home/sec0/SITARA-BACKUP/docs/testing/frontend-browser-smoke.cjs:85:16
+    at runNextTicks (node:internal/process/task_queues:60:5)
+    at process.processImmediate (node:internal/timers:454:9)
+    at process.callbackTrampoline (node:internal/async_hooks:130:17) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Object],
+  expected: [Object],
+  operator: 'deepStrictEqual'
+}
+
+FINAL CSS/browser/build verification:
+PASS anonymous development preview redirects to login
+PASS password visibility, disabled role/reset controls, keyboard label focus, throttle error and password clearing
+PASS synthetic browser login/loading, email-password-only payload and empty localStorage
+PASS login reflow and assets at 320px
+PASS login reflow and assets at 375px
+PASS login reflow and assets at 768px
+PASS login reflow and assets at 1024px
+PASS login card geometry matches inspected Figma 1:150 at 1440×900
+PASS login reflow and assets at 1440px
+PASS login reflow and assets at 1588px
+PASS admin reflow and assets at 320px
+PASS admin reflow and assets at 375px
+PASS admin reflow and assets at 768px
+PASS admin reflow and assets at 1024px
+PASS admin reflow and assets at 1440px
+PASS admin reflow and assets at 1588px
+PASS psychologist reflow and assets at 320px
+PASS psychologist reflow and assets at 375px
+PASS psychologist reflow and assets at 768px
+PASS psychologist reflow and assets at 1024px
+PASS psychologist reflow and assets at 1440px
+PASS psychologist reflow and assets at 1588px
+PASS tka reflow and assets at 320px
+PASS tka reflow and assets at 375px
+PASS tka reflow and assets at 768px
+PASS tka reflow and assets at 1024px
+PASS tka reflow and assets at 1440px
+PASS tka reflow and assets at 1588px
+PASS synthetic browser logout and protected-route redirect
+
+> sitara-frontend@0.0.0 build
+> vue-tsc -b && vite build
+
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 39 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.39 kB │ gzip:  0.26 kB
+dist/assets/index-Bku8B3nS.css   13.20 kB │ gzip:  3.44 kB
+dist/assets/index-Bkfptgu4.js   106.44 kB │ gzip: 41.23 kB
+
+✓ built in 732ms

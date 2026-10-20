@@ -1,51 +1,35 @@
-# SITARA design-system audit — Figma reference gate
+# JMC frontend design system
+2026-10-20. Extracted from four inspected Figma nodes; see [inventory](figma-screen-inventory.md). Implementation uses plain CSS, Vue 3 and existing dependencies. No UI library or Tailwind added.
 
-2026-10-20. **BLOCKED for Figma-derived values.** No visual token or reusable Figma component has been verified. [Access/inventory](figma-screen-inventory.md). Vue 3 + TypeScript + Vite + Pinia + Vue Router remain the approved stack. No application code, dependency, CSS token or icon library is changed by this audit.
+| Element | Observed specification |
+|---|---|
+| Typeface | Instrument Sans, regular/medium/semibold/bold |
+| Text / muted / border | #182321 / #697573 / #E1E7E6 |
+| Login page / input | #F7F8FA / #F3F5F7 |
+| Login button / link | #39B5FA / #009FE3 |
+| Login heading / labels / input copy | 28px 700 / 13px 600 / 14px 400 |
+| Login card | 468px wide, 513px reference height, radius 18px, horizontal padding 40px, vertical 18px |
+| Login shadow | 0 16px 50px -8px rgba(36,50,71,.11) |
+| Form / field gap | 18px / 7px |
+| Inputs / button | 52px high, radius 12px |
+| Sidebar | 282px wide, #1E293B; active #D3FF98, text #203600 |
+| Workspace | White, padding 30px 32px 32px, section gap 22px |
+| Admin workspace exception | Content width 1242px, top padding 24px, gap 24px; heading 24px, statistic padding 20px/value 28px; first tile includes 96px green block |
+| Statistics | Gap 14px, padding 18px, radius 12px, value 26px bold |
+| Clinical accent | #F04F67 |
+| Clinical action | 42px high, radius 8px |
+| Report/schedule surfaces | #F3F5F7, radius 8px |
 
-## Design-token extraction status
+Tokens are in frontend/src/style.css. Layout geometry derived from inspected layers is used where applicable; font files are local under public/assets/fonts with OFL.txt. No external font requests at runtime.
 
-| Area | Figma value / evidence | Required verification |
-|---|---|---|
-| Typography | UNKNOWN | Families, licensed font files/links, weights, size/line-height/letter-spacing and responsive styles |
-| Color palette | UNKNOWN | Primitive and semantic colors, opacity, modes/aliases and state colors |
-| Spacing | UNKNOWN | Actual component paddings/gaps, token scale and layout constraints; do not infer an 8px system |
-| Grid/layout | UNKNOWN | Columns, gutters, margins, container widths, alignment and responsive rules |
-| Icons/brand/assets | UNKNOWN | Actual vector/image exports, source/usage permissions, sizing and variants |
-| Components | UNKNOWN | Component sets, variants, slots/properties, state/focus/disabled behavior |
-| Radius/elevation/motion | UNKNOWN | Border widths, radii, shadows, durations and reduced-motion behavior if specified |
+## Reusable responsibilities
+AuthLayout owns watermark/card. FormField supplies label and icon slots; AppButton supplies primary submit style. StateMessage supports empty/loading/error semantics. AppLayout/AppSidebar/AppHeader compose the workspace; DashboardCard and DashboardStatistics share panel structures. workspaces.ts holds visual navigation/statistic configuration separately from rendering. WorkspacePreview composes the three visual variants without business-role dispatch.
 
-No primary color, brand font, card shape or navigation pattern is attributed to Figma. The existing green login is a Phase 3 technical foundation, not an accepted JMC visual system.
+## Deliberate accessibility and integration differences
+- Primary login label uses #07354E instead of Figma white (white on #39B5FA has insufficient normal-text contrast). Links/support use #006C9B; placeholders use #74817E. Focus rings use #005F90. Disabled clinical controls preserve design shapes but have no business action.
+- Role selection and recovery are disabled; support is informational text, without an invented destination. Native input labels, autocomplete, required/max-length validation, error association, password toggle state, aria-busy and visible keyboard focus are retained.
+- Card height can grow for errors/text zoom; no clipping of recovery or validation messages. The watermark retains the source crop/opacity and uses its original source image.
+- Preview banner, disabled controls, synthetic copy, empty integration panel, semantic charts/progress, responsive reflow and mobile navigation are engineering additions. No mobile Figma specification is claimed.
+- Reflow thresholds 1250/1000/700/420px and short-screen 650px are implementation choices. Sidebar becomes a two-column navigation region at <=700px; there is no invented hamburger modal. Tables may scroll inside their own bounded container.
 
-## Actual Phase 3 visual baseline — diagnostic only
-
-Source: `frontend/src/style.css`, `views/Login.vue`, `views/Home.vue`, `auth.ts`, `router.ts` at baseline commit `85b0da6` (runtime source unchanged from Phase 3). These are **current implementation values**, not proposed replacement tokens or Figma observations.
-
-| Area | Actual implementation | Figma comparison |
-|---|---|---|
-| Font | system-ui, sans-serif | NOT VERIFIED |
-| Text/page background | #18352f / #eef4f1; white main surface | NOT VERIFIED; not brand approval |
-| Button/error/focus | #185947 button, white button text; #9a2020 alert; #ab6500 focus outline | NOT VERIFIED; no contrast audit claimed |
-| Main layout | max-width 30rem, margin 8vh auto, padding 2rem, radius 1rem | NOT VERIFIED |
-| Form/control spacing | grid gap .8rem; input/button padding .8rem | NOT VERIFIED |
-| Responsive rule | max-width 35rem media query, 1rem main margin, 1.5rem padding | NOT VERIFIED; not a discovered Figma breakpoint |
-| Icons/images | No brand image/icon in Login/Home markup inspected | Figma asset inventory unknown |
-
-## Reuse and interaction audit
-
-Existing reusable **behavior**: Pinia auth store, request/CSRF helper, route guard and safe redirect. Existing UI views: Login.vue and Home.vue under App.vue/RouterView. No shared UI component library or design-token file exists in the inspected source.
-
-Future extraction candidates after source access and approval are the controls/status wrappers that actually repeat in accepted Figma frames. Naming, variant APIs and component count remain TBD. This audit does **not** label generic AppButton/TextField/Card designs as found in Figma or create those components.
-
-## Login comparison and states
-
-| Requirement / aspect | Existing Phase 3 evidence | Figma evidence / gap |
-|---|---|---|
-| Identity/password contract, R01.1 | Email/password labels; email type; autocomplete username/current-password; max lengths; password cleared after submit | Frame fields/copy/layout unknown; design cannot authorize account signup/recovery/OAuth absent backend support |
-| Loading | Disabled controls/button and form aria-busy while login; logout disabled/loading text | Visual/loading variants unknown |
-| Error | Generic login alert; specific throttle wait message; restoration outage notice; retryable logout error | Layout/copy/accessibility alignment unknown |
-| Restoration | Router awaits Pinia current-user restoration before guarded route | No explicit app-wide restoration spinner/skeleton in App.vue; document as gap for future approved UI, not silently invent it |
-| Empty state | No clinical collection/dashboard implemented; anonymous session redirects to login | Empty designs and data screens unknown; do not fabricate patient empty state |
-| Keyboard/responsiveness | Native controls, associated labels, focus-visible CSS and one media query present | Browser/assistive technology behavior, small viewport coverage and design compliance not validated by source inspection alone |
-| Security, R01.1/R01.2/R15.3 | Cookie/CSRF/session behavior, protected root, no localStorage credentials | Preserve behavior irrespective of visual reference; no backend auth changes authorized |
-
-Accessibility recommendations are **review criteria**, not invented visual values: test keyboard order/visible focus, programmatic labels/error association and announcements, touch usability, zoom/reflow, contrast from actual extracted colors and reduced motion when relevant. Resolve conflicts with design owner; retain security and accessible semantics while reviewing the specific visual change. Screenshot accuracy and accessibility are separate assertions.
+Full pixel equivalence is not claimed: preview sections intentionally simplify clinical content and interactions. Review differences against saved screenshots before approving visual acceptance.

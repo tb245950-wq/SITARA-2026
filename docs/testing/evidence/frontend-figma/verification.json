@@ -1,0 +1,58 @@
+{
+  "date": "2026-10-20",
+  "baselineHead": "d8c107af242aa4a69a7e0a488671de99fa9f0032",
+  "initialGitStatus": "clean",
+  "host": {
+    "node": "20.19.2",
+    "typecheck": "FAIL: installed host dependencies missing pinia/vue-router; unsupported Node version; supported Docker used"
+  },
+  "baseline": {
+    "frontendTests": 10,
+    "typecheck": "PASS (Docker)",
+    "build": "PASS (Docker)",
+    "backendTests": 14,
+    "backendAssertions": 62,
+    "skippedConditionalTests": 4
+  },
+  "backendAuth": {
+    "command": "python3 infrastructure/database/phase3.py rehearse",
+    "disposable": "sitara_p3_477471121a16",
+    "tests": 11,
+    "assertions": 61,
+    "http": "PASS: real Sanctum CSRF/login/current user/logout/session rotation/replay/throttling/default deny 403/guest 401/audit",
+    "developmentDatabaseModified": false
+  },
+  "finalFrontend": {
+    "typecheck": "PASS (Docker Node 22)",
+    "unitTests": 11,
+    "build": "PASS",
+    "productionPreviewExclusion": "PASS Node assert; earlier shell rg attempt was invalid because rg absent",
+    "note": "Latest unit/typecheck run passed; final CSS geometry correction followed by browser checks and production rebuild."
+  },
+  "limitations": [
+    "Backend source unchanged; auth rerun occurred before UI-only changes.",
+    "Browser results recorded separately."
+  ],
+  "browser": {
+    "status": "PASS",
+    "fixture": "synthetic API",
+    "screens": 4,
+    "widths": [
+      320,
+      375,
+      768,
+      1024,
+      1440,
+      1588
+    ],
+    "checkGroups": 29,
+    "exactLoginCard": {
+      "x": 486,
+      "y": 219,
+      "width": 468,
+      "height": 513,
+      "viewport": "1440x900"
+    },
+    "liveBrowserBackendE2E": "NOT EXECUTED"
+  }
+}
