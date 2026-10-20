@@ -1,8 +1,11 @@
 <?php
 
+use App\Http\Middleware\RequireCsrfToken;
+use App\Security\Audit;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -13,7 +16,9 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Laravel's global HandleCors middleware uses config/cors.php.
+        $middleware->statefulApi();
+        $middleware->redirectGuestsTo('/login');
+        $middleware->web(replace: [PreventRequestForgery::class => RequireCsrfToken::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
@@ -24,6 +29,9 @@ return Application::configure(basePath: dirname(__DIR__))
                 return $response;
             }
             $status = $response->getStatusCode();
+            if (in_array($status, [401, 403], true)) {
+                Audit::record('access_denied', request()->user()?->id);
+            }
 
             return response()->json([
                 'error' => [

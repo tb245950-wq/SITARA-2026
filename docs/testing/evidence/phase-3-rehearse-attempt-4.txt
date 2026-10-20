@@ -1,0 +1,37 @@
+CREATED disposable: sitara_p3_af01fe2acb58
+INFO  Preparing database.  
+
+  Creating migration table ...................................... 14.48ms DONE
+
+   INFO  Running migrations.  
+
+  2026_10_20_000001_create_failed_jobs_table .................... 15.97ms DONE
+INFO  Running migrations.  
+
+  2026_10_20_000002_create_auth_foundation ...................... 23.99ms DONE
+INFO  Nothing to migrate.
+[30;42;1m PASS [39;49;22m[39m Tests\Feature\AuthenticationTest[39m
+  [32;1m✓[39;22m[90m [39m[90mlogin regenerates session and hides sensitive fields[39m[90m                [39m [90m0.25s[39m  
+  [32;1m✓[39;22m[90m [39m[90mwrong password and unknown user have identical errors[39m[90m               [39m [90m0.46s[39m  
+  [32;1m✓[39;22m[90m [39m[90mlogin is throttled even when identifiers change[39m[90m                     [39m [90m1.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mcsrf is required even with same origin metadata[39m[90m                     [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90munauthenticated and default deny and explicit permission[39m[90m            [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mlogout invalidates session and rotates csrf[39m[90m                         [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mno registration or bearer token authentication[39m[90m                      [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90minvalid input is audited and client cannot assign permissions[39m[90m       [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mdraft retention removes only expired events[39m[90m                         [39m [90m0.08s[39m  
+  [32;1m✓[39;22m[90m [39m[90mcors cookie and proxy configuration[39m[90m                                 [39m [90m0.04s[39m  
+
+  [90mTests:[39m    [32;1m10 passed[39;22m[90m (57 assertions)[39m
+  [90mDuration:[39m [39m2.34s[39m
+INFO  Rolling back migrations.  
+
+  2026_10_20_000002_create_auth_foundation ...................... 23.18ms DONE
+PASS disposable rollback preserved Phase 2 tables
+INFO  Running migrations.  
+
+  2026_10_20_000002_create_auth_foundation ...................... 21.74ms DONE
+Synthetic fixture created; no credential output.
+PASS real HTTP: Sanctum cookie, CSRF 419, Redis session rotation/replay invalidation, 401/403, throttling, audit
+Stopped disposable HTTP container: sitara-p3-http-efbbd99f
+Disposable retained: sitara_p3_af01fe2acb58

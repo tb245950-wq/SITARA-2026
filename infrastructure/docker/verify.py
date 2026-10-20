@@ -8,14 +8,14 @@ import subprocess
 import sys
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--phase', choices=['phase-1', 'phase-2'], default='phase-1')
+parser.add_argument('--phase', choices=['phase-1', 'phase-2', 'phase-3'], default='phase-1')
 phase = parser.parse_args().phase
 root = Path(__file__).resolve().parents[2]
 evidence = root / 'docs/testing/evidence'
 evidence.mkdir(parents=True, exist_ok=True)
 checks = [
     ('compose-config', ['docker', 'compose', 'config', '--quiet']),
-    ('backend-tests', ['docker', 'compose', 'exec', '-T', 'backend', 'php', 'artisan', 'test', '--exclude-group=integration', '--exclude-group=database']),
+    ('backend-tests', ['docker', 'compose', 'exec', '-T', 'backend', 'php', 'artisan', 'test', '--exclude-group=integration', '--exclude-group=database', '--exclude-group=auth']),
     ('integration', ['docker', 'compose', 'exec', '-T', '-e', 'FOUNDATION_INTEGRATION=1', 'backend', 'php', 'artisan', 'test', '--group=integration']),
     ('frontend-tests', ['docker', 'compose', 'exec', '-T', 'frontend', 'npm', 'test']),
     ('vite-build', ['docker', 'compose', 'exec', '-T', 'frontend', 'npm', 'run', 'build']),

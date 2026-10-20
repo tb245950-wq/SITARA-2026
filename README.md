@@ -1,6 +1,6 @@
 # SITARA — Independent Project Foundation
 
-Laravel REST API + Vue 3/TypeScript/Vite, PostgreSQL, Redis, Nginx, Docker Compose. Development independen, Git lokal tanpa remote. Seluruh target 37 FR tetap NOT VERIFIED. Tidak ada fitur/data klinis atau model domain. Phase 2 menyediakan hanya migration framework failed_jobs dan repository migrations Laravel.
+Laravel REST API + Vue 3/TypeScript/Vite, PostgreSQL, Redis, Nginx, Docker Compose. Development independen, Git lokal tanpa remote. Seluruh target 37 FR tetap NOT VERIFIED. Tidak ada fitur/data klinis atau model domain. Phase 2 menyediakan framework failed_jobs; Phase 3 menambahkan users/authentication dan security audit tanpa tabel domain klinis.
 
 ## Prasyarat
 
@@ -33,14 +33,14 @@ Backend/frontend disalin ke image agar dependency tidak tertimpa mount. Setelah 
 
 HTTP 200 hanya ketika `SELECT 1` PostgreSQL dan PING Redis berhasil. Dependency gagal menghasilkan HTTP 503, status `degraded`, dan check `failed`, tanpa driver error atau password. Endpoint bersifat read-only; tidak membuat tabel atau record. Error API memakai `{"error":{"status":404,"message":"Not Found"}}`, tidak jatuh ke SPA.
 
-Variabel utama: APP_KEY/APP_ENV/APP_DEBUG/APP_URL; DB_CONNECTION/DB_HOST/DB_PORT/DB_DATABASE/DB_USERNAME/DB_PASSWORD/DB_CONNECT_TIMEOUT; REDIS_CLIENT/REDIS_HOST/REDIS_PORT/REDIS_DB/REDIS_CACHE_DB/REDIS_TIMEOUT/REDIS_READ_TIMEOUT; CACHE_STORE/QUEUE_CONNECTION/SESSION_DRIVER; CORS_ALLOWED_ORIGINS; LOG_CHANNEL/LOG_LEVEL; SITARA_HTTP_PORT. Compose mengunci host dependency ke postgres/redis. Debug default false. Session/cache/queue diarahkan ke Redis tanpa migration tabel. Queue worker dan Sanctum/auth flows ditunda ke fase terkait; konfigurasi queue saja tidak membuktikan job telah diuji.
+Variabel utama: APP_KEY/APP_ENV/APP_DEBUG/APP_URL; DB_CONNECTION/DB_HOST/DB_PORT/DB_DATABASE/DB_USERNAME/DB_PASSWORD/DB_CONNECT_TIMEOUT; REDIS_CLIENT/REDIS_HOST/REDIS_PORT/REDIS_DB/REDIS_CACHE_DB/REDIS_TIMEOUT/REDIS_READ_TIMEOUT; CACHE_STORE/QUEUE_CONNECTION/SESSION_DRIVER; CORS_ALLOWED_ORIGINS; LOG_CHANNEL/LOG_LEVEL; SITARA_HTTP_PORT. Compose mengunci host dependency ke postgres/redis. Debug default false. Session/cache/queue diarahkan ke Redis tanpa migration tabel. Queue worker tetap ditunda; Sanctum SPA authentication tersedia pada Phase 3. Konfigurasi queue saja tidak membuktikan job telah diuji.
 
-CORS hanya GET/OPTIONS dan origin development eksplisit, tanpa credentialed auth. Vue menggunakan `/api/health` same-origin. Sanctum, RBAC, cookie auth dan domain modules belum diimplementasikan. Log Laravel berupa JSON ke stderr; health failure hanya mencatat nama dependency. Hindari mencatat payload/secret dalam pengembangan berikutnya.
+CORS GET/POST/OPTIONS memakai origin development eksplisit dan credentials. Vue memakai Sanctum SPA same-origin dengan sesi Redis dan CSRF, Pinia serta route guards. Gate permission technical default deny tersedia; role klinis dan domain modules belum ditetapkan. Log Laravel berupa JSON ke stderr; health failure hanya mencatat nama dependency. Hindari mencatat payload/secret dalam pengembangan berikutnya.
 
 ## Pengujian dan build
 
 ```sh
-docker compose exec -T backend php artisan test --exclude-group=integration --exclude-group=database
+docker compose exec -T backend php artisan test --exclude-group=integration --exclude-group=database --exclude-group=auth
 docker compose exec -T -e FOUNDATION_INTEGRATION=1 backend php artisan test --group=integration
 docker compose exec -T frontend npm test
 docker compose exec -T frontend npm run build
@@ -51,7 +51,7 @@ docker compose exec -T backend vendor/bin/pint --test
 docker compose exec -T nginx nginx -t
 ```
 
-Unit/feature tests memalsukan dependency untuk menguji 200/503, sanitasi error dan CORS. Integration test menggunakan dependency Compose sesungguhnya dan memeriksa public schema hanya kosong (sebelum Phase 2) atau berisi dua tabel framework yang disetujui. Smoke menguji HTTP Nginx ke API dan SPA/module Vite. Build mencakup pemeriksaan TypeScript. Belum ada browser E2E/UAT klinis.
+Unit/feature tests memalsukan dependency untuk menguji 200/503, sanitasi error dan CORS. Integration test menggunakan dependency Compose sesungguhnya dan memeriksa public schema hanya berisi tabel framework/auth yang disetujui (atau baseline kosong/Phase 2). Smoke menguji HTTP Nginx ke API dan SPA/module Vite. Build mencakup pemeriksaan TypeScript. Belum ada browser E2E/UAT klinis.
 
 Untuk menjalankan seluruh check di atas dan menyimpan exit code/output ke `docs/testing/evidence/`, gunakan `python3 infrastructure/docker/verify.py`. Jangan commit output yang mengandung secret.
 
@@ -86,10 +86,26 @@ docker compose stop
 
 `stop` mempertahankan data. Jangan memakai `down -v`, prune, reset database, atau menghapus volume. Bila dependency unhealthy, periksa service/log project ini dan konfigurasi lokal tanpa menampilkan password. Jangan mengubah volume aplikasi lain. Bila build dependency gagal, periksa akses registry publik; jangan menghubungkan GitLab internal. Jangan mempublikasikan output `docker compose config` lengkap karena dapat memuat secret; gunakan `--quiet`.
 
-`docker-compose.yml` hanya development. Konfigurasi production/staging dan public deployment belum disiapkan atau diizinkan. Setup aplikasi tidak menjalankan migration otomatis; migration framework memakai prosedur Phase 2 berikut. Phase 2 telah diotorisasi; Phase 3 belum dimulai dan memerlukan persetujuan berikutnya.
+`docker-compose.yml` hanya development. Konfigurasi production/staging dan public deployment belum disiapkan atau diizinkan. Setup aplikasi tidak menjalankan migration otomatis. Migration framework memakai prosedur Phase 2; auth memakai prosedur Phase 3 di bawah. Phase 4 memerlukan persetujuan berikutnya.
+
+## Phase 3 — SPA authentication dan security
+
+Lihat [prosedur keamanan](docs/security/authentication.md) dan [IND-013](docs/adr/IND-013-spa-security.md). Login `/login`, logout, restorasi sesi dan route guard tersedia. Endpoint: GET `/sanctum/csrf-cookie`, POST `/api/auth/login`, GET `/api/auth/user`, POST `/api/auth/logout`; audit GET `/api/security/audit` default deny. Tidak ada registrasi publik atau kredensial default. Akun dummy dibuat hanya dalam disposable test dengan sandi acak.
+
+```sh
+python3 infrastructure/database/phase3.py rehearse
+# Hanya upgrade additive baseline Phase 2 yang sudah direview; backup otomatis:
+python3 infrastructure/database/phase3.py migrate-dev
+python3 infrastructure/docker/verify.py --phase phase-3
+```
+
+Workspace ini sudah menjalani upgrade; jangan menjalankan migrate-dev lagi (guard menolak). Rehearsal menguji migration/rollback hanya disposable, auth tests dan HTTP/Redis session replay; credentials tidak dicetak. Semua regression unit/feature mengecualikan group auth karena group tersebut memerlukan database disposable. Evidence Phase 1/2 tetap dipertahankan.
+
+HTTP loopback memakai cookie host-only, SameSite=Lax, Secure=false, session HttpOnly. Secure=true wajib untuk HTTPS setelah review topologi. Ubah SANCTUM_STATEFUL_DOMAINS bersama APP_URL/CORS ketika mengganti port. Tidak ada trusted HTTP proxies. Audit hanya metadata teknis; Gate security.audit.read harus diberikan eksplisit server-side. Draft retention 90 hari melalui command manual `security:prune-audit`, belum dijadwalkan. Semua 37 FR tetap NOT VERIFIED; Phase 4 belum diotorisasi.
 
 ## Dokumen
 
+- [Laporan Phase 3](docs/reports/independent-phase-3.md)
 - [Laporan Phase 2](docs/reports/independent-phase-2.md)
 - [Laporan Phase 1](docs/reports/independent-phase-1.md)
 - [Architecture](docs/architecture/independent-baseline.md)

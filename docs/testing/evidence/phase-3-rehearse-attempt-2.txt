@@ -1,0 +1,73 @@
+CREATED disposable: sitara_p3_7d4613845978
+INFO  Preparing database.  
+
+  Creating migration table ...................................... 15.21ms DONE
+
+   INFO  Running migrations.  
+
+  2026_10_20_000001_create_failed_jobs_table .................... 13.05ms DONE
+INFO  Running migrations.  
+
+  2026_10_20_000002_create_auth_foundation ...................... 21.11ms DONE
+INFO  Nothing to migrate.
+[30;42;1m PASS [39;49;22m[39m Tests\Feature\AuthenticationTest[39m
+  [32;1m✓[39;22m[90m [39m[90mlogin regenerates session and hides sensitive fields[39m[90m                [39m [90m0.25s[39m  
+  [32;1m✓[39;22m[90m [39m[90mwrong password and unknown user have identical errors[39m[90m               [39m [90m0.46s[39m  
+  [32;1m✓[39;22m[90m [39m[90mlogin is throttled even when identifiers change[39m[90m                     [39m [90m1.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mcsrf is required even with same origin metadata[39m[90m                     [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90munauthenticated and default deny and explicit permission[39m[90m            [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mlogout invalidates session and rotates csrf[39m[90m                         [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mno registration or bearer token authentication[39m[90m                      [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mcors cookie and proxy configuration[39m[90m                                 [39m [90m0.04s[39m  
+
+  [90mTests:[39m    [32;1m8 passed[39;22m[90m (50 assertions)[39m
+  [90mDuration:[39m [39m2.22s[39m
+INFO  Rolling back migrations.  
+
+  2026_10_20_000002_create_auth_foundation ...................... 23.37ms DONE
+PASS disposable rollback preserved Phase 2 tables
+INFO  Running migrations.  
+
+  2026_10_20_000002_create_auth_foundation ...................... 20.74ms DONE
+Synthetic fixture created; no credential output.
+Stopped disposable HTTP container: sitara-p3-http-cea872ae
+Traceback (most recent call last):
+  File "/home/sec0/SITARA-BACKUP/infrastructure/database/phase3.py", line 147, in <module>
+    main()
+    ~~~~^^
+  File "/home/sec0/SITARA-BACKUP/infrastructure/database/phase3.py", line 133, in main
+    rehearse()
+    ~~~~~~~~^^
+  File "/home/sec0/SITARA-BACKUP/infrastructure/database/phase3.py", line 123, in rehearse
+    http_test(database)
+    ~~~~~~~~~^^^^^^^^^^
+  File "/home/sec0/SITARA-BACKUP/infrastructure/database/phase3.py", line 67, in http_test
+    status, _, headers = request('/sanctum/csrf-cookie')
+                         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sec0/SITARA-BACKUP/infrastructure/database/phase3.py", line 60, in request
+    response = opener.open(urllib.request.Request(base + path, data=data, headers=headers))
+  File "/usr/lib/python3.13/urllib/request.py", line 489, in open
+    response = self._open(req, data)
+  File "/usr/lib/python3.13/urllib/request.py", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/usr/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.13/urllib/request.py", line 1348, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 1323, in do_open
+    r = h.getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1459, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 104] Connection reset by peer

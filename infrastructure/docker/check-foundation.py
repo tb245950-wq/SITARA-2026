@@ -11,11 +11,12 @@ def output(*args):
 assert output('git', 'remote').strip() == '', 'Git remotes must remain empty'
 assert output('git', 'check-ignore', '.env').strip() == '.env'
 manifest = json.loads((root / 'backend/database/framework-migrations.json').read_text())
+manifest.update(json.loads((root / 'backend/database/auth-migrations.json').read_text()))
 actual = {str(p.relative_to(root / 'backend')) for p in (root / 'backend/database/migrations').rglob('*.php')}
-assert actual == set(manifest), 'Only approved framework migrations are allowed'
+assert actual == set(manifest), 'Only reviewed framework and authentication migrations are allowed'
 for name, digest in manifest.items():
     assert hashlib.sha256((root / 'backend' / name).read_bytes()).hexdigest() == digest
-assert not list((root / 'backend/app/Models').glob('*.php'))
+assert {p.name for p in (root / 'backend/app/Models').glob('*.php')} == {'User.php'}
 paths = output('git', 'ls-files', '--cached', '--others', '--exclude-standard').splitlines()
 secrets = dict(line.split('=', 1) for line in (root / '.env').read_text().splitlines() if '=' in line and not line.startswith('#'))
 for name in paths:
@@ -31,7 +32,7 @@ history = output('git', 'log', '-p', '--all').encode()
 for key in ('APP_KEY', 'DB_PASSWORD'):
     secret = secrets.get(key, '')
     assert not secret or secret.encode() not in history, 'Generated secret found in Git history'
-print('PASS no Git remotes, .env ignored, only reviewed framework migrations, no domain models, generated secrets absent from tracked/candidate files and Git history')
+print('PASS no Git remotes, .env ignored, reviewed framework/auth migrations, only User model, generated secrets absent from tracked/candidate files and Git history')
 ids = output('docker', 'compose', 'ps', '-q').splitlines()
 assert len(ids) == 5, 'Expected five running foundation services'
 for container_id in ids:

@@ -1,0 +1,3 @@
+PASS backend: 41 source/dependency files match running image
+PASS frontend: 12 source/dependency files match running image
+PASS nginx configuration matches running image

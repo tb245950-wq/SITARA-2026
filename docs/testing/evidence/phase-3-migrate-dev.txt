@@ -1,0 +1,46 @@
+Reviewed auth migration SHA256: 8068827e07f743552cbfb42c5f2a1734934113a83dd1fffa79e0ba81f47d9066
+{
+  "postgres": {
+    "database": "sitara_dev",
+    "role": "sitara_dev",
+    "timezone": "UTC",
+    "encoding": "UTF8",
+    "version": "17.11",
+    "superuser": true,
+    "tables": [
+      "failed_jobs",
+      "migrations"
+    ]
+  },
+  "laravel": {
+    "environment": "local",
+    "driver": "pgsql",
+    "host": "postgres",
+    "configured_database": "sitara_dev",
+    "actual": {
+      "database": "sitara_dev",
+      "role": "sitara_dev",
+      "timezone": "UTC",
+      "encoding": "UTF8"
+    },
+    "cache": "redis",
+    "session": "redis",
+    "queue": "redis",
+    "failed_queue": "database-uuids",
+    "tables": [
+      {
+        "schemaname": "public",
+        "tablename": "failed_jobs"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "migrations"
+      }
+    ]
+  }
+}
+BACKUP: .backups/sitara_dev-20261020T115344Z-1b90200b.dump sha256=2769d3fd94f2c223bddf1f5acdcffaf6d3d6be58fc1888fcba9b308aeb8381cd mode=0600
+INFO  Running migrations.  
+
+  2026_10_20_000002_create_auth_foundation ...................... 33.60ms DONE
+PASS additive development migration; no fixtures inserted

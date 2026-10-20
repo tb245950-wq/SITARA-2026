@@ -1,0 +1,45 @@
+CREATED disposable: sitara_p2_d70e2996e216_migration
+
+   INFO  Preparing database.  
+
+  Creating migration table ...................................... 17.72ms DONE
+
+   INFO  Running migrations.  
+
+  2026_10_20_000001_create_failed_jobs_table .................... 11.44ms DONE
+
+
+
+   INFO  Nothing to migrate.  
+
+
+PASS migration idempotency
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\DatabaseIntegrityTest[39m
+  [32;1m✓[39;22m[90m [39m[90mfailed jobs keys not null uniqueness and timestamp default[39m[90m          [39m [90m0.18s[39m  
+  [32;1m✓[39;22m[90m [39m[90mforeign key restrict and transaction rollback on temporary foundati[39m[90m…[39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mconnection uses utc and preserves timestamp instant[39m[90m                 [39m [90m0.03s[39m  
+
+  [90mTests:[39m    [32;1m3 passed[39;22m[90m (16 assertions)[39m
+  [90mDuration:[39m [39m0.40s[39m
+
+
+
+   INFO  Rolling back migrations.  
+
+  2026_10_20_000001_create_failed_jobs_table .................... 17.64ms DONE
+
+
+PASS disposable rollback: failed_jobs removed, migration repository retained empty
+
+   INFO  Running migrations.  
+
+  2026_10_20_000001_create_failed_jobs_table .................... 22.64ms DONE
+
+
+BACKUP: .backups/sitara_p2_d70e2996e216_migration-20261020T115849Z-0fea13b8.dump sha256=1d165af2fdacace5617a8fd90c7dfb53b0661c722149c3d64faa84d6b65c26a2 mode=0600
+CREATED disposable: sitara_p2_734e61dd3cc5_restore
+RESTORED into new disposable: sitara_p2_734e61dd3cc5_restore
+PASS synthetic backup/restore: exact rows, columns, indexes, constraints, sequences; sequence insert valid
+Snapshot SHA256: c5ac51d5c81300db7f865f648c3bb2f7fd59c48bb3b799dbb2765e1d3a2cb430
+Disposable databases retained (no automatic drop): sitara_p2_d70e2996e216_migration sitara_p2_734e61dd3cc5_restore

@@ -78,7 +78,8 @@ final class HealthTest extends TestCase
     {
         $this->healthyDependencies();
         $this->withHeaders(['Origin' => 'http://localhost:18080'])->getJson('/api/health')
-            ->assertOk()->assertHeader('Access-Control-Allow-Origin', 'http://localhost:18080');
+            ->assertOk()->assertHeader('Access-Control-Allow-Origin', 'http://localhost:18080')
+            ->assertCookieMissing(config('session.cookie'));
     }
 
     public function test_cors_does_not_allow_unknown_origin(): void

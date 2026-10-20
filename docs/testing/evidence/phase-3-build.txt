@@ -1,0 +1,141 @@
+ Image sitara-independent-backend Building 
+ Image sitara-independent-frontend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.03kB done
+#1 DONE 0.0s
+
+#2 [backend internal] load build definition from backend.Dockerfile
+#2 transferring dockerfile: 1.21kB done
+#2 DONE 0.0s
+
+#3 [frontend internal] load build definition from frontend.Dockerfile
+#3 transferring dockerfile: 370B done
+#3 DONE 0.0s
+
+#4 [backend internal] load metadata for docker.io/library/composer:2@sha256:af98f42dfff7c68ba8d53c2164fd9fde1087b7d449514baa38c418b1f6bc4bac
+#4 DONE 0.0s
+
+#5 [backend internal] load metadata for docker.io/library/php:8.4-fpm-alpine@sha256:78cd8de9970a9cd6ff4d98860a94eb5bf37dd2d5776b4785562dbfad01c29d5a
+#5 DONE 0.0s
+
+#6 [backend internal] load .dockerignore
+#6 transferring context: 223B done
+#6 DONE 0.0s
+
+#7 [backend composer 1/1] FROM docker.io/library/composer:2@sha256:af98f42dfff7c68ba8d53c2164fd9fde1087b7d449514baa38c418b1f6bc4bac
+#7 resolve docker.io/library/composer:2@sha256:af98f42dfff7c68ba8d53c2164fd9fde1087b7d449514baa38c418b1f6bc4bac 0.0s done
+#7 DONE 0.0s
+
+#8 [backend stage-1  1/12] FROM docker.io/library/php:8.4-fpm-alpine@sha256:78cd8de9970a9cd6ff4d98860a94eb5bf37dd2d5776b4785562dbfad01c29d5a
+#8 resolve docker.io/library/php:8.4-fpm-alpine@sha256:78cd8de9970a9cd6ff4d98860a94eb5bf37dd2d5776b4785562dbfad01c29d5a 0.0s done
+#8 DONE 0.0s
+
+#9 [backend internal] load build context
+#9 transferring context: 394.80kB 0.1s done
+#9 DONE 0.2s
+
+#10 [backend stage-1  7/12] COPY infrastructure/docker/php.ini /usr/local/etc/php/conf.d/sitara.ini
+#10 CACHED
+
+#11 [backend stage-1  8/12] COPY infrastructure/docker/php-fpm.conf /usr/local/etc/php-fpm.d/zz-sitara.conf
+#11 CACHED
+
+#12 [backend stage-1  2/12] RUN apk add --no-cache libpq libzip oniguruma     && apk add --no-cache --virtual .build-deps autoconf 		dpkg-dev dpkg 		file 		g++ 		gcc 		libc-dev 		make 		pkgconf 		re2c libpq-dev libzip-dev oniguruma-dev linux-headers     && docker-php-ext-install pdo_pgsql mbstring zip pcntl     && pecl install redis-6.3.0     && docker-php-ext-enable redis     && apk del .build-deps
+#12 CACHED
+
+#13 [backend stage-1  3/12] COPY --from=composer /usr/bin/composer /usr/local/bin/composer
+#13 CACHED
+
+#14 [backend stage-1  4/12] RUN addgroup -g 1000 sitara && adduser -D -u 1000 -G sitara sitara
+#14 CACHED
+
+#15 [backend stage-1  5/12] WORKDIR /app
+#15 CACHED
+
+#16 [backend stage-1  6/12] RUN chown sitara:sitara /app
+#16 CACHED
+
+#17 [backend stage-1  9/12] COPY --chown=sitara:sitara backend/composer.json backend/composer.lock ./
+#17 CACHED
+
+#18 [backend stage-1 10/12] RUN composer install --no-interaction --prefer-dist --no-progress --no-scripts --no-autoloader
+#18 CACHED
+
+#19 [backend stage-1 11/12] COPY --chown=sitara:sitara backend/ /app/
+#19 DONE 0.1s
+
+#20 [backend stage-1 12/12] RUN touch .env && composer dump-autoload --optimize --no-interaction
+#20 0.400 Generating optimized autoload files
+#20 ...
+
+#21 [frontend internal] load metadata for docker.io/library/node:22-alpine@sha256:0a7108bf6c7bf5de370ffb1a3ed6be93d405b43ff159f681a8d18c0e2bc2e402
+#21 DONE 2.3s
+
+#6 [frontend internal] load .dockerignore
+#6 transferring context: 223B done
+#6 DONE 0.0s
+
+#22 [frontend 1/6] FROM docker.io/library/node:22-alpine@sha256:0a7108bf6c7bf5de370ffb1a3ed6be93d405b43ff159f681a8d18c0e2bc2e402
+#22 resolve docker.io/library/node:22-alpine@sha256:0a7108bf6c7bf5de370ffb1a3ed6be93d405b43ff159f681a8d18c0e2bc2e402 0.0s done
+#22 DONE 0.0s
+
+#23 [frontend internal] load build context
+#23 transferring context: 81.40kB 0.0s done
+#23 DONE 0.0s
+
+#24 [frontend 3/6] RUN chown node:node /app
+#24 CACHED
+
+#25 [frontend 4/6] COPY --chown=node:node frontend/package*.json ./
+#25 CACHED
+
+#26 [frontend 5/6] RUN npm ci --no-audit --no-fund
+#26 CACHED
+
+#27 [frontend 2/6] WORKDIR /app
+#27 CACHED
+
+#28 [frontend 6/6] COPY --chown=node:node frontend/ ./
+#28 CACHED
+
+#29 [frontend] exporting to image
+#29 exporting layers done
+#29 exporting manifest sha256:5a26f4179082fa549d8ff4a841ec1588b7726c5bfdd34a4eec101a4c4dfa15c0 done
+#29 exporting config sha256:67ab6e8c6455d01c0311c399fd3ae94f7e1743ff7dcdff53d4c2330b3e56b599 done
+#29 exporting attestation manifest sha256:ae75a71f35431fe3f5450d95b26cde0894b83e92ed1e9b9d251742b1df7ecb0b 0.0s done
+#29 exporting manifest list sha256:93afb4a6040959fa70a698a5f54a438fda9b42f2e237ab2f48be0145f24e955a done
+#29 naming to docker.io/library/sitara-independent-frontend:latest done
+#29 unpacking to docker.io/library/sitara-independent-frontend:latest done
+#29 DONE 0.1s
+
+#30 [frontend] resolving provenance for metadata file
+#30 DONE 0.0s
+
+#20 [backend stage-1 12/12] RUN touch .env && composer dump-autoload --optimize --no-interaction
+#20 2.501 > Illuminate\Foundation\ComposerScripts::postAutoloadDump
+#20 2.526 > @php artisan package:discover --ansi
+#20 2.729 
+#20 2.729   [37;44m INFO [39;49m Discovering packages.  
+#20 2.729 
+#20 2.733   laravel/sanctum [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#20 2.734   nesbot/carbon [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#20 2.735   nunomaduro/collision [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#20 2.736   nunomaduro/termwind [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#20 2.737 
+#20 2.747 Generated optimized autoload files containing 5979 classes
+#20 DONE 2.8s
+
+#31 [backend] exporting to image
+#31 exporting layers 1.6s done
+#31 exporting manifest sha256:22b2dfafae1b51f23deddc2504935c991d9ff4ca4beca451ac797f405205caf8 0.0s done
+#31 exporting config sha256:94b84b9846f2a7dc95e668939a745f83afd8823a9146c3e9b179634214a038db 0.0s done
+#31 exporting attestation manifest sha256:1959d184ce4c32ca8de1bc62b24b2f64109e09056412a9407cc0cb6258262df8 0.0s done
+#31 exporting manifest list sha256:e8e2e287f19d374135157ab3b1f02dcec4dde81f91c750a44c303567aff09ba7 0.0s done
+#31 naming to docker.io/library/sitara-independent-backend:latest done
+#31 unpacking to docker.io/library/sitara-independent-backend:latest 0.1s done
+#31 DONE 1.8s
+
+#32 [backend] resolving provenance for metadata file
+#32 DONE 0.0s
+ Image sitara-independent-frontend Built 
+ Image sitara-independent-backend Built 

@@ -1,0 +1,7 @@
+$ /usr/bin/python3 infrastructure/docker/smoke.py
+PASS Nginx -> Laravel -> PostgreSQL + Redis
+PASS Nginx -> Vite SPA HTML + Vue module
+PASS API 404 stays JSON (no SPA fallback)
+PASS CORS preflight through Nginx
+PASS Nginx auth JSON 401 without Accept and Sanctum CSRF cookie routing
+EXIT_CODE=0

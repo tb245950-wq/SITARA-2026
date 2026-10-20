@@ -1,4 +1,10 @@
-:root { font-family: system-ui, sans-serif; color: #183a38; background: #f4f8f7; }
+ :root { font-family: system-ui, sans-serif; color: #18352f; background: #eef4f1; }
 body { margin: 0; }
-main { max-width: 48rem; margin: 4rem auto; padding: 2rem; }
-p { line-height: 1.6; }
+main { box-sizing: border-box; max-width: 30rem; margin: 8vh auto; padding: 2rem; background: white; border-radius: 1rem; }
+form { display: grid; gap: .8rem; }
+input, button { box-sizing: border-box; font: inherit; padding: .8rem; min-width: 0; }
+button { background: #185947; color: white; border: 0; border-radius: .4rem; cursor: pointer; }
+button:disabled { opacity: .65; cursor: wait; }
+:focus-visible { outline: 3px solid #ab6500; outline-offset: 3px; }
+[role=alert] { color: #9a2020; }
+@media (max-width: 35rem) { main { margin: 1rem; padding: 1.5rem; } }
