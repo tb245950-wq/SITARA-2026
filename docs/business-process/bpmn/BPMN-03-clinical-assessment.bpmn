@@ -1,0 +1,198 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="B03_Definitions" targetNamespace="https://sitara.jmc.local/bpmn/draft" exporter="SITARA TASK 002 documentation model" exporterVersion="draft-1" xmlns:jmc="https://sitara.jmc.local/bpmn/draft">
+  <bpmn:process id="Process_03" name="Clinical Assessment [DRAFT]" isExecutable="false">
+    <bpmn:documentation>CONFIRMED: findings, observations, applicable conclusions, recommendations, supporting documentation. OPEN DEC-03/05/06: source-form fields, clinical sign/amend and assignment. Prasyarat berbeda per layanan; R07.1 TKA bukan aturan universal Psikologi. Tidak auto-score.</bpmn:documentation>
+    <bpmn:laneSet id="B03_LaneSet">
+      <bpmn:lane id="B03_Lane_Clinical" name="Psikolog / Terapis yang ditugaskan">
+        <bpmn:flowNodeRef>B03_Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B03_Check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B03_Allowed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B03_Wait</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B03_Assess</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B03_Document</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B03_More</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B03_Recommend</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B03_Referral</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B03_Continue</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="B03_Lane_System" name="SITARA System">
+        <bpmn:flowNodeRef>B03_Save</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="B03_Start" name="Pasien tiba di poli yang ditugaskan">
+      <bpmn:outgoing>B03_Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="B03_Check" name="Verifikasi penugasan dan prasyarat sesuai layanan">
+      <bpmn:incoming>B03_Flow_1</bpmn:incoming>
+      <bpmn:outgoing>B03_Flow_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="B03_Allowed" name="Penugasan / akses sah?" gatewayDirection="Diverging" default="B03_Flow_8">
+      <bpmn:incoming>B03_Flow_2</bpmn:incoming>
+      <bpmn:outgoing>B03_Flow_7</bpmn:outgoing>
+      <bpmn:outgoing>B03_Flow_8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="B03_Wait" name="Tunggu penyelesaian akses / penugasan">
+      <bpmn:incoming>B03_Flow_8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="B03_Assess" name="Lakukan assessment sesuai sumber form JMC">
+      <bpmn:incoming>B03_Flow_7</bpmn:incoming>
+      <bpmn:outgoing>B03_Flow_3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="B03_Document" name="Dokumentasikan temuan, observasi, kesimpulan dan dukungan">
+      <bpmn:incoming>B03_Flow_3</bpmn:incoming>
+      <bpmn:outgoing>B03_Flow_4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="B03_Save" name="Simpan assessment versi dan audit sesuai policy">
+      <bpmn:incoming>B03_Flow_4</bpmn:incoming>
+      <bpmn:outgoing>B03_Flow_5</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="B03_More" name="Profesional merekomendasikan layanan tambahan?" gatewayDirection="Diverging" default="B03_Flow_10">
+      <bpmn:incoming>B03_Flow_5</bpmn:incoming>
+      <bpmn:outgoing>B03_Flow_9</bpmn:outgoing>
+      <bpmn:outgoing>B03_Flow_10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="B03_Recommend" name="Catat alasan konkret dan referensi assessment">
+      <bpmn:incoming>B03_Flow_9</bpmn:incoming>
+      <bpmn:outgoing>B03_Flow_6</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="B03_Referral" name="Recommendation siap untuk BPMN-04">
+      <bpmn:incoming>B03_Flow_6</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="B03_Continue" name="Assessment terdokumentasi; layanan tetap berjalan">
+      <bpmn:incoming>B03_Flow_10</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="B03_Flow_1" sourceRef="B03_Start" targetRef="B03_Check" />
+    <bpmn:sequenceFlow id="B03_Flow_2" sourceRef="B03_Check" targetRef="B03_Allowed" />
+    <bpmn:sequenceFlow id="B03_Flow_3" sourceRef="B03_Assess" targetRef="B03_Document" />
+    <bpmn:sequenceFlow id="B03_Flow_4" sourceRef="B03_Document" targetRef="B03_Save" />
+    <bpmn:sequenceFlow id="B03_Flow_5" sourceRef="B03_Save" targetRef="B03_More" />
+    <bpmn:sequenceFlow id="B03_Flow_6" sourceRef="B03_Recommend" targetRef="B03_Referral" />
+    <bpmn:sequenceFlow id="B03_Flow_7" sourceRef="B03_Allowed" targetRef="B03_Assess" name="Ya">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">assignment_authorized = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="B03_Flow_8" sourceRef="B03_Allowed" targetRef="B03_Wait" name="Belum" />
+    <bpmn:sequenceFlow id="B03_Flow_9" sourceRef="B03_More" targetRef="B03_Recommend" name="Ya: keputusan profesional">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">recommendation_needed = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="B03_Flow_10" sourceRef="B03_More" targetRef="B03_Continue" name="Tidak" />
+  </bpmn:process>
+  <bpmn:collaboration id="B03_Collaboration" name="Clinical Assessment — review draft">
+    <bpmn:participant id="B03_JMC" name="JMC / SITARA — proses usulan" processRef="Process_03" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="B03_Diagram">
+    <bpmndi:BPMNPlane id="B03_Plane" bpmnElement="B03_Collaboration">
+      <bpmndi:BPMNShape id="B03_DI_JMC" bpmnElement="B03_JMC" isHorizontal="true">
+        <dc:Bounds x="60" y="60" width="1876" height="420" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B03_DI_Lane_Clinical" bpmnElement="B03_Lane_Clinical" isHorizontal="true">
+        <dc:Bounds x="90" y="60" width="1846" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B03_DI_Lane_System" bpmnElement="B03_Lane_System" isHorizontal="true">
+        <dc:Bounds x="90" y="270" width="1846" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B03_DI_Start" bpmnElement="B03_Start">
+        <dc:Bounds x="260" y="118" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B03_DI_Check" bpmnElement="B03_Check">
+        <dc:Bounds x="450" y="118" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B03_DI_Allowed" bpmnElement="B03_Allowed">
+        <dc:Bounds x="640" y="118" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B03_DI_Wait" bpmnElement="B03_Wait">
+        <dc:Bounds x="830" y="196" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B03_DI_Assess" bpmnElement="B03_Assess">
+        <dc:Bounds x="830" y="118" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B03_DI_Document" bpmnElement="B03_Document">
+        <dc:Bounds x="1020" y="118" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B03_DI_Save" bpmnElement="B03_Save">
+        <dc:Bounds x="1210" y="328" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B03_DI_More" bpmnElement="B03_More">
+        <dc:Bounds x="1400" y="118" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B03_DI_Recommend" bpmnElement="B03_Recommend">
+        <dc:Bounds x="1590" y="118" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B03_DI_Referral" bpmnElement="B03_Referral">
+        <dc:Bounds x="1780" y="118" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B03_DI_Continue" bpmnElement="B03_Continue">
+        <dc:Bounds x="1590" y="196" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="B03_DI_Flow_1" bpmnElement="B03_Flow_1">
+        <di:waypoint x="296" y="136.0" />
+        <di:waypoint x="373.0" y="136.0" />
+        <di:waypoint x="373.0" y="151.0" />
+        <di:waypoint x="450" y="151.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B03_DI_Flow_2" bpmnElement="B03_Flow_2">
+        <di:waypoint x="600" y="151.0" />
+        <di:waypoint x="620.0" y="151.0" />
+        <di:waypoint x="620.0" y="143.0" />
+        <di:waypoint x="640" y="143.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B03_DI_Flow_3" bpmnElement="B03_Flow_3">
+        <di:waypoint x="980" y="151.0" />
+        <di:waypoint x="1020" y="151.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B03_DI_Flow_4" bpmnElement="B03_Flow_4">
+        <di:waypoint x="1170" y="151.0" />
+        <di:waypoint x="1190.0" y="151.0" />
+        <di:waypoint x="1190.0" y="361.0" />
+        <di:waypoint x="1210" y="361.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B03_DI_Flow_5" bpmnElement="B03_Flow_5">
+        <di:waypoint x="1360" y="361.0" />
+        <di:waypoint x="1380.0" y="361.0" />
+        <di:waypoint x="1380.0" y="143.0" />
+        <di:waypoint x="1400" y="143.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B03_DI_Flow_6" bpmnElement="B03_Flow_6">
+        <di:waypoint x="1740" y="151.0" />
+        <di:waypoint x="1760.0" y="151.0" />
+        <di:waypoint x="1760.0" y="136.0" />
+        <di:waypoint x="1780" y="136.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B03_DI_Flow_7" bpmnElement="B03_Flow_7">
+        <di:waypoint x="690" y="143.0" />
+        <di:waypoint x="760.0" y="143.0" />
+        <di:waypoint x="760.0" y="151.0" />
+        <di:waypoint x="830" y="151.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="765.0" y="129.0" width="130" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B03_DI_Flow_8" bpmnElement="B03_Flow_8">
+        <di:waypoint x="690" y="143.0" />
+        <di:waypoint x="760.0" y="143.0" />
+        <di:waypoint x="760.0" y="214.0" />
+        <di:waypoint x="830" y="214.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="765.0" y="192.0" width="130" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B03_DI_Flow_9" bpmnElement="B03_Flow_9">
+        <di:waypoint x="1450" y="143.0" />
+        <di:waypoint x="1520.0" y="143.0" />
+        <di:waypoint x="1520.0" y="151.0" />
+        <di:waypoint x="1590" y="151.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1525.0" y="129.0" width="130" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B03_DI_Flow_10" bpmnElement="B03_Flow_10">
+        <di:waypoint x="1450" y="143.0" />
+        <di:waypoint x="1520.0" y="143.0" />
+        <di:waypoint x="1520.0" y="214.0" />
+        <di:waypoint x="1590" y="214.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1525.0" y="192.0" width="130" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

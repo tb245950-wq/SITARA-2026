@@ -1,0 +1,373 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="B05_Definitions" targetNamespace="https://sitara.jmc.local/bpmn/draft" exporter="SITARA TASK 002 documentation model" exporterVersion="draft-1" xmlns:jmc="https://sitara.jmc.local/bpmn/draft">
+  <bpmn:process id="Process_05" name="Notification and Scheduling [DRAFT]" isExecutable="false">
+    <bpmn:documentation>CONFIRMED: approval mendahului notif dan scheduling; tujuan menjadwalkan, Admin koordinasi, appointment lama dipertahankan. PROPOSED: parallel notification/handoff dan join koordinasi; after-commit/idempotency. OPEN DEC-07/08/09/10: exception scheduling, conflict, activation, delivery. Tidak auto-modify appointment lama.</bpmn:documentation>
+    <bpmn:laneSet id="B05_LaneSet">
+      <bpmn:lane id="B05_Lane_System" name="SITARA System">
+        <bpmn:flowNodeRef>B05_Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B05_Verify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B05_Approved</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B05_Halt</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B05_Split</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B05_Notify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B05_Deliver</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B05_ConflictCheck</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B05_Conflict</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B05_Save</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B05_End</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="B05_Lane_Admin" name="Admin Pendaftaran">
+        <bpmn:flowNodeRef>B05_AdminReview</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B05_Coordinate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B05_Resolve</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B05_Resolved</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B05_Pending</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="B05_Lane_Destination" name="Petugas Poli Tujuan">
+        <bpmn:flowNodeRef>B05_Receive</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B05_Join</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B05_Propose</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B05_Confirm</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="B05_Start" name="Referral APPROVED tersimpan (BPMN-04)">
+      <bpmn:outgoing>B05_Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="B05_Verify" name="Verifikasi approval committed dan eligibility">
+      <bpmn:incoming>B05_Flow_1</bpmn:incoming>
+      <bpmn:outgoing>B05_Flow_2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="B05_Approved" name="Approval sah tersedia?" gatewayDirection="Diverging" default="B05_Flow_17">
+      <bpmn:incoming>B05_Flow_2</bpmn:incoming>
+      <bpmn:outgoing>B05_Flow_16</bpmn:outgoing>
+      <bpmn:outgoing>B05_Flow_17</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="B05_Halt" name="Belum approved: tidak notify/schedule/activate">
+      <bpmn:incoming>B05_Flow_17</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:parallelGateway id="B05_Split" name="Notifikasi dan handoff paralel" gatewayDirection="Diverging">
+      <bpmn:incoming>B05_Flow_16</bpmn:incoming>
+      <bpmn:outgoing>B05_Flow_3</bpmn:outgoing>
+      <bpmn:outgoing>B05_Flow_7</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:serviceTask id="B05_Notify" name="Buat notifikasi internal Admin setelah commit">
+      <bpmn:incoming>B05_Flow_3</bpmn:incoming>
+      <bpmn:outgoing>B05_Flow_4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="B05_AdminReview" name="Baca notifikasi dan review jadwal pasien">
+      <bpmn:incoming>B05_Flow_4</bpmn:incoming>
+      <bpmn:outgoing>B05_Flow_5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="B05_Coordinate" name="Siapkan koordinasi tanpa mengubah appointment lama">
+      <bpmn:incoming>B05_Flow_5</bpmn:incoming>
+      <bpmn:outgoing>B05_Flow_6</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="B05_Deliver" name="Kirim approved referral ke worklist poli tujuan">
+      <bpmn:incoming>B05_Flow_7</bpmn:incoming>
+      <bpmn:outgoing>B05_Flow_8</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="B05_Receive" name="Terima referral approved dan tinjau kebutuhan slot">
+      <bpmn:incoming>B05_Flow_8</bpmn:incoming>
+      <bpmn:outgoing>B05_Flow_9</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:parallelGateway id="B05_Join" name="Kedua pihak siap koordinasi" gatewayDirection="Converging">
+      <bpmn:incoming>B05_Flow_6</bpmn:incoming>
+      <bpmn:incoming>B05_Flow_9</bpmn:incoming>
+      <bpmn:outgoing>B05_Flow_10</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:userTask id="B05_Propose" name="Poli tujuan mengusulkan slot layanan tambahan">
+      <bpmn:incoming>B05_Flow_10</bpmn:incoming>
+      <bpmn:incoming>B05_Flow_20</bpmn:incoming>
+      <bpmn:outgoing>B05_Flow_11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="B05_ConflictCheck" name="Deteksi / tandai konflik lintas appointment">
+      <bpmn:incoming>B05_Flow_11</bpmn:incoming>
+      <bpmn:outgoing>B05_Flow_12</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="B05_Conflict" name="Ada konflik?" gatewayDirection="Diverging" default="B05_Flow_22">
+      <bpmn:incoming>B05_Flow_12</bpmn:incoming>
+      <bpmn:outgoing>B05_Flow_18</bpmn:outgoing>
+      <bpmn:outgoing>B05_Flow_19</bpmn:outgoing>
+      <bpmn:outgoing>B05_Flow_22</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="B05_Resolve" name="Koordinasi konflik sesuai authority yang disahkan (OPEN)">
+      <bpmn:incoming>B05_Flow_18</bpmn:incoming>
+      <bpmn:outgoing>B05_Flow_13</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="B05_Resolved" name="Bisa usulkan slot lagi sesuai policy?" gatewayDirection="Diverging" default="B05_Flow_21">
+      <bpmn:incoming>B05_Flow_13</bpmn:incoming>
+      <bpmn:outgoing>B05_Flow_20</bpmn:outgoing>
+      <bpmn:outgoing>B05_Flow_21</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="B05_Pending" name="Pending review; appointment lama utuh">
+      <bpmn:incoming>B05_Flow_21</bpmn:incoming>
+      <bpmn:incoming>B05_Flow_22</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="B05_Confirm" name="Poli tujuan konfirmasi jadwal dalam scope sah">
+      <bpmn:incoming>B05_Flow_19</bpmn:incoming>
+      <bpmn:outgoing>B05_Flow_14</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="B05_Save" name="Simpan appointment tambahan dan audit; tidak overwrite">
+      <bpmn:incoming>B05_Flow_14</bpmn:incoming>
+      <bpmn:outgoing>B05_Flow_15</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="B05_End" name="Jadwal tercatat; activation mengikuti policy OPEN">
+      <bpmn:incoming>B05_Flow_15</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="B05_Flow_1" sourceRef="B05_Start" targetRef="B05_Verify" />
+    <bpmn:sequenceFlow id="B05_Flow_2" sourceRef="B05_Verify" targetRef="B05_Approved" />
+    <bpmn:sequenceFlow id="B05_Flow_3" sourceRef="B05_Split" targetRef="B05_Notify" />
+    <bpmn:sequenceFlow id="B05_Flow_4" sourceRef="B05_Notify" targetRef="B05_AdminReview" />
+    <bpmn:sequenceFlow id="B05_Flow_5" sourceRef="B05_AdminReview" targetRef="B05_Coordinate" />
+    <bpmn:sequenceFlow id="B05_Flow_6" sourceRef="B05_Coordinate" targetRef="B05_Join" />
+    <bpmn:sequenceFlow id="B05_Flow_7" sourceRef="B05_Split" targetRef="B05_Deliver" />
+    <bpmn:sequenceFlow id="B05_Flow_8" sourceRef="B05_Deliver" targetRef="B05_Receive" />
+    <bpmn:sequenceFlow id="B05_Flow_9" sourceRef="B05_Receive" targetRef="B05_Join" />
+    <bpmn:sequenceFlow id="B05_Flow_10" sourceRef="B05_Join" targetRef="B05_Propose" />
+    <bpmn:sequenceFlow id="B05_Flow_11" sourceRef="B05_Propose" targetRef="B05_ConflictCheck" />
+    <bpmn:sequenceFlow id="B05_Flow_12" sourceRef="B05_ConflictCheck" targetRef="B05_Conflict" />
+    <bpmn:sequenceFlow id="B05_Flow_13" sourceRef="B05_Resolve" targetRef="B05_Resolved" />
+    <bpmn:sequenceFlow id="B05_Flow_14" sourceRef="B05_Confirm" targetRef="B05_Save" />
+    <bpmn:sequenceFlow id="B05_Flow_15" sourceRef="B05_Save" targetRef="B05_End" />
+    <bpmn:sequenceFlow id="B05_Flow_16" sourceRef="B05_Approved" targetRef="B05_Split" name="Ya">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">approval_committed = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="B05_Flow_17" sourceRef="B05_Approved" targetRef="B05_Halt" name="Tidak" />
+    <bpmn:sequenceFlow id="B05_Flow_18" sourceRef="B05_Conflict" targetRef="B05_Resolve" name="Konflik">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">potential_conflict = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="B05_Flow_19" sourceRef="B05_Conflict" targetRef="B05_Confirm" name="Tidak ada konflik">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">potential_conflict = false AND conflict_policy_approved = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="B05_Flow_20" sourceRef="B05_Resolved" targetRef="B05_Propose" name="Ya">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">resolution_authorized = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="B05_Flow_21" sourceRef="B05_Resolved" targetRef="B05_Pending" name="Menunggu policy / keputusan" />
+    <bpmn:sequenceFlow id="B05_Flow_22" sourceRef="B05_Conflict" targetRef="B05_Pending" name="Status / policy konflik belum jelas" />
+  </bpmn:process>
+  <bpmn:collaboration id="B05_Collaboration" name="Notification and Scheduling — review draft">
+    <bpmn:participant id="B05_JMC" name="JMC / SITARA — proses usulan" processRef="Process_05" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="B05_Diagram">
+    <bpmndi:BPMNPlane id="B05_Plane" bpmnElement="B05_Collaboration">
+      <bpmndi:BPMNShape id="B05_DI_JMC" bpmnElement="B05_JMC" isHorizontal="true">
+        <dc:Bounds x="60" y="60" width="2826" height="630" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B05_DI_Lane_System" bpmnElement="B05_Lane_System" isHorizontal="true">
+        <dc:Bounds x="90" y="60" width="2796" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B05_DI_Lane_Admin" bpmnElement="B05_Lane_Admin" isHorizontal="true">
+        <dc:Bounds x="90" y="270" width="2796" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B05_DI_Lane_Destination" bpmnElement="B05_Lane_Destination" isHorizontal="true">
+        <dc:Bounds x="90" y="480" width="2796" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B05_DI_Start" bpmnElement="B05_Start">
+        <dc:Bounds x="260" y="118" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B05_DI_Verify" bpmnElement="B05_Verify">
+        <dc:Bounds x="450" y="118" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B05_DI_Approved" bpmnElement="B05_Approved">
+        <dc:Bounds x="640" y="118" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B05_DI_Halt" bpmnElement="B05_Halt">
+        <dc:Bounds x="830" y="196" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B05_DI_Split" bpmnElement="B05_Split">
+        <dc:Bounds x="830" y="118" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B05_DI_Notify" bpmnElement="B05_Notify">
+        <dc:Bounds x="1020" y="118" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B05_DI_AdminReview" bpmnElement="B05_AdminReview">
+        <dc:Bounds x="1210" y="328" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B05_DI_Coordinate" bpmnElement="B05_Coordinate">
+        <dc:Bounds x="1400" y="328" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B05_DI_Deliver" bpmnElement="B05_Deliver">
+        <dc:Bounds x="1020" y="196" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B05_DI_Receive" bpmnElement="B05_Receive">
+        <dc:Bounds x="1210" y="538" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B05_DI_Join" bpmnElement="B05_Join">
+        <dc:Bounds x="1590" y="538" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B05_DI_Propose" bpmnElement="B05_Propose">
+        <dc:Bounds x="1780" y="538" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B05_DI_ConflictCheck" bpmnElement="B05_ConflictCheck">
+        <dc:Bounds x="1970" y="118" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B05_DI_Conflict" bpmnElement="B05_Conflict">
+        <dc:Bounds x="2160" y="118" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B05_DI_Resolve" bpmnElement="B05_Resolve">
+        <dc:Bounds x="2350" y="328" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B05_DI_Resolved" bpmnElement="B05_Resolved">
+        <dc:Bounds x="2540" y="328" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B05_DI_Pending" bpmnElement="B05_Pending">
+        <dc:Bounds x="2730" y="406" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B05_DI_Confirm" bpmnElement="B05_Confirm">
+        <dc:Bounds x="2350" y="538" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B05_DI_Save" bpmnElement="B05_Save">
+        <dc:Bounds x="2540" y="118" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B05_DI_End" bpmnElement="B05_End">
+        <dc:Bounds x="2730" y="118" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="B05_DI_Flow_1" bpmnElement="B05_Flow_1">
+        <di:waypoint x="296" y="136.0" />
+        <di:waypoint x="373.0" y="136.0" />
+        <di:waypoint x="373.0" y="151.0" />
+        <di:waypoint x="450" y="151.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B05_DI_Flow_2" bpmnElement="B05_Flow_2">
+        <di:waypoint x="600" y="151.0" />
+        <di:waypoint x="620.0" y="151.0" />
+        <di:waypoint x="620.0" y="143.0" />
+        <di:waypoint x="640" y="143.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B05_DI_Flow_3" bpmnElement="B05_Flow_3">
+        <di:waypoint x="880" y="143.0" />
+        <di:waypoint x="950.0" y="143.0" />
+        <di:waypoint x="950.0" y="151.0" />
+        <di:waypoint x="1020" y="151.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B05_DI_Flow_4" bpmnElement="B05_Flow_4">
+        <di:waypoint x="1170" y="151.0" />
+        <di:waypoint x="1190.0" y="151.0" />
+        <di:waypoint x="1190.0" y="361.0" />
+        <di:waypoint x="1210" y="361.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B05_DI_Flow_5" bpmnElement="B05_Flow_5">
+        <di:waypoint x="1360" y="361.0" />
+        <di:waypoint x="1400" y="361.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B05_DI_Flow_6" bpmnElement="B05_Flow_6">
+        <di:waypoint x="1550" y="361.0" />
+        <di:waypoint x="1570.0" y="361.0" />
+        <di:waypoint x="1570.0" y="563.0" />
+        <di:waypoint x="1590" y="563.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B05_DI_Flow_7" bpmnElement="B05_Flow_7">
+        <di:waypoint x="880" y="143.0" />
+        <di:waypoint x="950.0" y="143.0" />
+        <di:waypoint x="950.0" y="229.0" />
+        <di:waypoint x="1020" y="229.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B05_DI_Flow_8" bpmnElement="B05_Flow_8">
+        <di:waypoint x="1170" y="229.0" />
+        <di:waypoint x="1190.0" y="229.0" />
+        <di:waypoint x="1190.0" y="571.0" />
+        <di:waypoint x="1210" y="571.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B05_DI_Flow_9" bpmnElement="B05_Flow_9">
+        <di:waypoint x="1360" y="571.0" />
+        <di:waypoint x="1475.0" y="571.0" />
+        <di:waypoint x="1475.0" y="563.0" />
+        <di:waypoint x="1590" y="563.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B05_DI_Flow_10" bpmnElement="B05_Flow_10">
+        <di:waypoint x="1640" y="563.0" />
+        <di:waypoint x="1710.0" y="563.0" />
+        <di:waypoint x="1710.0" y="571.0" />
+        <di:waypoint x="1780" y="571.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B05_DI_Flow_11" bpmnElement="B05_Flow_11">
+        <di:waypoint x="1930" y="571.0" />
+        <di:waypoint x="1950.0" y="571.0" />
+        <di:waypoint x="1950.0" y="151.0" />
+        <di:waypoint x="1970" y="151.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B05_DI_Flow_12" bpmnElement="B05_Flow_12">
+        <di:waypoint x="2120" y="151.0" />
+        <di:waypoint x="2140.0" y="151.0" />
+        <di:waypoint x="2140.0" y="143.0" />
+        <di:waypoint x="2160" y="143.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B05_DI_Flow_13" bpmnElement="B05_Flow_13">
+        <di:waypoint x="2500" y="361.0" />
+        <di:waypoint x="2520.0" y="361.0" />
+        <di:waypoint x="2520.0" y="353.0" />
+        <di:waypoint x="2540" y="353.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B05_DI_Flow_14" bpmnElement="B05_Flow_14">
+        <di:waypoint x="2500" y="571.0" />
+        <di:waypoint x="2520.0" y="571.0" />
+        <di:waypoint x="2520.0" y="151.0" />
+        <di:waypoint x="2540" y="151.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B05_DI_Flow_15" bpmnElement="B05_Flow_15">
+        <di:waypoint x="2690" y="151.0" />
+        <di:waypoint x="2710.0" y="151.0" />
+        <di:waypoint x="2710.0" y="136.0" />
+        <di:waypoint x="2730" y="136.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B05_DI_Flow_16" bpmnElement="B05_Flow_16">
+        <di:waypoint x="690" y="143.0" />
+        <di:waypoint x="830" y="143.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="835" y="121.0" width="130" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B05_DI_Flow_17" bpmnElement="B05_Flow_17">
+        <di:waypoint x="690" y="143.0" />
+        <di:waypoint x="760.0" y="143.0" />
+        <di:waypoint x="760.0" y="214.0" />
+        <di:waypoint x="830" y="214.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="765.0" y="192.0" width="130" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B05_DI_Flow_18" bpmnElement="B05_Flow_18">
+        <di:waypoint x="2210" y="143.0" />
+        <di:waypoint x="2280.0" y="143.0" />
+        <di:waypoint x="2280.0" y="361.0" />
+        <di:waypoint x="2350" y="361.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2285.0" y="339.0" width="130" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B05_DI_Flow_19" bpmnElement="B05_Flow_19">
+        <di:waypoint x="2210" y="143.0" />
+        <di:waypoint x="2280.0" y="143.0" />
+        <di:waypoint x="2280.0" y="571.0" />
+        <di:waypoint x="2350" y="571.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2285.0" y="549.0" width="130" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B05_DI_Flow_20" bpmnElement="B05_Flow_20">
+        <di:waypoint x="2565.0" y="378" />
+        <di:waypoint x="2565.0" y="650" />
+        <di:waypoint x="1855.0" y="650" />
+        <di:waypoint x="1855.0" y="604" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1860.0" y="628" width="130" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B05_DI_Flow_21" bpmnElement="B05_Flow_21">
+        <di:waypoint x="2590" y="353.0" />
+        <di:waypoint x="2660.0" y="353.0" />
+        <di:waypoint x="2660.0" y="424.0" />
+        <di:waypoint x="2730" y="424.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2665.0" y="402.0" width="130" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B05_DI_Flow_22" bpmnElement="B05_Flow_22">
+        <di:waypoint x="2210.0" y="143.0" />
+        <di:waypoint x="2695.0" y="143.0" />
+        <di:waypoint x="2695.0" y="424.0" />
+        <di:waypoint x="2730.0" y="424.0" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -2,6 +2,8 @@
 
 2026-10-20. **DRAFT FOR REVIEW; NOT APPROVED FOR IMPLEMENTATION.** Phase 4B is limited to concepts/guardrails actually recovered from Notion. Eight Identity/RM + Intake FR were read and cross-checked; open authority/field/access decisions prevent a final schema/API/UI. Local acceptance for all 37 FR stays NOT VERIFIED. [Sources](../requirements/sources/README.md), [exact register](../requirements/verification-register.md), [gate](../requirements/open-decisions.md).
 
+**Later Product Owner correction (reported by user):** successful registration confirmation, not manual Admin issuance, automatically issues or reuses one unique permanent RM. Intake alone still creates no final Patient/RM; duplicate candidate review remains manual/no-auto-merge. This supersedes this historical draft's pending/manual RM behavior for development; physical key/table/numbering/idempotency and authorization decisions are still pending. See [S04 contract decision package](../decisions/S04-PHYSICAL-DATABASE-CONTRACT-APPROVAL.md).
+
 ## Design basis and boundary
 
 | Topic | Supported source contract | Open / intentionally unspecified |
@@ -9,7 +11,7 @@
 | Patient identity | Verified service recipient; Patient, Guardian, RM separate — R02.1, D-003, glossary | Final identity fields and required evidence; identifier/unique/check choices and review approval |
 | Registration | Intake Submission is preliminary; Admin verification precedes final Patient/RM objects — R04.1/2, D-003, F01 | Exact registration-fix eligibility, retry/re-entry and transactional/idempotency contract |
 | Intake | Web plus Admin WA/phone/walk-in channels, explicit channel and shared lifecycle — R04.1, D-013 | Public release/authentication/anti-abuse model, per-channel minimum fields/consent O-ADM-07 |
-| Patient identifier | One patient/one RM across services; RM pending/issued manually by Admin — R02.2/F01, O-ADM-01 | RM format, uniqueness scope, corrections/reissue, collision handling and matching threshold; technical internal ID distinct from RM |
+| Patient identifier | One verified Patient has one permanent RM across services; automatically issue/reuse at successful registration confirmation — reported PO correction supersedes prior R02.2/F01 manual issuer | No. RM format, storage, uniqueness scope, corrections/reissue, collision/gap handling, confirmation idempotency and matching threshold; technical internal ID distinct from RM |
 | Duplicate prevention | Manual review, no auto-merge; candidate stays separate until decision and audit — R02.3, D-003/006 | Candidate generation/matching signals/threshold, re-register exception and approval O-ADM-01 |
 | Guardian/relationship | Separate Guardian; relationship must represent child and primary contact — R02.1, glossary | Relationship types, legal authority, cardinality, primary-contact enforcement, contact reuse and consent delegation |
 | Ownership/access | Deny-by-default, object-level checks, minimum access — R01.2/R07.3, D-006, F13 | Approved patient visibility/field/action matrix O-PSY-04; co-sign/read/correction O-CLN-03; no new clinical roles implemented |
@@ -38,7 +40,9 @@ flowchart TD
     Duplicate --> Decision["Manual decision + reason/audit; match threshold OPEN O-ADM-01"]
     Decision --> Verified
     Verified --> Identity["Explicit verified Patient / Guardian linking; no creation on submit — D-003"]
-    Identity --> RM["RM pending / issued manually by Admin — R02.2"]
+    Identity --> Confirm["Successful registration confirmation — reported PO correction"]
+    Confirm -->|"new verified patient: issue unique RM atomically"| RM["One permanent RM"]
+    Confirm -->|"existing verified patient: reuse"| RM
     RM --> Route["Routed / Withdrawn vocabulary — R04.1; detailed transition guards OPEN"]
     Verified --> Fixed["Admin marks registration fixed — R02.4/F02"]
     Fixed --> Required["Initial Record Required; child/adult variant — O-ADM-02 RESOLVED"]
@@ -48,7 +52,7 @@ flowchart TD
 
 Diagram branches express source flow and guardrails, not a complete executable transition table. Re-entry from Needs Information, whether Withdrawn is reachable before Verified, undo/reopen, concurrency/idempotency and fixed-registration criteria are not resolved by a list of lifecycle words. These must be reviewed before implementation. No invented transitions are installed.
 
-At submission time **no automatic Patient, RM, enrollment, final appointment or Payment Request** (D-003, R04.2, PRD). Verification and an explicit operational action are distinct. RM can remain pending; routine manual issuer Admin is already confirmed and does not need to be re-invented as an unknown clinical signer. Matching/re-register thresholds remain open. Duplicate candidates must not silently become merged identities or a second RM.
+At submission time **no automatic Patient, RM, enrollment, final appointment or Payment Request** (D-003, R04.2, PRD). On successful registration confirmation, the reported PO correction requires the system to issue one RM for a new verified Patient or reuse the existing RM. The old manual Admin issuer and `pending` RM state are superseded. Duplicate matching/re-register thresholds remain open; candidate patients must not be auto-merged. Atomicity, retry identity, number format, allocation scope and audit schema require the S04 physical decision package before implementation.
 
 After Admin marks registration fixed, initial record is mandatory for both variants, persists even if service is not continued, and may be completed while service proceeds. F02 is **not a booking or payment gate** (R02.4, F02, O-ADM-02 RESOLVED). No appointment implementation is authorized here. Clinical assessment/evaluation/special test mapping remains separate from this initial record; a sensitive child form is not copied wholesale to adult intake.
 
@@ -63,7 +67,7 @@ No legal statement, consent checkbox wording, guardian authority rule, national 
 | Operation / object | Source responsibility / prohibition | Implementation readiness |
 |---|---|---|
 | Submit initial information | Patient/guardian web or Admin input existing channels, R04.1 | Public submission access, abuse limits and permitted payload pending approved contract; no endpoint built |
-| Verify/match/link identity; issue RM | Explicit manual Admin actions, R02.2/3/R04.2, F01 | Data scope, fields, exception and record-access rules require matrix approval |
+| Verify/match/link identity; confirm registration and ensure one RM | Manual duplicate review/no auto-merge remains supported; RM creation/reuse at successful confirmation is the reported PO correction superseding manual issuance | Confirmation authority, stable idempotency subject, data scope, number format, exceptions and record-access rules require approval |
 | Mark registration fixed / manage initial record | Admin operational handoff, R02.4/F02/O-ADM-02 | Completion criteria, visibility, privacy and lifecycle review needed |
 | View patient/RM/guardian/intake | Minimum necessary, object authorization, deny if unresolved, D-006/R01.2 | O-PSY-04 unresolved; no global role permission or case ownership inferred |
 | Edit/sign clinical content | Clinical owner responsibility; Admin does not sign clinical content, R07.3 | Quoted boundary only; clinical document implementation out of Phase 4 scope |

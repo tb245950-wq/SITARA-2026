@@ -1,0 +1,17 @@
+# Opt-in development overlay. Never use with the staging compose file.
+name: sitara-independent
+services:
+  backend:
+    image: sitara-development/backend:${SITARA_DEV_RELEASE:?Set a unique reviewed development release tag}
+    pull_policy: never
+    build:
+      dockerfile: tools/task010/backend.Dockerfile
+    environment:
+      SITARA_DEPLOYMENT_TARGET: development
+      SITARA_COMPOSE_PROJECT: sitara-independent
+      SITARA_DEV_PG_SYSTEM_IDENTIFIER: ${SITARA_DEV_PG_SYSTEM_IDENTIFIER:?Pin the independently verified development PostgreSQL cluster identifier}
+  frontend:
+    image: sitara-development/frontend:${SITARA_DEV_RELEASE:?Set a unique reviewed development release tag}
+    pull_policy: never
+    build:
+      dockerfile: tools/task010/frontend.Dockerfile

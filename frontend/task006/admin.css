@@ -1,0 +1,25 @@
+.admin-main { min-width: 0; width: 100%; max-width: 1600px; color: #273444; }
+.admin-main header { display: flex; align-items: center; justify-content: space-between; }
+.admin-main h1 { margin: 8px 0 24px; }
+.admin-main h2 { font-size: 18px; }
+.admin-main .scope, .admin-main small { color: #5f6d7c; }
+.admin-main button, .admin-main input, .admin-main select, .admin-main textarea { font: inherit; }
+.admin-main button { padding: 10px 16px; border: 1px solid #dce4e0; border-radius: 8px; background: #fff; color: #245a48; cursor: pointer; }
+.admin-main button:disabled { opacity: .5; cursor: default; }
+.admin-main article, .admin-editor { padding: 24px; border: 1px solid #e6ebe9; background: #fff; border-radius: 12px; margin: 20px 0; }
+.admin-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.admin-cards strong { font-size: 30px; color: #14845b; }
+.admin-filters { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; margin: 24px 0; }
+.admin-main label { display: block; margin: 10px 0; }
+.admin-main input:not([type=checkbox]), .admin-main select, .admin-main textarea { display: block; padding: 10px; border: 1px solid #cbd5d0; border-radius: 6px; max-width: 100%; width: 100%; box-sizing: border-box; }
+.admin-editor { max-width: 640px; }
+.admin-main fieldset { border: 1px solid #dce4e0; margin: 16px 0; min-width: 0; }
+.admin-main input[type=checkbox] { margin-right: 8px; }
+.admin-table { overflow-x: auto; margin: 24px 0; }
+.admin-main table { width: 100%; border-collapse: collapse; background: white; text-align: left; }
+.admin-main th, .admin-main td { padding: 16px; border-bottom: 1px solid #e7ece9; }
+.admin-main td { overflow-wrap: anywhere; }
+.admin-pagination { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.admin-error { padding: 16px; background: #fff0ef; color: #9d2323; }
+.admin-success { padding: 16px; background: #e7f6ed; color: #147850; }
+@media (max-width: 800px) { .admin-cards { grid-template-columns: 1fr; gap: 0; } .admin-main header { gap: 16px; } }

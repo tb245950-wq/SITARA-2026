@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, watch } from 'vue'
-import { useRouter } from 'vue-router'
-import { api, ApiError, useAuth } from '../auth'
-const auth = useAuth(), router = useRouter()
+import { api, useAuth } from '../auth'
+const auth = useAuth()
 let timer: ReturnType<typeof setInterval> | undefined, pending = false
 async function heartbeat() {
   if (pending || document.visibilityState !== 'visible' || auth.user?.demo_workspace !== 'admin') return
   pending = true
   try { await api('/api/support/presence', 'POST', { online: true }) }
-  catch (e) { if (e instanceof ApiError && e.status === 401) { auth.user = null; auth.restored = true; await router.replace('/login') } }
+  catch { /* SessionBoundary handles expired sessions; presence retries on the next heartbeat. */ }
   finally { pending = false }
 }
 watch(() => auth.user?.demo_workspace, workspace => {

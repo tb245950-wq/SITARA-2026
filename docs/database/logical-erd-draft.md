@@ -2,6 +2,8 @@
 
 2026-10-20, Phase 4. Status: **DRAFT FOR REVIEW; implementation gate CLOSED**. Actual foundation berasal dari Phase 2/3 migrations dan [read-only PostgreSQL metadata](../testing/evidence/phase-4-schema-readonly.json). Requirement source kini terbaca 37/37; local acceptance 37/37 tetap NOT VERIFIED. Konsep domain di bawah bersumber tetapi belum menjadi schema/migration yang disetujui. Ini bukan klaim S04-FS-05/GitLab Wiki telah direview atau selesai.
 
+**Later business-rule correction (reported by user as Product Owner clarification):** successful registration confirmation automatically issues/reuses one permanent unique RM; Intake alone does not. This supersedes historical source-snapshot statements that Admin manually issues RM or that an RM may remain pending. It changes the business workflow, not this draft's unresolved PK/FK, RM representation, number format, indexes, or migration approval. See [S04 physical contract approval package](../decisions/S04-PHYSICAL-DATABASE-CONTRACT-APPROVAL.md).
+
 ## Actual technical schema — existing Phase 2/3
 
 ```mermaid
@@ -48,7 +50,7 @@ flowchart LR
     Review["Manual verification / duplicate review — R02.3/F01"]
     Patient["Patient — R02.1; verified individual"]
     Guardian["Guardian / relationship — R02.1; cardinality OPEN"]
-    RM["RM — R02.2; one per patient, pending/issued"]
+    RM["RM — one permanent unique RM per confirmed patient; automatic on confirmation"]
     Initial["Initial record — R02.4/F02; child/adult variant"]
     External["External Clinical Document — R03.1; private review"]
     Audit["Domain audit contract — R01.3; not Phase 3 schema coverage"]
@@ -60,7 +62,7 @@ flowchart LR
     Initial -.->|"filed in RM or returned Admin — F02"| RM
     External -.->|"link/review; target FK/optionality OPEN — F01"| Patient
     Review -.->|"actor/time/reason — R02.3/R01.3"| Audit
-    RM -.->|"manual issuance audit — R02.2"| Audit
+    RM -.->|"automatic issuance audit in confirmation transaction — reported PO correction"| Audit
 ```
 
 Flowchart intentionally avoids inventing ER cardinality symbols where canonical sources do not supply cardinality. One Patient/one RM is the recovered business invariant; surrogate PK type, row optionality, unique constraint scope, pending-row representation and reissue/correction remain review decisions. Guardian multiplicity/legal relationship types, intake-to-patient repeat submissions and initial-record version multiplicity are explicitly OPEN. No link to users or staff ownership is inferred.
@@ -69,7 +71,7 @@ Flowchart intentionally avoids inventing ER cardinality symbols where canonical 
 |---|---|---|---|
 | Patient / patients candidate | Verified person, distinct from Intake/Guardian/RM; explicit Admin verification | PK design not approved; identity/matching key OPEN; no automatic name/phone uniqueness | [R02.1](https://app.notion.com/p/8e93179f7dbf82efa005817e7686df5f), R02.2/3, D-003, F01; O-ADM-01/07 |
 | Guardian / guardians and patient_guardians candidates | Separate contact and Patient relationship, including child/primary contact use | Relationship exists; type/cardinality/primary enforcement and FK design OPEN | R02.1; glossary and flow addendum; O-ADM-07/O-PSY-04 |
-| Medical Record / rm_records candidate | One patient identity across many services; pending/issued by explicit Admin action | One RM invariant sourced; operational format/scope, pending-row nullability/reissue constraints OPEN | R02.2, F01, O-ADM-01 |
+| Medical Record / rm_records candidate | One permanent RM per verified Patient, automatically issued/reused at successful registration confirmation; no RM on intake-only submission | Unique RM number and one-to-one Patient invariant are required; key/FK/table shape, number format, allocator and historical exceptions remain OPEN | Current reported Product Owner correction supersedes the older manual-Admin/pending-RM source snapshot; duplicate identity review remains manual/no-auto-merge |
 | Intake Submission / intake_submissions candidate | Received before verification; variant/channel/lifecycle distinct from Patient | PK/FK, retry/idempotency and link multiplicity OPEN; no automatic final objects | R04.1/2/3, D-003/013, F01; O-ADM-07 |
 | Review / identity_verification_reviews and duplicate_review_cases candidates | Manual matching review with audited actor/reason; no auto-merge | Case/event physical representation and resolution criteria OPEN | R02.3; R02.2, F01; O-ADM-01 |
 | Initial record / intake_documents candidate | Required after Admin marks registration fixed; received then filed or returned; no booking gate | Field/consent/completion/physical FK/version design OPEN | R02.4, F02, O-ADM-02 RESOLVED; O-ADM-07 still IN VALIDATION |

@@ -1,11 +1,16 @@
 **/node_modules
 **/vendor
 **/dist
+**/storage/app/synthetic-demo
 **/.env
 **/.env.*
 !**/.env.example
 .git
 docs
+!docs/
+!docs/mapping/
+!docs/mapping/schemas/
+!docs/mapping/schemas/*.json
 **/*.log
 **/.phpunit.cache
 backend/bootstrap/cache/*.php

@@ -1,0 +1,1 @@
+{"extends":"../tsconfig.app.json","compilerOptions":{"tsBuildInfoFile":"/tmp/sitara-task006.tsbuildinfo"},"include":["../src/**/*.ts","../src/**/*.vue","./**/*.ts","./**/*.vue"],"exclude":["vite.config.ts"]}

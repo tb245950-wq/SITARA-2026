@@ -7,7 +7,7 @@
 | Intake Submission | Preliminary information from web or Admin's WA/phone/walk-in input; separate from verified Patient/RM, appointment and payment | R04.1/2, D-003/013, F01 |
 | Patient | Verified individual receiving services; not every submitted contact | R02.1, D-003, F01 |
 | Guardian | Responsible contact/guardian, separate from Patient; usually a primary contact is identified, without a finalized legal/cardinality rule | R02.1; glossary; O-ADM-07 |
-| RM | Operational medical-record identity after verification; manual pending/issued; distinct from technical ID and submission number | R02.2, O-ADM-01, F01 |
+| RM | One permanent, unique operational medical-record number per verified Patient; issued/reused automatically at successful registration confirmation, not on intake alone; distinct from technical ID and submission number | Later Product Owner correction reported by user supersedes historical R02.2/F01 manual pending/issued source wording; format/physical scope remains pending |
 | Registration | Ambiguous general term: identify whether it means submission, verification, Patient creation or Admin marking fixed | R04.1/2, R02.4; glossary |
 | Self-registration | User-entered web intake submission; does not imply user-account signup or automatic verification | R04.1/2, D-003 |
 | Initial Record / Preliminary | Initial record required after registration is fixed; child/adult variants, received/filed/return tracking; not a booking gate | R02.4, F02, O-ADM-02 RESOLVED |

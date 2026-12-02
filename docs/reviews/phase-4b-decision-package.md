@@ -1,5 +1,7 @@
 # Phase 4B — Patient Identity & Intake decision package
 
+> **Supersession addendum (2026-11-06):** This package records the historical source-backed workflow as reviewed at that time. Its manual Admin RM issuer and pending/issued behavior are superseded for the current development baseline by the later user-reported Product Owner correction: no RM on intake; successful registration confirmation automatically issues/reuses a unique permanent RM, atomically/idempotently and with audit. The correction does not approve the physical schema or define the number format, allocator, idempotency anchor, legacy exceptions, or duplicate-matching criteria. Historical evidence below is retained as historical evidence; do not implement the superseded behavior as current.
+
 2026-10-20. Baseline `85b0da6`. Authorization: **APPROVED FOR REVIEW ONLY**. **REVIEW READY; Phase 4C implementation NO-GO/BLOCKED.** All recommendations below are draft review outcomes, not approved policy. No new migration file, clinical implementation, canonical status update or stakeholder message is authorized/performed. Existing previously reviewed technical migrations are exercised only in disposable regression, as detailed below.
 
 ## 1. Executive summary and decision accounting

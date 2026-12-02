@@ -1,0 +1,31 @@
+{
+  "tunnel_id": "25008fe3-3ded-436f-852c-d79ee95bc639",
+  "status": "LOCAL_ORIGINS_READY_CLOUDFLARE_CONFIGURATION_PENDING",
+  "routes": [
+    {
+      "hostname": "dev.sitaradev.my.id",
+      "type": "HTTP",
+      "service": "http://127.0.0.1:18081"
+    },
+    {
+      "hostname": "staging.sitaradev.my.id",
+      "type": "HTTP",
+      "service": "http://127.0.0.1:18082"
+    },
+    {
+      "hostname": "api.sitaradev.my.id",
+      "type": "HTTP",
+      "service": "http://127.0.0.1:18083"
+    },
+    {
+      "hostname": "docs.sitaradev.my.id",
+      "type": "HTTP",
+      "service": "http://127.0.0.1:18084"
+    },
+    {
+      "hostname": "status.sitaradev.my.id",
+      "type": "HTTP",
+      "service": "http://127.0.0.1:18085"
+    }
+  ]
+}

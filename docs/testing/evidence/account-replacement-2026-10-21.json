@@ -1,0 +1,23 @@
+[
+  {
+    "email": "admin@jmc.id",
+    "login": "PASS",
+    "workspace": "admin",
+    "session": "PASS",
+    "logout": "PASS"
+  },
+  {
+    "email": "terapis@jmc.id",
+    "login": "PASS",
+    "workspace": "tka",
+    "session": "PASS",
+    "logout": "PASS"
+  },
+  {
+    "email": "psikolog@jmc.id",
+    "login": "PASS",
+    "workspace": "psychologist",
+    "session": "PASS",
+    "logout": "PASS"
+  }
+]

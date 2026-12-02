@@ -20,7 +20,7 @@ final class AuthenticationTest extends TestCase
     {
         parent::setUp();
         if (! preg_match('/^sitara_p3_[a-f0-9]{12}$/', (string) DB::connection()->getDatabaseName())) {
-            throw new \RuntimeException('Auth tests require a new Phase 3 disposable database');
+            $this->markTestSkipped('Requires its explicitly named disposable Phase 3 PostgreSQL database.');
         }
         DB::beginTransaction();
         RateLimiter::clear('login:'.hash('sha256', '127.0.0.1'));

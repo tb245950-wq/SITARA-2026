@@ -54,7 +54,7 @@ Every row is inactive clinical scope. “Candidate” is a question to approve, 
 
 | ID | Action / actor scope | Boundary to review | Classification | Source / required evidence |
 |---|---|---|---|---|
-| C01 | Create/update operational identity/RM metadata — Admin | Manual verification/RM issuance documented; exact fields, matching/re-register, consent and override authority incomplete | BLOCKED — INSUFFICIENT REQUIREMENTS | R02.2/R02.4; O-ADM-01/07; no patient implementation |
+| C01 | Create/update operational identity/RM metadata — Admin | Reported PO rule: successful registration confirmation automatically issues/reuses RM; matching/re-register, consent and override authority incomplete; physical schema pending | BLOCKED — PHYSICAL CONTRACT / POLICY PENDING | R02.2/R02.4; O-ADM-01/07; no patient implementation |
 | C02 | Create/update own clinical draft — assigned responsible professional | Candidate require approved role + assignment + ownership + service + document state; Admin must not edit clinical content | PROPOSED — NEEDS APPROVAL | R07.3; exact implementation predicate and exceptions await approval |
 | C03 | Sign/amend — clinical owner | Candidate explicit account/role/time/version/audit, no cross-owner sign; signed content revised through amendment, not silent overwrite | PROPOSED — NEEDS APPROVAL | R07.2/R07.3; O-CLN-03 and psychology lifecycle authority |
 | C04 | Cross-owner update/sign — all workspaces | Existing requirements prohibit cross-owner edit/sign; delegation, supervisor, absence or emergency override not specified; no exception invented | BLOCKED — INSUFFICIENT REQUIREMENTS | R07.3; O-CLN-03; require explicit exception policy before any override |

@@ -2,6 +2,8 @@
 
 2026-10-20, Phase 4. **DRAFT FOR REVIEW; no clinical schema approved.** Technical entries are actual Phase 2/3 schema, checked against [read-only column metadata](../testing/evidence/phase-4-schema-readonly.json) and migrations. Domain entries below are only source-supported logical information; no physical datatype, mandatory field or clinical constraint is invented. Source read 37/37; local acceptance 37/37 NOT VERIFIED.
 
+**Later Product Owner clarification, reported by user:** successful registration confirmation automatically issues/reuses a unique permanent RM; Intake alone does not. This supersedes source-snapshot statements about Admin manual issuance and pending RM. The required one-per-confirmed-patient and unique-number constraints are business requirements; physical datatype/length, key/FK/index, numbering algorithm and reset/gap/legacy policy remain unapproved. See [S04 physical contract approval package](../decisions/S04-PHYSICAL-DATABASE-CONTRACT-APPROVAL.md).
+
 | Tabel.atribut | Tipe PostgreSQL | Null | Default / key | Definisi teknis dan sumber |
 |---|---|---|---|---|
 | migrations.id | integer | Tidak | serial sequence, PK | ID repository migration; DatabaseMigrationRepository::createRepository |
@@ -44,8 +46,8 @@ Table/attribute labels here are semantic concepts for review. **All physical nam
 |---|---|---|---|---|
 | Patient concept / verified identity | Person receiving services after verification, separate from submission, Guardian and RM | Explicit Admin verification; final identity data/key/technical ID to review | Identifying/patient data; no retention duration approved | R02.1/2, D-003, glossary/F01; O-ADM-01/07 |
 | Guardian concept / relationship / main contact | Separate responsible contact linked to patient, can represent a child and primary contact | Relationship existence supported; types/cardinality/legal authority and primary uniqueness UNKNOWN | Contact/relationship PII; retention/consent OPEN | R02.1 and glossary; O-ADM-07/O-PSY-04 |
-| RM concept / identifier | One operational medical-record identity across services/practitioners | Admin manually issues; internal technical ID not the operational RM; no format/auto-number chosen | Patient identifier; retention OPEN | R02.2, O-ADM-01/F01 |
-| RM issuance state | Manual work may remain pending before issuance | pending / issued vocabulary from source; physical pending-row/number-null design OPEN | Identity operational metadata; retention OPEN | R02.2/F01; O-ADM-01 |
+| RM concept / identifier | One permanent operational medical-record identity per confirmed Patient, automatically issued/reused at successful registration confirmation; no creation on intake-only submission | No. RM is distinct from technical ID; exact type/length/format/generator and historical exception rules remain unapproved | Patient identifier; retention OPEN | Reported Product Owner correction supersedes older R02.2/F01 manual-issuer snapshot; O-ADM-01 matching/legacy exceptions still open |
+| RM issuance state | Successful registration confirmation automatically issues/reuses the permanent RM; intake alone creates no RM | No pending RM row in the current reported development rule; physical representation and legacy exceptions OPEN | Identity operational metadata; audit/retention OPEN | Reported PO correction supersedes historical R02.2/F01 pending/issued source wording; O-ADM-01 still governs matching |
 | Intake source channel | Records where contact came from | Web; Admin input for WA, phone, walk-in; not a finalized DB enum | Operational identifying context; retention OPEN | R04.1, D-013/F01 |
 | Intake variant | Separates child/adult source data and forms | Child / adult vocabulary, **no age threshold defined** | Patient information; notice/consent OPEN | R04.3, R02.4, F01/F02; O-ADM-07 |
 | Intake lifecycle state | Explicit preliminary process before final operational objects | Received, Needs Information, Duplicate Review, Verified, Routed, Withdrawn; allowed-transition matrix/re-entry UNKNOWN | Operational metadata tied to personal data; retention OPEN | R04.1/2, D-003/013; F01 |
@@ -71,7 +73,7 @@ The [decision package](../reviews/phase-4b-decision-package.md) classifies every
 
 | Dictionary concern | Review decision / status | Consistency requirement before future physical revision |
 |---|---|---|
-| Matching keys / operational RM | DP-01/05 NEEDS APPROVAL; R02.2/3, O-ADM-01 | Keep technical ID distinct; no phone/name/DOB uniqueness or automatic RM generator; choose pending/issuance/unique scope explicitly |
+| Matching keys / operational RM | RM issuance behavior corrected by reported Product Owner clarification; physical design/format still NEEDS APPROVAL; duplicate matching O-ADM-01 remains open | Keep technical ID distinct; no phone/name/DOB uniqueness or auto-merge; enforce one RM per confirmed Patient and unique No. RM; choose table shape, format, counter scope and retry contract explicitly |
 | Variant/channel field requiredness | DP-02 NEEDS APPROVAL; R04.3/R02.4, O-ADM-07 | Source information groups do not become universal mandatory columns; define nullability/format only after approved field policy |
 | Guardian relationship | DP-02/05 NEEDS APPROVAL; R02.1 | No guardian count, type enum, primary uniqueness or legal consent authority inferred from candidate names |
 | Foreign keys / deletes / indexes | DP-04/05 PROPOSED; R02.1/2/3, R01.3 | Review target types, orphan/retention semantics and allowed query scope; no blanket cascade or sensitive full-text indexing |

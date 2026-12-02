@@ -5,5 +5,6 @@ USER node
 COPY --chown=node:node frontend/package*.json ./
 RUN npm ci --no-audit --no-fund
 COPY --chown=node:node frontend/ ./
+COPY --chown=node:node docs/mapping/schemas/ /docs/mapping/schemas/
 EXPOSE 5173
 CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]

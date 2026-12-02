@@ -1,0 +1,70 @@
+--- a/frontend/src/router.ts
++++ b/frontend/src/router.ts
+@@ -2,6 +2,7 @@
+ import { useAuth } from './auth'
+ import Login from './views/Login.vue'
+ import Home from './views/Home.vue'
++import { adminRoutes, technicalAdminGuard } from '../task007/routes'
+ import { workspaceKeys, workspaceNavigation, type WorkspaceKey } from './workspaces'
+ export function safeRedirect(value: unknown): string {
+   return typeof value === 'string' && value.startsWith('/') && !value.startsWith('//') && !value.includes('\\') && value !== '/login' ? value : '/'
+@@ -20,13 +21,14 @@
+     const key = to.params.workspace as WorkspaceKey
+     if (!workspaceKeys.includes(key) || !workspaceNavigation(key).some(item => item.slug === to.params.feature)) return `/preview/${key}`
+   }
+-  return true
++  return technicalAdminGuard(to)
+ }
+ export const router = createRouter({ history: typeof window === 'undefined' ? createMemoryHistory() : createWebHistory(), routes: [
+   { path: '/login', name: 'login', component: Login },
+   { path: '/forgot-password', name: 'forgot-password', component: () => import('./views/ForgotPassword.vue') },
+   { path: '/reset-password', name: 'reset-password', component: () => import('./views/ResetPassword.vue') },
+   { path: '/support', name: 'support', component: () => import('./views/Support.vue') },
++  ...adminRoutes,
+   { path: '/', name: 'home', component: Home, meta: { requiresAuth: true } },
+   ...(import.meta.env.DEV ? [{ path: '/preview/:workspace(admin|psychologist|tka)', name: 'workspace-preview', component: () => import('./views/WorkspacePreview.vue'), meta: { requiresAuth: true } }, { path: '/preview/:workspace(admin|psychologist|tka)/:feature', name: 'workspace-feature', component: () => import('./views/WorkspaceFeature.vue'), meta: { requiresAuth: true } }] : []),
+   { path: '/:pathMatch(.*)*', redirect: '/' },
+--- a/frontend/src/components/AppSidebar.vue
++++ b/frontend/src/components/AppSidebar.vue
+@@ -2,6 +2,7 @@
+ import { navigationIcon, workspaceAsset, workspaceNavigation, workspaces, type WorkspaceKey } from '../workspaces'
+ import { useAuth } from '../auth'
+ import { ref, watch } from 'vue'
++import TechnicalNavigation from '../../task007/TechnicalNavigation.vue'
+ import { useRoute, useRouter } from 'vue-router'
+ defineProps<{ workspace: WorkspaceKey }>()
+ const auth = useAuth(), router = useRouter(), route = useRoute()
+@@ -14,13 +15,14 @@
+ <template>
+   <aside class="app-sidebar">
+     <div class="sidebar-heading"><img class="sidebar-brand" :src="workspaceAsset(workspace, 'imgLogoJmcTransparant1')" alt="Jogja Medical Center" width="141" height="64">
+-    <button class="mobile-menu-toggle" type="button" :aria-expanded="menuOpen" aria-controls="workspace-navigation" @click="menuOpen = !menuOpen">{{ menuOpen ? 'Tutup menu' : 'Buka menu fitur' }} <span aria-hidden="true">☰</span></button></div>
++    <button class="mobile-menu-toggle" type="button" :aria-expanded="menuOpen" aria-controls="workspace-navigation technical-admin-navigation" @click="menuOpen = !menuOpen">{{ menuOpen ? 'Tutup menu' : 'Buka menu fitur' }} <span aria-hidden="true">☰</span></button></div>
+     <p class="sidebar-section-label">WORKSPACE</p>
+     <nav id="workspace-navigation" :class="{ 'mobile-open': menuOpen }" aria-label="Navigasi workspace"><ul>
+       <li v-for="(item, index) in workspaceNavigation(workspace)" :key="item.slug">
+         <RouterLink :to="item.path" class="nav-item" :class="{ active: route.path === item.path }" :aria-current="route.path === item.path ? 'page' : undefined"><img :src="workspaceAsset(workspace, navigationIcon(index, index === workspaces[workspace].navigation.length - 1, workspace))" alt="">{{ item.label }}</RouterLink>
+       </li>
+     </ul></nav>
++    <TechnicalNavigation :mobile-open="menuOpen" />
+     <div class="sidebar-tools"><RouterLink to="/support">Dukungan staf</RouterLink><button type="button" @click="logout" :disabled="auth.loading">{{ auth.loading ? 'Memproses…' : 'Keluar' }}</button><p v-if="auth.error" role="alert">{{ auth.error }}</p></div>
+     <div class="sidebar-profile"><span class="profile-avatar" aria-hidden="true">{{ workspaces[workspace].label.slice(0, 1) }}</span><div>{{ workspaces[workspace].label }}<small>{{ auth.user?.email }}</small></div></div>
+   </aside>
+--- a/frontend/src/views/Home.vue
++++ b/frontend/src/views/Home.vue
+@@ -2,6 +2,7 @@
+ import { useRouter } from 'vue-router'
+ import { useAuth } from '../auth'
+ import { sessionHome } from '../router'
++import TechnicalNavigation from '../../task007/TechnicalNavigation.vue'
+ const auth = useAuth(), router = useRouter()
+ const development = import.meta.env.DEV
+ async function logout() {
+@@ -16,6 +17,7 @@
+   <p v-if="auth.error" role="alert">{{ auth.error }}</p>
+   <button @click="logout" :disabled="auth.loading">{{ auth.loading ? 'Memproses…' : 'Keluar' }}</button>
+   <p v-if="development"><RouterLink :to="sessionHome() === '/' ? '/preview/admin' : sessionHome()">Buka dashboard</RouterLink></p>
++  <TechnicalNavigation />
+   <p><RouterLink to="/support">Hubungi dukungan</RouterLink></p>
+   </main>
+ </template>

@@ -19,7 +19,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('operation', choices=['create-accounts', 'read-mail'])
 parser.add_argument('--workspace', choices=['admin', 'tka', 'psychologist'])
 args = parser.parse_args()
-accounts = {'admin.demo@example.invalid': 'admin', 'terapis.demo@example.invalid': 'tka', 'psikolog.demo@example.invalid': 'psychologist'}
+accounts = {'admin@jmc.id': 'admin', 'terapis@jmc.id': 'tka', 'psikolog@jmc.id': 'psychologist'}
 private = ROOT / '.local'
 private.mkdir(mode=0o700, exist_ok=True)
 owner = ROOT.stat()

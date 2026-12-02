@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SessionBoundary from './components/SessionBoundary.vue'
 import SupportPresence from './components/SupportPresence.vue'
 </script>
-<template><SupportPresence /><RouterView /></template>
+<template><SessionBoundary /><SupportPresence /><RouterView /></template>

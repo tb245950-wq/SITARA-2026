@@ -1,0 +1,21 @@
+services:
+  backend:
+    image: sitara-staging/backend:local
+    build:
+      context: .
+      dockerfile: infrastructure/docker/backend.Dockerfile
+  frontend:
+    image: sitara-staging/frontend:local
+    build:
+      context: .
+      dockerfile: infrastructure/docker/frontend.production.Dockerfile
+    healthcheck:
+      test: [CMD, wget, -q, --spider, 'http://127.0.0.1:5173/']
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  nginx:
+    image: sitara-staging/nginx:local
+    build:
+      context: .
+      dockerfile: infrastructure/docker/nginx.Dockerfile

@@ -1,0 +1,20 @@
+# Public ingress is intentionally opt-in. Cloudflare Access must be configured
+# and verified in the Cloudflare dashboard before this profile is started.
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest@sha256:4955524aeaa379e154023d5a027c250f7b35041a2e7e950cf13f144bc9b9c5ba
+    profiles: [public-tunnel]
+    restart: unless-stopped
+    command: [tunnel, --no-autoupdate, --metrics, '0.0.0.0:2000', run]
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?Set only in ignored .local/cloudflare.env}
+    healthcheck:
+      test: [CMD, cloudflared, tunnel, --metrics, '127.0.0.1:2000', ready]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      nginx:
+        condition: service_healthy
+    networks: [internal]

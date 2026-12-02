@@ -1,0 +1,143 @@
+[
+  {
+    "workspace": "admin",
+    "width": 320,
+    "overflow": false,
+    "images": "PASS",
+    "navigation": "PASS"
+  },
+  {
+    "workspace": "admin",
+    "width": 375,
+    "overflow": false,
+    "images": "PASS",
+    "navigation": "PASS"
+  },
+  {
+    "workspace": "admin",
+    "width": 540,
+    "overflow": false,
+    "images": "PASS",
+    "navigation": "PASS"
+  },
+  {
+    "workspace": "admin",
+    "width": 768,
+    "overflow": false,
+    "images": "PASS",
+    "navigation": "PASS"
+  },
+  {
+    "workspace": "admin",
+    "width": 1024,
+    "overflow": false,
+    "images": "PASS",
+    "navigation": "PASS"
+  },
+  {
+    "workspace": "admin",
+    "width": 1440,
+    "overflow": false,
+    "images": "PASS",
+    "navigation": "PASS"
+  },
+  {
+    "workspace": "admin",
+    "featurePages": 11,
+    "javascriptErrors": 0
+  },
+  {
+    "workspace": "psychologist",
+    "width": 320,
+    "overflow": false,
+    "images": "PASS",
+    "navigation": "PASS"
+  },
+  {
+    "workspace": "psychologist",
+    "width": 375,
+    "overflow": false,
+    "images": "PASS",
+    "navigation": "PASS"
+  },
+  {
+    "workspace": "psychologist",
+    "width": 540,
+    "overflow": false,
+    "images": "PASS",
+    "navigation": "PASS"
+  },
+  {
+    "workspace": "psychologist",
+    "width": 768,
+    "overflow": false,
+    "images": "PASS",
+    "navigation": "PASS"
+  },
+  {
+    "workspace": "psychologist",
+    "width": 1024,
+    "overflow": false,
+    "images": "PASS",
+    "navigation": "PASS"
+  },
+  {
+    "workspace": "psychologist",
+    "width": 1440,
+    "overflow": false,
+    "images": "PASS",
+    "navigation": "PASS"
+  },
+  {
+    "workspace": "psychologist",
+    "featurePages": 8,
+    "javascriptErrors": 0
+  },
+  {
+    "workspace": "tka",
+    "width": 320,
+    "overflow": false,
+    "images": "PASS",
+    "navigation": "PASS"
+  },
+  {
+    "workspace": "tka",
+    "width": 375,
+    "overflow": false,
+    "images": "PASS",
+    "navigation": "PASS"
+  },
+  {
+    "workspace": "tka",
+    "width": 540,
+    "overflow": false,
+    "images": "PASS",
+    "navigation": "PASS"
+  },
+  {
+    "workspace": "tka",
+    "width": 768,
+    "overflow": false,
+    "images": "PASS",
+    "navigation": "PASS"
+  },
+  {
+    "workspace": "tka",
+    "width": 1024,
+    "overflow": false,
+    "images": "PASS",
+    "navigation": "PASS"
+  },
+  {
+    "workspace": "tka",
+    "width": 1440,
+    "overflow": false,
+    "images": "PASS",
+    "navigation": "PASS"
+  },
+  {
+    "workspace": "tka",
+    "featurePages": 8,
+    "javascriptErrors": 0
+  }
+]

@@ -1,0 +1,154 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="B02_Definitions" targetNamespace="https://sitara.jmc.local/bpmn/draft" exporter="SITARA TASK 002 documentation model" exporterVersion="draft-1" xmlns:jmc="https://sitara.jmc.local/bpmn/draft">
+  <bpmn:process id="Process_02" name="Initial Service Routing [DRAFT]" isExecutable="false">
+    <bpmn:documentation>CONFIRMED: pilihan layanan manual Admin; bukan clinical decision engine. OPEN DEC-02/03/05/14: field access, SOP validation/escalation, service catalogue, assignment authority. Tidak menetapkan medical criteria atau hard booking gate.</bpmn:documentation>
+    <bpmn:laneSet id="B02_LaneSet">
+      <bpmn:lane id="B02_Lane_Admin" name="Admin Pendaftaran">
+        <bpmn:flowNodeRef>B02_Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B02_Review</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B02_Enough</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B02_Clarify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B02_Choose</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B02_Confirm</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="B02_Lane_System" name="SITARA System">
+        <bpmn:flowNodeRef>B02_Record</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B02_End</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="B02_Start" name="Preliminary siap ditinjau">
+      <bpmn:outgoing>B02_Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="B02_Review" name="Review Preliminary dan riwayat dalam scope yang disahkan">
+      <bpmn:incoming>B02_Flow_1</bpmn:incoming>
+      <bpmn:incoming>B02_Flow_3</bpmn:incoming>
+      <bpmn:outgoing>B02_Flow_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="B02_Enough" name="Informasi cukup untuk pilihan manual?" gatewayDirection="Diverging" default="B02_Flow_8">
+      <bpmn:incoming>B02_Flow_2</bpmn:incoming>
+      <bpmn:outgoing>B02_Flow_7</bpmn:outgoing>
+      <bpmn:outgoing>B02_Flow_8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="B02_Clarify" name="Minta klarifikasi / review pihak berwenang (OPEN)">
+      <bpmn:incoming>B02_Flow_8</bpmn:incoming>
+      <bpmn:outgoing>B02_Flow_3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="B02_Choose" name="Pilih manual: Psikolog / Okupasi / Wicara / Pedagogik / Perilaku">
+      <bpmn:incoming>B02_Flow_7</bpmn:incoming>
+      <bpmn:outgoing>B02_Flow_4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="B02_Confirm" name="Konfirmasi pilihan dan alasan administratif">
+      <bpmn:incoming>B02_Flow_4</bpmn:incoming>
+      <bpmn:outgoing>B02_Flow_5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="B02_Record" name="Catat pilihan/alasan dan link layanan sesuai verifikasi">
+      <bpmn:incoming>B02_Flow_5</bpmn:incoming>
+      <bpmn:outgoing>B02_Flow_6</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="B02_End" name="Layanan awal dipilih dan tercatat">
+      <bpmn:incoming>B02_Flow_6</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="B02_Flow_1" sourceRef="B02_Start" targetRef="B02_Review" />
+    <bpmn:sequenceFlow id="B02_Flow_2" sourceRef="B02_Review" targetRef="B02_Enough" />
+    <bpmn:sequenceFlow id="B02_Flow_3" sourceRef="B02_Clarify" targetRef="B02_Review" />
+    <bpmn:sequenceFlow id="B02_Flow_4" sourceRef="B02_Choose" targetRef="B02_Confirm" />
+    <bpmn:sequenceFlow id="B02_Flow_5" sourceRef="B02_Confirm" targetRef="B02_Record" />
+    <bpmn:sequenceFlow id="B02_Flow_6" sourceRef="B02_Record" targetRef="B02_End" />
+    <bpmn:sequenceFlow id="B02_Flow_7" sourceRef="B02_Enough" targetRef="B02_Choose" name="Ya">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">manual_review_ready = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="B02_Flow_8" sourceRef="B02_Enough" targetRef="B02_Clarify" name="Perlu klarifikasi" />
+  </bpmn:process>
+  <bpmn:collaboration id="B02_Collaboration" name="Initial Service Routing — review draft">
+    <bpmn:participant id="B02_JMC" name="JMC / SITARA — proses usulan" processRef="Process_02" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="B02_Diagram">
+    <bpmndi:BPMNPlane id="B02_Plane" bpmnElement="B02_Collaboration">
+      <bpmndi:BPMNShape id="B02_DI_JMC" bpmnElement="B02_JMC" isHorizontal="true">
+        <dc:Bounds x="60" y="60" width="1496" height="420" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B02_DI_Lane_Admin" bpmnElement="B02_Lane_Admin" isHorizontal="true">
+        <dc:Bounds x="90" y="60" width="1466" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B02_DI_Lane_System" bpmnElement="B02_Lane_System" isHorizontal="true">
+        <dc:Bounds x="90" y="270" width="1466" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B02_DI_Start" bpmnElement="B02_Start">
+        <dc:Bounds x="260" y="118" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B02_DI_Review" bpmnElement="B02_Review">
+        <dc:Bounds x="450" y="118" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B02_DI_Enough" bpmnElement="B02_Enough">
+        <dc:Bounds x="640" y="118" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B02_DI_Clarify" bpmnElement="B02_Clarify">
+        <dc:Bounds x="830" y="196" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B02_DI_Choose" bpmnElement="B02_Choose">
+        <dc:Bounds x="830" y="118" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B02_DI_Confirm" bpmnElement="B02_Confirm">
+        <dc:Bounds x="1020" y="118" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B02_DI_Record" bpmnElement="B02_Record">
+        <dc:Bounds x="1210" y="328" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B02_DI_End" bpmnElement="B02_End">
+        <dc:Bounds x="1400" y="328" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="B02_DI_Flow_1" bpmnElement="B02_Flow_1">
+        <di:waypoint x="296" y="136.0" />
+        <di:waypoint x="373.0" y="136.0" />
+        <di:waypoint x="373.0" y="151.0" />
+        <di:waypoint x="450" y="151.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B02_DI_Flow_2" bpmnElement="B02_Flow_2">
+        <di:waypoint x="600" y="151.0" />
+        <di:waypoint x="620.0" y="151.0" />
+        <di:waypoint x="620.0" y="143.0" />
+        <di:waypoint x="640" y="143.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B02_DI_Flow_3" bpmnElement="B02_Flow_3">
+        <di:waypoint x="905.0" y="262" />
+        <di:waypoint x="905.0" y="288" />
+        <di:waypoint x="525.0" y="288" />
+        <di:waypoint x="525.0" y="184" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B02_DI_Flow_4" bpmnElement="B02_Flow_4">
+        <di:waypoint x="980" y="151.0" />
+        <di:waypoint x="1020" y="151.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B02_DI_Flow_5" bpmnElement="B02_Flow_5">
+        <di:waypoint x="1170" y="151.0" />
+        <di:waypoint x="1190.0" y="151.0" />
+        <di:waypoint x="1190.0" y="361.0" />
+        <di:waypoint x="1210" y="361.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B02_DI_Flow_6" bpmnElement="B02_Flow_6">
+        <di:waypoint x="1360" y="361.0" />
+        <di:waypoint x="1380.0" y="361.0" />
+        <di:waypoint x="1380.0" y="346.0" />
+        <di:waypoint x="1400" y="346.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B02_DI_Flow_7" bpmnElement="B02_Flow_7">
+        <di:waypoint x="690" y="143.0" />
+        <di:waypoint x="760.0" y="143.0" />
+        <di:waypoint x="760.0" y="151.0" />
+        <di:waypoint x="830" y="151.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="765.0" y="129.0" width="130" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B02_DI_Flow_8" bpmnElement="B02_Flow_8">
+        <di:waypoint x="690" y="143.0" />
+        <di:waypoint x="760.0" y="143.0" />
+        <di:waypoint x="760.0" y="229.0" />
+        <di:waypoint x="830" y="229.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="765.0" y="207.0" width="130" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

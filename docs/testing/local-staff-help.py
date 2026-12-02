@@ -44,7 +44,7 @@ if sys.argv[1] == 'backend':
 elif sys.argv[1] == 'browser':
     database = json.loads((OUT / 'disposable.json').read_text())['database']
     assert re.fullmatch(r'sitara_p3_[a-f0-9]{12}', database)
-    credentials = {email: secrets.token_urlsafe(30) for email in ['admin.demo@example.invalid', 'terapis.demo@example.invalid', 'psikolog.demo@example.invalid']}
+    credentials = {email: secrets.token_urlsafe(30) for email in ['admin@jmc.id', 'terapis@jmc.id', 'psikolog@jmc.id']}
     run('demo-fixture', ['docker', 'compose', 'run', '--rm', '--no-deps', '-T', '-e', 'DB_DATABASE=' + database, '-e', 'DB_URL=', '-e', 'SITARA_LOCAL_DEMO=true', 'backend', 'php', 'artisan', 'demo:create-accounts'], input=json.dumps(credentials).encode())
     name = 'sitara-help-http-' + uuid.uuid4().hex[:8]
     frontend_name = 'sitara-help-ui-' + uuid.uuid4().hex[:8]

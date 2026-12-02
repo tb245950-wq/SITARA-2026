@@ -1,0 +1,18 @@
+# Build-only production artifacts. This file defines no runtime environment,
+# database, secret, port, volume, tunnel, or deployment action.
+services:
+  backend:
+    image: sitaradev-production/backend:${SITARA_PRODUCTION_BUILD_TAG:?Set a unique local build tag}
+    build:
+      context: .
+      dockerfile: infrastructure/docker/backend.production.Dockerfile
+  frontend:
+    image: sitaradev-production/frontend:${SITARA_PRODUCTION_BUILD_TAG:?Set a unique local build tag}
+    build:
+      context: .
+      dockerfile: infrastructure/docker/frontend.production.Dockerfile
+  nginx:
+    image: sitaradev-production/nginx:${SITARA_PRODUCTION_BUILD_TAG:?Set a unique local build tag}
+    build:
+      context: .
+      dockerfile: infrastructure/docker/nginx.Dockerfile

@@ -1,0 +1,62 @@
+[
+  {
+    "host": "dev.sitaradev.my.id",
+    "port": 18081,
+    "path": "/",
+    "http": 200
+  },
+  {
+    "host": "dev.sitaradev.my.id",
+    "port": 18081,
+    "path": "/api/health",
+    "http": 200
+  },
+  {
+    "host": "staging.sitaradev.my.id",
+    "port": 18082,
+    "path": "/",
+    "http": 200
+  },
+  {
+    "host": "staging.sitaradev.my.id",
+    "port": 18082,
+    "path": "/api/health",
+    "http": 200
+  },
+  {
+    "host": "api.sitaradev.my.id",
+    "port": 18083,
+    "path": "/",
+    "http": 200
+  },
+  {
+    "host": "api.sitaradev.my.id",
+    "port": 18083,
+    "path": "/api/health",
+    "http": 200
+  },
+  {
+    "host": "docs.sitaradev.my.id",
+    "port": 18084,
+    "path": "/",
+    "http": 200
+  },
+  {
+    "host": "status.sitaradev.my.id",
+    "port": 18085,
+    "path": "/",
+    "http": 200
+  },
+  {
+    "host": "status.sitaradev.my.id",
+    "port": 18085,
+    "path": "/checks/dev",
+    "http": 200
+  },
+  {
+    "host": "status.sitaradev.my.id",
+    "port": 18085,
+    "path": "/checks/staging",
+    "http": 200
+  }
+]

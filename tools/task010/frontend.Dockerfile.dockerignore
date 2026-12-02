@@ -1,0 +1,24 @@
+# Only frontend source and bundled public assets enter the context.
+**
+!frontend/
+!frontend/**
+frontend/node_modules
+frontend/dist
+frontend/.env*
+frontend/**/.env*
+frontend/**/.npmrc
+frontend/**/*.tsbuildinfo
+frontend/**/.DS_Store
+frontend/**/.git
+frontend/**/.aws
+frontend/**/*.pem
+frontend/**/*.key
+frontend/**/*.p12
+frontend/**/*.pfx
+frontend/**/id_rsa*
+frontend/**/id_ed25519*
+frontend/**/*.dump
+frontend/**/*.bak
+frontend/**/*.sqlite
+frontend/**/*.sqlite3
+frontend/**/*.sql

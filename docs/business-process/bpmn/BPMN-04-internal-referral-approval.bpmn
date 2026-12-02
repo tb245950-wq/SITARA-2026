@@ -1,0 +1,260 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="B04_Definitions" targetNamespace="https://sitara.jmc.local/bpmn/draft" exporter="SITARA TASK 002 documentation model" exporterVersion="draft-1" xmlns:jmc="https://sitara.jmc.local/bpmn/draft">
+  <bpmn:process id="Process_04" name="Internal Referral and Approval [DRAFT]" isExecutable="false">
+    <bpmn:documentation>CONFIRMED: alasan dan assessment reference, decision/reason; unapproved tidak boleh activate. OPEN DEC-01: Kepala Poli asal/tujuan/delegasi. Gateway policy-resolved adalah guard usulan, tidak memilih approver. Approval commit hanya eligibility scheduling; activation timing OPEN DEC-09.</bpmn:documentation>
+    <bpmn:laneSet id="B04_LaneSet">
+      <bpmn:lane id="B04_Lane_Clinical" name="Psikolog / Terapis pengusul">
+        <bpmn:flowNodeRef>B04_Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B04_Evidence</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B04_Valid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B04_Incomplete</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B04_Submit</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="B04_Lane_Head" name="Kepala Poli — asal/tujuan BELUM DIPUTUSKAN">
+        <bpmn:flowNodeRef>B04_Review</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B04_Decision</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="B04_Lane_System" name="SITARA System">
+        <bpmn:flowNodeRef>B04_Resolve</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B04_Authority</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B04_Pending</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B04_Approved</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B04_Rejected</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B04_ApprovedEnd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B04_RejectedEnd</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="B04_Start" name="Recommendation siap diajukan">
+      <bpmn:outgoing>B04_Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="B04_Evidence" name="Periksa alasan konkret dan assessment reference">
+      <bpmn:incoming>B04_Flow_1</bpmn:incoming>
+      <bpmn:outgoing>B04_Flow_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="B04_Valid" name="Alasan dan referensi tersedia?" gatewayDirection="Diverging" default="B04_Flow_9">
+      <bpmn:incoming>B04_Flow_2</bpmn:incoming>
+      <bpmn:outgoing>B04_Flow_8</bpmn:outgoing>
+      <bpmn:outgoing>B04_Flow_9</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="B04_Incomplete" name="Perlu dilengkapi; belum disubmit">
+      <bpmn:incoming>B04_Flow_9</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="B04_Submit" name="Submit recommendation internal">
+      <bpmn:incoming>B04_Flow_8</bpmn:incoming>
+      <bpmn:outgoing>B04_Flow_3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="B04_Resolve" name="Tentukan approver dari policy yang disahkan (OPEN)">
+      <bpmn:incoming>B04_Flow_3</bpmn:incoming>
+      <bpmn:outgoing>B04_Flow_4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="B04_Authority" name="Authority approver telah disahkan?" gatewayDirection="Diverging" default="B04_Flow_11">
+      <bpmn:incoming>B04_Flow_4</bpmn:incoming>
+      <bpmn:outgoing>B04_Flow_10</bpmn:outgoing>
+      <bpmn:outgoing>B04_Flow_11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="B04_Pending" name="Menunggu keputusan authority; tidak aktif">
+      <bpmn:incoming>B04_Flow_11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="B04_Review" name="Review recommendation dan catat keputusan + alasan">
+      <bpmn:incoming>B04_Flow_10</bpmn:incoming>
+      <bpmn:outgoing>B04_Flow_5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="B04_Decision" name="Keputusan Kepala Poli?" gatewayDirection="Diverging">
+      <bpmn:incoming>B04_Flow_5</bpmn:incoming>
+      <bpmn:outgoing>B04_Flow_12</bpmn:outgoing>
+      <bpmn:outgoing>B04_Flow_13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="B04_Approved" name="Commit approval dan audit; eligibility saja">
+      <bpmn:incoming>B04_Flow_12</bpmn:incoming>
+      <bpmn:outgoing>B04_Flow_6</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="B04_Rejected" name="Catat rejection dan alasan; tanpa aktivasi tujuan">
+      <bpmn:incoming>B04_Flow_13</bpmn:incoming>
+      <bpmn:outgoing>B04_Flow_7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="B04_ApprovedEnd" name="APPROVED — lanjut BPMN-05">
+      <bpmn:incoming>B04_Flow_6</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="B04_RejectedEnd" name="REJECTED — layanan asal tetap utuh">
+      <bpmn:incoming>B04_Flow_7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="B04_Flow_1" sourceRef="B04_Start" targetRef="B04_Evidence" />
+    <bpmn:sequenceFlow id="B04_Flow_2" sourceRef="B04_Evidence" targetRef="B04_Valid" />
+    <bpmn:sequenceFlow id="B04_Flow_3" sourceRef="B04_Submit" targetRef="B04_Resolve" />
+    <bpmn:sequenceFlow id="B04_Flow_4" sourceRef="B04_Resolve" targetRef="B04_Authority" />
+    <bpmn:sequenceFlow id="B04_Flow_5" sourceRef="B04_Review" targetRef="B04_Decision" />
+    <bpmn:sequenceFlow id="B04_Flow_6" sourceRef="B04_Approved" targetRef="B04_ApprovedEnd" />
+    <bpmn:sequenceFlow id="B04_Flow_7" sourceRef="B04_Rejected" targetRef="B04_RejectedEnd" />
+    <bpmn:sequenceFlow id="B04_Flow_8" sourceRef="B04_Valid" targetRef="B04_Submit" name="Lengkap">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">evidence_complete = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="B04_Flow_9" sourceRef="B04_Valid" targetRef="B04_Incomplete" name="Belum" />
+    <bpmn:sequenceFlow id="B04_Flow_10" sourceRef="B04_Authority" targetRef="B04_Review" name="Ya">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">approved_authority_policy_exists = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="B04_Flow_11" sourceRef="B04_Authority" targetRef="B04_Pending" name="OPEN / belum" />
+    <bpmn:sequenceFlow id="B04_Flow_12" sourceRef="B04_Decision" targetRef="B04_Approved" name="Approved eksplisit">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">decision = APPROVED</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="B04_Flow_13" sourceRef="B04_Decision" targetRef="B04_Rejected" name="Rejected eksplisit">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">decision = REJECTED</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+  </bpmn:process>
+  <bpmn:collaboration id="B04_Collaboration" name="Internal Referral and Approval — review draft">
+    <bpmn:participant id="B04_JMC" name="JMC / SITARA — proses usulan" processRef="Process_04" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="B04_Diagram">
+    <bpmndi:BPMNPlane id="B04_Plane" bpmnElement="B04_Collaboration">
+      <bpmndi:BPMNShape id="B04_DI_JMC" bpmnElement="B04_JMC" isHorizontal="true">
+        <dc:Bounds x="60" y="60" width="2066" height="630" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B04_DI_Lane_Clinical" bpmnElement="B04_Lane_Clinical" isHorizontal="true">
+        <dc:Bounds x="90" y="60" width="2036" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B04_DI_Lane_Head" bpmnElement="B04_Lane_Head" isHorizontal="true">
+        <dc:Bounds x="90" y="270" width="2036" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B04_DI_Lane_System" bpmnElement="B04_Lane_System" isHorizontal="true">
+        <dc:Bounds x="90" y="480" width="2036" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B04_DI_Start" bpmnElement="B04_Start">
+        <dc:Bounds x="260" y="118" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B04_DI_Evidence" bpmnElement="B04_Evidence">
+        <dc:Bounds x="450" y="118" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B04_DI_Valid" bpmnElement="B04_Valid">
+        <dc:Bounds x="640" y="118" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B04_DI_Incomplete" bpmnElement="B04_Incomplete">
+        <dc:Bounds x="830" y="196" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B04_DI_Submit" bpmnElement="B04_Submit">
+        <dc:Bounds x="830" y="118" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B04_DI_Resolve" bpmnElement="B04_Resolve">
+        <dc:Bounds x="1020" y="538" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B04_DI_Authority" bpmnElement="B04_Authority">
+        <dc:Bounds x="1210" y="538" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B04_DI_Pending" bpmnElement="B04_Pending">
+        <dc:Bounds x="1400" y="616" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B04_DI_Review" bpmnElement="B04_Review">
+        <dc:Bounds x="1400" y="328" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B04_DI_Decision" bpmnElement="B04_Decision">
+        <dc:Bounds x="1590" y="328" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B04_DI_Approved" bpmnElement="B04_Approved">
+        <dc:Bounds x="1780" y="538" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B04_DI_Rejected" bpmnElement="B04_Rejected">
+        <dc:Bounds x="1780" y="616" width="150" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B04_DI_ApprovedEnd" bpmnElement="B04_ApprovedEnd">
+        <dc:Bounds x="1970" y="538" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B04_DI_RejectedEnd" bpmnElement="B04_RejectedEnd">
+        <dc:Bounds x="1970" y="616" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="B04_DI_Flow_1" bpmnElement="B04_Flow_1">
+        <di:waypoint x="296" y="136.0" />
+        <di:waypoint x="373.0" y="136.0" />
+        <di:waypoint x="373.0" y="151.0" />
+        <di:waypoint x="450" y="151.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B04_DI_Flow_2" bpmnElement="B04_Flow_2">
+        <di:waypoint x="600" y="151.0" />
+        <di:waypoint x="620.0" y="151.0" />
+        <di:waypoint x="620.0" y="143.0" />
+        <di:waypoint x="640" y="143.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B04_DI_Flow_3" bpmnElement="B04_Flow_3">
+        <di:waypoint x="980" y="151.0" />
+        <di:waypoint x="1000.0" y="151.0" />
+        <di:waypoint x="1000.0" y="571.0" />
+        <di:waypoint x="1020" y="571.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B04_DI_Flow_4" bpmnElement="B04_Flow_4">
+        <di:waypoint x="1170" y="571.0" />
+        <di:waypoint x="1190.0" y="571.0" />
+        <di:waypoint x="1190.0" y="563.0" />
+        <di:waypoint x="1210" y="563.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B04_DI_Flow_5" bpmnElement="B04_Flow_5">
+        <di:waypoint x="1550" y="361.0" />
+        <di:waypoint x="1570.0" y="361.0" />
+        <di:waypoint x="1570.0" y="353.0" />
+        <di:waypoint x="1590" y="353.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B04_DI_Flow_6" bpmnElement="B04_Flow_6">
+        <di:waypoint x="1930" y="571.0" />
+        <di:waypoint x="1950.0" y="571.0" />
+        <di:waypoint x="1950.0" y="556.0" />
+        <di:waypoint x="1970" y="556.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B04_DI_Flow_7" bpmnElement="B04_Flow_7">
+        <di:waypoint x="1930" y="649.0" />
+        <di:waypoint x="1950.0" y="649.0" />
+        <di:waypoint x="1950.0" y="634.0" />
+        <di:waypoint x="1970" y="634.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B04_DI_Flow_8" bpmnElement="B04_Flow_8">
+        <di:waypoint x="690" y="143.0" />
+        <di:waypoint x="760.0" y="143.0" />
+        <di:waypoint x="760.0" y="151.0" />
+        <di:waypoint x="830" y="151.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="765.0" y="129.0" width="130" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B04_DI_Flow_9" bpmnElement="B04_Flow_9">
+        <di:waypoint x="690" y="143.0" />
+        <di:waypoint x="760.0" y="143.0" />
+        <di:waypoint x="760.0" y="214.0" />
+        <di:waypoint x="830" y="214.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="765.0" y="192.0" width="130" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B04_DI_Flow_10" bpmnElement="B04_Flow_10">
+        <di:waypoint x="1260" y="563.0" />
+        <di:waypoint x="1330.0" y="563.0" />
+        <di:waypoint x="1330.0" y="361.0" />
+        <di:waypoint x="1400" y="361.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1335.0" y="339.0" width="130" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B04_DI_Flow_11" bpmnElement="B04_Flow_11">
+        <di:waypoint x="1260" y="563.0" />
+        <di:waypoint x="1330.0" y="563.0" />
+        <di:waypoint x="1330.0" y="634.0" />
+        <di:waypoint x="1400" y="634.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1335.0" y="612.0" width="130" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B04_DI_Flow_12" bpmnElement="B04_Flow_12">
+        <di:waypoint x="1640" y="353.0" />
+        <di:waypoint x="1710.0" y="353.0" />
+        <di:waypoint x="1710.0" y="571.0" />
+        <di:waypoint x="1780" y="571.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1715.0" y="549.0" width="130" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B04_DI_Flow_13" bpmnElement="B04_Flow_13">
+        <di:waypoint x="1640" y="353.0" />
+        <di:waypoint x="1710.0" y="353.0" />
+        <di:waypoint x="1710.0" y="649.0" />
+        <di:waypoint x="1780" y="649.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1715.0" y="627.0" width="130" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

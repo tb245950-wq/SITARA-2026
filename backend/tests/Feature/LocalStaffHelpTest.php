@@ -23,7 +23,7 @@ final class LocalStaffHelpTest extends TestCase
     {
         parent::setUp();
         if (! preg_match('/^sitara_p3_[a-f0-9]{12}$/', DB::connection()->getDatabaseName())) {
-            throw new \RuntimeException('New disposable auth database required');
+            $this->markTestSkipped('Requires its explicitly named disposable Phase 3 PostgreSQL database.');
         }
         DB::beginTransaction();
         $this->app['env'] = 'local'; // Also enforces actual CSRF middleware, not test bypass.
@@ -66,7 +66,7 @@ final class LocalStaffHelpTest extends TestCase
 
     public function test_unknown_email_is_generic_and_link_is_private(): void
     {
-        $known = $this->postJson('/api/auth/forgot-password', ['email' => 'admin.demo@example.invalid'])->assertStatus(202);
+        $known = $this->postJson('/api/auth/forgot-password', ['email' => 'admin@jmc.id'])->assertStatus(202);
         $unknown = $this->postJson('/api/auth/forgot-password', ['email' => 'nobody@example.invalid'])->assertStatus(202);
         $this->assertSame($known->json(), $unknown->json());
         $this->assertStringNotContainsString('token', $known->getContent());
@@ -75,7 +75,7 @@ final class LocalStaffHelpTest extends TestCase
 
     public function test_reset_is_one_time_changes_hash_and_audit_contains_no_secret(): void
     {
-        $link = $this->resetLink('terapis.demo@example.invalid');
+        $link = $this->resetLink('terapis@jmc.id');
         $user = User::where('email', $link['email'])->first();
         $this->assertTrue(Password::broker('local_staff')->tokenExists($user, $link['token']));
         $new = 'replacement-synthetic-password-123';
@@ -92,28 +92,28 @@ final class LocalStaffHelpTest extends TestCase
 
     public function test_expired_and_wrong_email_links_cannot_reset(): void
     {
-        $link = $this->resetLink('psikolog.demo@example.invalid');
+        $link = $this->resetLink('psikolog@jmc.id');
         $body = $link + ['password' => 'new-synthetic-password-123', 'password_confirmation' => 'new-synthetic-password-123'];
-        $this->postJson('/api/auth/reset-password', array_replace($body, ['email' => 'admin.demo@example.invalid']))->assertStatus(422);
+        $this->postJson('/api/auth/reset-password', array_replace($body, ['email' => 'admin@jmc.id']))->assertStatus(422);
         $this->travel(16)->minutes();
         $this->postJson('/api/auth/reset-password', $body)->assertStatus(422);
     }
 
     public function test_recovery_requires_csrf_and_throttles_requests(): void
     {
-        $this->withHeader('X-CSRF-TOKEN', 'wrong')->postJson('/api/auth/forgot-password', ['email' => 'admin.demo@example.invalid'])->assertStatus(419);
+        $this->withHeader('X-CSRF-TOKEN', 'wrong')->postJson('/api/auth/forgot-password', ['email' => 'admin@jmc.id'])->assertStatus(419);
         $this->withHeader('X-CSRF-TOKEN', 'synthetic-help-csrf');
         for ($i = 0; $i < 5; $i++) {
             $this->postJson('/api/auth/forgot-password', ['email' => 'nobody@example.invalid'])->assertStatus(202);
         }
-        $this->postJson('/api/auth/forgot-password', ['email' => 'admin.demo@example.invalid'])->assertStatus(429);
+        $this->postJson('/api/auth/forgot-password', ['email' => 'admin@jmc.id'])->assertStatus(429);
     }
 
     public function test_disabled_or_production_features_fail_closed(): void
     {
         config(['local_demo.enabled' => false]);
         $this->getJson('/api/support/status')->assertNotFound();
-        $this->postJson('/api/auth/forgot-password', ['email' => 'admin.demo@example.invalid'])->assertNotFound();
+        $this->postJson('/api/auth/forgot-password', ['email' => 'admin@jmc.id'])->assertNotFound();
         config(['local_demo.enabled' => true]);
         $this->app['env'] = 'production';
         $this->getJson('/api/support/status')->assertNotFound();
@@ -121,7 +121,7 @@ final class LocalStaffHelpTest extends TestCase
 
     public function test_only_server_demo_identity_sets_preview_without_clinical_permissions(): void
     {
-        $this->postJson('/api/auth/login', ['email' => 'terapis.demo@example.invalid', 'password' => $this->password, 'demo_workspace' => 'admin', 'permissions' => ['security.audit.read']])
+        $this->postJson('/api/auth/login', ['email' => 'terapis@jmc.id', 'password' => $this->password, 'demo_workspace' => 'admin', 'permissions' => ['security.audit.read']])
             ->assertOk()->assertJsonPath('user.demo_workspace', 'tka');
         $this->followBrowserSession();
         $this->getJson('/api/security/audit')->assertForbidden();
@@ -133,7 +133,7 @@ final class LocalStaffHelpTest extends TestCase
     {
         $this->getJson('/api/support/status')->assertJsonPath('online', false);
         $this->postJson('/api/support/messages', ['message' => 'Synthetic help'])->assertStatus(409);
-        $admin = User::where('email', 'admin.demo@example.invalid')->first();
+        $admin = User::where('email', 'admin@jmc.id')->first();
         $this->actingAs($admin, 'web')->postJson('/api/support/presence', ['online' => true])->assertNoContent();
         $this->getJson('/api/support/status')->assertJsonPath('online', true);
         $this->travel(46)->seconds();
@@ -142,7 +142,7 @@ final class LocalStaffHelpTest extends TestCase
 
     public function test_guest_sessions_are_isolated_and_only_admin_can_reply(): void
     {
-        $admin = User::where('email', 'admin.demo@example.invalid')->first();
+        $admin = User::where('email', 'admin@jmc.id')->first();
         $this->actingAs($admin, 'web')->postJson('/api/support/presence', ['online' => true])->assertNoContent();
         Auth::guard('web')->logout();
         Auth::forgetGuards();

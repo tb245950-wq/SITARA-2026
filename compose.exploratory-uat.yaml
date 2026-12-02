@@ -1,0 +1,108 @@
+name: sitara-exploratory-uat
+
+# Isolated full UAT sandbox. Never combine this file with staging/production compose.
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/backend.Dockerfile
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "false"
+      APP_KEY: base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+      APP_URL: http://127.0.0.1:18088
+      DB_CONNECTION: pgsql
+      DB_URL: ""
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_DATABASE: sitara_full_uat_provisional
+      DB_USERNAME: sitara_uat
+      DB_PASSWORD: ${SITARA_EXPLORATORY_UAT_DB_PASSWORD:?Set a disposable local UAT database password}
+      CACHE_STORE: redis
+      SESSION_DRIVER: redis
+      SESSION_DOMAIN: ""
+      SESSION_SECURE_COOKIE: "false"
+      SESSION_SAME_SITE: lax
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ""
+      REDIS_PORT: "6379"
+      SITARA_LOCAL_DEMO: "true"
+      SITARA_PROVISIONAL_DOMAIN_SCHEMA: "true"
+      SITARA_PROVISIONAL_UAT_ENABLED: "true"
+      SITARA_PROVISIONAL_UAT_SYNTHETIC_ONLY: "true"
+    volumes:
+      - ./.local/exploratory-uat-storage:/app/storage/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "php", "/app/bin/healthcheck.php"]
+      interval: 10s
+      timeout: 8s
+      retries: 6
+      start_period: 20s
+    networks: [uat]
+
+  frontend:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/frontend.Dockerfile
+    environment:
+      VITE_SITARA_PROVISIONAL_UAT: "true"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5173').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    networks: [uat]
+
+  postgres:
+    image: postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24
+    user: postgres
+    environment:
+      POSTGRES_DB: sitara_full_uat_provisional
+      POSTGRES_USER: sitara_uat
+      POSTGRES_PASSWORD: ${SITARA_EXPLORATORY_UAT_DB_PASSWORD:?Set a disposable local UAT database password}
+    tmpfs:
+      - /var/lib/postgresql/data:rw,noexec,nosuid,size=1g,uid=70,gid=70,mode=0700
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks: [uat]
+
+  redis:
+    image: redis:7.4-alpine@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499
+    user: redis
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    tmpfs:
+      - /data:rw,noexec,nosuid,size=64m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks: [uat]
+
+  nginx:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/nginx.Dockerfile
+    ports:
+      - "127.0.0.1:18088:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_healthy
+    networks: [uat, edge]
+
+networks:
+  uat:
+    name: sitara-exploratory-uat-private
+    internal: true
+  edge:
+    name: sitara-exploratory-uat-loopback-edge

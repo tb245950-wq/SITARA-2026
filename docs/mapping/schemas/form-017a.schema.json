@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sitara.local/draft/jmc/form-017a-draft.schema.json",
+  "title": "LEMBARAN NILAI – TES ARTIKULASI",
+  "description": "DRAFT / NOT CLINICALLY APPROVED. Source copy: Terapi/Okupasi & Wicara/Wicara/Form Tes Artikulasi.docx. No clinical template activation.",
+  "x-form-code": "FORM-017A",
+  "x-status": "DRAFT / NOT CLINICALLY APPROVED",
+  "x-source-reference": "Terapi/Okupasi & Wicara/Wicara/Form Tes Artikulasi.docx",
+  "x-source-sha256": "18240feb8ebc8fe6ffb2bf68185d69b5bc8db926de7d8d49bf75f5cb714dd691",
+  "x-clinical-approval": "UNAPPROVED",
+  "x-activation-eligible": false,
+  "x-mapping-status": "PROPOSED; REVIEW REQUIRED",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Nama",
+      "x-source-locator": "Header / Keterangan; instrument stimulus words intentionally not extracted",
+      "x-source-reference": "Terapi/Okupasi & Wicara/Wicara/Form Tes Artikulasi.docx",
+      "x-source-sha256": "18240feb8ebc8fe6ffb2bf68185d69b5bc8db926de7d8d49bf75f5cb714dd691",
+      "x-required-status": "Not indicated in source",
+      "x-validation-proposal": "Reference only; item-level instrument content and interpretation excluded pending rights review",
+      "x-clinical-sensitivity": "Speech assessment",
+      "x-database-classification": "External attachment/reference",
+      "x-database-mapping": "external_documents / review metadata proposed; source attachment only",
+      "x-api-field": "content.name",
+      "x-vue-component": "ClinicalFormField",
+      "x-review-status": "NEEDS CLINICAL REVIEW"
+    },
+    "age": {
+      "type": "string",
+      "title": "Umur",
+      "x-source-locator": "Header / Keterangan; instrument stimulus words intentionally not extracted",
+      "x-source-reference": "Terapi/Okupasi & Wicara/Wicara/Form Tes Artikulasi.docx",
+      "x-source-sha256": "18240feb8ebc8fe6ffb2bf68185d69b5bc8db926de7d8d49bf75f5cb714dd691",
+      "x-required-status": "Not indicated in source",
+      "x-validation-proposal": "Reference only; item-level instrument content and interpretation excluded pending rights review",
+      "x-clinical-sensitivity": "Speech assessment",
+      "x-database-classification": "External attachment/reference",
+      "x-database-mapping": "external_documents / review metadata proposed; source attachment only",
+      "x-api-field": "content.age",
+      "x-vue-component": "ClinicalFormField",
+      "x-review-status": "NEEDS CLINICAL REVIEW"
+    },
+    "sex": {
+      "type": "string",
+      "title": "Jenis Kelamin",
+      "x-source-locator": "Header / Keterangan; instrument stimulus words intentionally not extracted",
+      "x-source-reference": "Terapi/Okupasi & Wicara/Wicara/Form Tes Artikulasi.docx",
+      "x-source-sha256": "18240feb8ebc8fe6ffb2bf68185d69b5bc8db926de7d8d49bf75f5cb714dd691",
+      "x-required-status": "Not indicated in source",
+      "x-validation-proposal": "Reference only; item-level instrument content and interpretation excluded pending rights review",
+      "x-clinical-sensitivity": "Speech assessment",
+      "x-database-classification": "External attachment/reference",
+      "x-database-mapping": "external_documents / review metadata proposed; source attachment only",
+      "x-api-field": "content.sex",
+      "x-vue-component": "ClinicalFormField",
+      "x-review-status": "NEEDS CLINICAL REVIEW",
+      "enum": [
+        "L",
+        "P"
+      ],
+      "x-original-options": [
+        "L",
+        "P"
+      ]
+    },
+    "birth_date": {
+      "type": "string",
+      "title": "Tanggal Lahir",
+      "x-source-locator": "Header / Keterangan; instrument stimulus words intentionally not extracted",
+      "x-source-reference": "Terapi/Okupasi & Wicara/Wicara/Form Tes Artikulasi.docx",
+      "x-source-sha256": "18240feb8ebc8fe6ffb2bf68185d69b5bc8db926de7d8d49bf75f5cb714dd691",
+      "x-required-status": "Not indicated in source",
+      "x-validation-proposal": "Reference only; item-level instrument content and interpretation excluded pending rights review",
+      "x-clinical-sensitivity": "Speech assessment",
+      "x-database-classification": "External attachment/reference",
+      "x-database-mapping": "external_documents / review metadata proposed; source attachment only",
+      "x-api-field": "content.birth_date",
+      "x-vue-component": "ClinicalFormField",
+      "x-review-status": "NEEDS CLINICAL REVIEW"
+    },
+    "test_date": {
+      "type": "string",
+      "title": "Tanggal Tes",
+      "x-source-locator": "Header / Keterangan; instrument stimulus words intentionally not extracted",
+      "x-source-reference": "Terapi/Okupasi & Wicara/Wicara/Form Tes Artikulasi.docx",
+      "x-source-sha256": "18240feb8ebc8fe6ffb2bf68185d69b5bc8db926de7d8d49bf75f5cb714dd691",
+      "x-required-status": "Not indicated in source",
+      "x-validation-proposal": "Reference only; item-level instrument content and interpretation excluded pending rights review",
+      "x-clinical-sensitivity": "Speech assessment",
+      "x-database-classification": "External attachment/reference",
+      "x-database-mapping": "external_documents / review metadata proposed; source attachment only",
+      "x-api-field": "content.test_date",
+      "x-vue-component": "ClinicalFormField",
+      "x-review-status": "NEEDS CLINICAL REVIEW"
+    },
+    "examiner": {
+      "type": "string",
+      "title": "Pemeriksa",
+      "x-source-locator": "Header / Keterangan; instrument stimulus words intentionally not extracted",
+      "x-source-reference": "Terapi/Okupasi & Wicara/Wicara/Form Tes Artikulasi.docx",
+      "x-source-sha256": "18240feb8ebc8fe6ffb2bf68185d69b5bc8db926de7d8d49bf75f5cb714dd691",
+      "x-required-status": "Not indicated in source",
+      "x-validation-proposal": "Reference only; item-level instrument content and interpretation excluded pending rights review",
+      "x-clinical-sensitivity": "Speech assessment",
+      "x-database-classification": "External attachment/reference",
+      "x-database-mapping": "external_documents / review metadata proposed; source attachment only",
+      "x-api-field": "content.examiner",
+      "x-vue-component": "ClinicalFormField",
+      "x-review-status": "NEEDS CLINICAL REVIEW"
+    },
+    "result_reference": {
+      "type": "string",
+      "title": "Keterangan / test item result reference",
+      "x-source-locator": "Header / Keterangan; instrument stimulus words intentionally not extracted",
+      "x-source-reference": "Terapi/Okupasi & Wicara/Wicara/Form Tes Artikulasi.docx",
+      "x-source-sha256": "18240feb8ebc8fe6ffb2bf68185d69b5bc8db926de7d8d49bf75f5cb714dd691",
+      "x-required-status": "Not indicated in source",
+      "x-validation-proposal": "Reference only; item-level instrument content and interpretation excluded pending rights review",
+      "x-clinical-sensitivity": "Speech assessment",
+      "x-database-classification": "External attachment/reference",
+      "x-database-mapping": "external_documents / review metadata proposed; source attachment only",
+      "x-api-field": "content.result_reference",
+      "x-vue-component": "ClinicalFormField",
+      "x-review-status": "NEEDS CLINICAL REVIEW"
+    },
+    "correct_mark": {
+      "type": "string",
+      "title": "Benar",
+      "x-source-locator": "Header / Keterangan; instrument stimulus words intentionally not extracted",
+      "x-source-reference": "Terapi/Okupasi & Wicara/Wicara/Form Tes Artikulasi.docx",
+      "x-source-sha256": "18240feb8ebc8fe6ffb2bf68185d69b5bc8db926de7d8d49bf75f5cb714dd691",
+      "x-required-status": "Not indicated in source",
+      "x-validation-proposal": "Reference only; item-level instrument content and interpretation excluded pending rights review",
+      "x-clinical-sensitivity": "Speech assessment",
+      "x-database-classification": "External attachment/reference",
+      "x-database-mapping": "external_documents / review metadata proposed; source attachment only",
+      "x-api-field": "content.correct_mark",
+      "x-vue-component": "ClinicalFormField",
+      "x-review-status": "NEEDS CLINICAL REVIEW",
+      "enum": [
+        "√"
+      ],
+      "x-original-options": [
+        "√"
+      ]
+    },
+    "addition_mark": {
+      "type": "string",
+      "title": "Penambahan",
+      "x-source-locator": "Header / Keterangan; instrument stimulus words intentionally not extracted",
+      "x-source-reference": "Terapi/Okupasi & Wicara/Wicara/Form Tes Artikulasi.docx",
+      "x-source-sha256": "18240feb8ebc8fe6ffb2bf68185d69b5bc8db926de7d8d49bf75f5cb714dd691",
+      "x-required-status": "Not indicated in source",
+      "x-validation-proposal": "Reference only; item-level instrument content and interpretation excluded pending rights review",
+      "x-clinical-sensitivity": "Speech assessment",
+      "x-database-classification": "External attachment/reference",
+      "x-database-mapping": "external_documents / review metadata proposed; source attachment only",
+      "x-api-field": "content.addition_mark",
+      "x-vue-component": "ClinicalFormField",
+      "x-review-status": "NEEDS CLINICAL REVIEW",
+      "enum": [
+        "A"
+      ],
+      "x-original-options": [
+        "A"
+      ]
+    },
+    "distortion_mark": {
+      "type": "string",
+      "title": "Pengkacauan",
+      "x-source-locator": "Header / Keterangan; instrument stimulus words intentionally not extracted",
+      "x-source-reference": "Terapi/Okupasi & Wicara/Wicara/Form Tes Artikulasi.docx",
+      "x-source-sha256": "18240feb8ebc8fe6ffb2bf68185d69b5bc8db926de7d8d49bf75f5cb714dd691",
+      "x-required-status": "Not indicated in source",
+      "x-validation-proposal": "Reference only; item-level instrument content and interpretation excluded pending rights review",
+      "x-clinical-sensitivity": "Speech assessment",
+      "x-database-classification": "External attachment/reference",
+      "x-database-mapping": "external_documents / review metadata proposed; source attachment only",
+      "x-api-field": "content.distortion_mark",
+      "x-vue-component": "ClinicalFormField",
+      "x-review-status": "NEEDS CLINICAL REVIEW",
+      "enum": [
+        "D"
+      ],
+      "x-original-options": [
+        "D"
+      ]
+    },
+    "substitution_mark": {
+      "type": "string",
+      "title": "Penggantian",
+      "x-source-locator": "Header / Keterangan; instrument stimulus words intentionally not extracted",
+      "x-source-reference": "Terapi/Okupasi & Wicara/Wicara/Form Tes Artikulasi.docx",
+      "x-source-sha256": "18240feb8ebc8fe6ffb2bf68185d69b5bc8db926de7d8d49bf75f5cb714dd691",
+      "x-required-status": "Not indicated in source",
+      "x-validation-proposal": "Reference only; item-level instrument content and interpretation excluded pending rights review",
+      "x-clinical-sensitivity": "Speech assessment",
+      "x-database-classification": "External attachment/reference",
+      "x-database-mapping": "external_documents / review metadata proposed; source attachment only",
+      "x-api-field": "content.substitution_mark",
+      "x-vue-component": "ClinicalFormField",
+      "x-review-status": "NEEDS CLINICAL REVIEW",
+      "enum": [
+        "S"
+      ],
+      "x-original-options": [
+        "S"
+      ]
+    },
+    "omission_mark": {
+      "type": "string",
+      "title": "Penghilangan",
+      "x-source-locator": "Header / Keterangan; instrument stimulus words intentionally not extracted",
+      "x-source-reference": "Terapi/Okupasi & Wicara/Wicara/Form Tes Artikulasi.docx",
+      "x-source-sha256": "18240feb8ebc8fe6ffb2bf68185d69b5bc8db926de7d8d49bf75f5cb714dd691",
+      "x-required-status": "Not indicated in source",
+      "x-validation-proposal": "Reference only; item-level instrument content and interpretation excluded pending rights review",
+      "x-clinical-sensitivity": "Speech assessment",
+      "x-database-classification": "External attachment/reference",
+      "x-database-mapping": "external_documents / review metadata proposed; source attachment only",
+      "x-api-field": "content.omission_mark",
+      "x-vue-component": "ClinicalFormField",
+      "x-review-status": "NEEDS CLINICAL REVIEW",
+      "enum": [
+        "O"
+      ],
+      "x-original-options": [
+        "O"
+      ]
+    },
+    "test_result_attachment_reference": {
+      "type": "string",
+      "title": "Pre-test result table attachment/reference",
+      "x-source-locator": "Pre-test table; test items excluded",
+      "x-source-reference": "Terapi/Okupasi & Wicara/Wicara/Form Tes Artikulasi.docx",
+      "x-source-sha256": "18240feb8ebc8fe6ffb2bf68185d69b5bc8db926de7d8d49bf75f5cb714dd691",
+      "x-required-status": "Not indicated in source",
+      "x-validation-proposal": "Opaque protected item response reference; no scoring",
+      "x-clinical-sensitivity": "Clinical",
+      "x-database-classification": "External attachment/reference",
+      "x-database-mapping": "external_documents (proposed)",
+      "x-api-field": "content.test_result_attachment_reference",
+      "x-vue-component": "ClinicalFormField",
+      "x-review-status": "NEEDS CLINICAL REVIEW"
+    }
+  },
+  "required": [],
+  "additionalProperties": false
+}

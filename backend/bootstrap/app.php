@@ -1,5 +1,6 @@
 <?php
 
+use App\Foundation\Admin\ActiveInternalAccount;
 use App\Http\Middleware\RequireCsrfToken;
 use App\Http\Middleware\VerifySessionPassword;
 use App\Security\Audit;
@@ -17,10 +18,17 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $trustedProxies = array_values(array_filter(array_map('trim', explode(',', (string) env('TRUSTED_PROXIES', '')))));
+        if ($trustedProxies !== []) {
+            $middleware->trustProxies(
+                at: $trustedProxies,
+                headers: Request::HEADER_X_FORWARDED_FOR | Request::HEADER_X_FORWARDED_HOST | Request::HEADER_X_FORWARDED_PROTO,
+            );
+        }
         $middleware->statefulApi();
         $middleware->redirectGuestsTo('/login');
         $middleware->web(replace: [PreventRequestForgery::class => RequireCsrfToken::class]);
-        $middleware->web(append: [VerifySessionPassword::class]);
+        $middleware->web(append: [VerifySessionPassword::class, ActiveInternalAccount::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

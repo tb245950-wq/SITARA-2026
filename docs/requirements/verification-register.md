@@ -90,17 +90,18 @@ Sumber: [R02.1](https://app.notion.com/p/8e93179f7dbf82efa005817e7686df5f); last
 
 Sumber: [R02.2](https://app.notion.com/p/7233179f7dbf8387a20c81e6b8d168a0); last edited `2026-09-25T17:59:01.505Z`; SOURCE READ; acceptance lokal **NOT VERIFIED**.
 
-- **Requirement:** Satu pasien memakai satu RM walaupun memiliki banyak layanan/praktisi; RM dibuat/diisukan manual oleh Admin, dapat berstatus pending/issued, dan tidak auto-created dari Intake Submission.
-- **Acceptance criteria:** Submission dapat diverifikasi dan berstatus RM pending; candidate duplicate tidak membuat RM kedua; RM terbit hanya melalui tindakan Admin yang diaudit. Unique key/approver final tetap mengikuti authority.
+- **Requirement (later Product Owner correction, reported by user):** Satu pasien memakai satu RM permanen di semua layanan/praktisi; Intake saja tidak membuat RM; konfirmasi registrasi yang berhasil otomatis menerbitkan RM unik untuk pasien baru atau menggunakan RM yang sudah ada untuk pasien lama. Penerbitan harus atomik, concurrency-safe, idempotent saat retry, dan diaudit. Tidak ada auto-merge atau appointment/payment/clinical-document side effect.
+- **Superseded source wording:** the recovered 2026-09 snapshot said Admin manually issued an RM and represented `pending/issued` RM states. That wording remains a historical source claim but is superseded for the current development baseline by the reported Product Owner correction. Do not implement manual issuance or a pending RM row as the default.
+- **Acceptance criteria:** Intake-only submission creates no Patient/RM; confirmation of a new verified registration commits Patient + one unique RM + audit atomically; retry/concurrent confirmation reuses one RM; existing verified patient reuses existing RM; duplicate candidate remains under manual review; failure rolls back patient/RM/audit; no appointment/payment/document is created. No. RM format, counter scope, gap/reset rules, legacy exceptions, and stable confirmation/idempotency key remain decision-required.
 - **Canonical status:** Requires Refinement
 - **Capability group (as recorded):** R02 Identity & RM
 - **Validation blocker:** O-ADM-01
 - **Decision:** D-003, D-013
 - **Flow:** F01
 - **Evidence IDs (source claims):** E-10-VN, E-18-CHAT-INTAKE, E-18-VN-ADMIN-OPS
-- **Required tests / evidence (expected):** Synthetic duplicate scenarios: pasien baru, pasien lama ditemukan, record lama tidak ditemukan, dan RM pending/issued; negative test bahwa submit web tidak membuat/merge RM otomatis.
+- **Required tests / evidence (expected):** Synthetic scenarios: intake-only creates no RM; successful confirmation of a new patient creates exactly one unique RM; retries/concurrent confirmation reuse that RM; a resolved existing patient reuses its permanent RM; ambiguous duplicate candidates remain for human review and are never auto-merged; failed transaction leaves no partial Patient/RM state; no appointment/payment/clinical-document side effects.
 - **Work items (canonical, bukan pekerjaan lokal):** S04-FS-02
-- **Notes canonical:** Manual/asynchronous RM creation dan penerbitannya oleh Admin sudah dikonfirmasi; state Intake Submission dan RM pending/issued dikunci D-013. Unique key/field serta threshold historical matching vs daftar ulang tetap O-ADM-01.
+- **Notes / decision status:** The old manual-issuer and pending-RM statement is superseded by the reported Product Owner correction. The correction is recorded as conversation-reported, not as a signed canonical validation artifact; do not fabricate source-register approval. O-ADM-01 still governs duplicate/re-register criteria. Physical PK/FK, No. RM format and generator, idempotency subject, audit shape and historical exception still need approval.
 - **Decision links:** [source 1](https://app.notion.com/p/ed53179f7dbf82dd80db81c6254e0bcb), [source 2](https://app.notion.com/p/f5e3179f7dbf83ca856201a975ebe6c5)
 - **Validation links:** [source 1](https://app.notion.com/p/f783179f7dbf8302a4d801f616b9fd9d)
 - **Evidence links:** [source 1](https://app.notion.com/p/a423179f7dbf83b9be6981c78cf2b17d), [source 2](https://app.notion.com/p/a493179f7dbf83f8b99001b5b0a9eecb), [source 3](https://app.notion.com/p/6473179f7dbf8277a4270129dc02f6f2)

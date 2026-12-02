@@ -1,5 +1,7 @@
 # Phase 4 — Requirements Recovery & Patient Identity/Intake Design
 
+> **Catatan aturan terbaru (2026-11-06):** Pernyataan di bawah mengenai penerbitan RM manual oleh Admin menggambarkan snapshot sumber historis. Aturan itu telah digantikan untuk pengembangan saat ini oleh klarifikasi Product Owner yang dilaporkan pengguna. Lihat [paket keputusan fisik S04](../decisions/S04-PHYSICAL-DATABASE-CONTRACT-APPROVAL.md). Klarifikasi ini belum menyetujui skema fisik.
+
 2026-10-20. Otorisasi: APPROVED WITH CONDITIONS. **Status keseluruhan: PARTIAL/BLOCKED.** Phase 4A recovery selesai; Phase 4B menghasilkan bounded draft bersumber; Phase 4C tidak dijalankan karena gate review, data rules dan patient access belum terpenuhi. **37/37 sumber FR terbaca; acceptance implementasi lokal seluruh 37 FR tetap NOT VERIFIED.** Tidak ada perubahan status canonical Notion.
 
 ## Baseline dan batas eksekusi

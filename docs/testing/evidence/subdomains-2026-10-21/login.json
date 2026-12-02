@@ -1,0 +1,56 @@
+[
+  {
+    "host": "dev.sitaradev.my.id",
+    "email": "admin@jmc.id",
+    "workspace": "admin",
+    "login": "PASS",
+    "reload": "PASS",
+    "logout": "PASS",
+    "hostOnlyCookie": true
+  },
+  {
+    "host": "dev.sitaradev.my.id",
+    "email": "terapis@jmc.id",
+    "workspace": "tka",
+    "login": "PASS",
+    "reload": "PASS",
+    "logout": "PASS",
+    "hostOnlyCookie": true
+  },
+  {
+    "host": "dev.sitaradev.my.id",
+    "email": "psikolog@jmc.id",
+    "workspace": "psychologist",
+    "login": "PASS",
+    "reload": "PASS",
+    "logout": "PASS",
+    "hostOnlyCookie": true
+  },
+  {
+    "host": "staging.sitaradev.my.id",
+    "email": "admin@jmc.id",
+    "workspace": "admin",
+    "login": "PASS",
+    "reload": "PASS",
+    "logout": "PASS",
+    "hostOnlyCookie": true
+  },
+  {
+    "host": "staging.sitaradev.my.id",
+    "email": "terapis@jmc.id",
+    "workspace": "tka",
+    "login": "PASS",
+    "reload": "PASS",
+    "logout": "PASS",
+    "hostOnlyCookie": true
+  },
+  {
+    "host": "staging.sitaradev.my.id",
+    "email": "psikolog@jmc.id",
+    "workspace": "psychologist",
+    "login": "PASS",
+    "reload": "PASS",
+    "logout": "PASS",
+    "hostOnlyCookie": true
+  }
+]
