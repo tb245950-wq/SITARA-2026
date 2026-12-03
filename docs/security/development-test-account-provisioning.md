@@ -16,16 +16,20 @@ The seeder does not create clinical-document access. It preserves an existing ma
 
 ## Safe local command
 
-Run from `backend/` after the verified development database and RBAC migrations are present. Verify the target first:
+Each developer chooses a private local password. The password is not committed, and the three accounts created by this seeder all use that same password. It must be 12–128 characters. Do not add it to `.env.example`, source files, or chat messages.
+
+For the repository's Docker Compose setup, start the local stack and run from the workspace root. Verify the target first, then enter the password at the hidden prompt:
 
 ```sh
-php artisan foundation:verify-development
-read -r -s -p 'Development test password: ' SITARA_TEST_ACCOUNT_PASSWORD
+docker compose exec -T backend php artisan foundation:verify-development
+read -r -s -p 'Choose a local password (12+ characters): ' SITARA_TEST_ACCOUNT_PASSWORD
 printf '\n'
 export SITARA_TEST_ACCOUNT_PASSWORD
-export SITARA_ALLOW_TEST_ACCOUNT_PROVISIONING=1
-php artisan db:seed --class='Database\Seeders\DevelopmentTestAccountsSeeder'
-unset SITARA_TEST_ACCOUNT_PASSWORD SITARA_ALLOW_TEST_ACCOUNT_PROVISIONING
+docker compose exec -T \
+  -e SITARA_TEST_ACCOUNT_PASSWORD \
+  -e SITARA_ALLOW_TEST_ACCOUNT_PROVISIONING=1 \
+  backend php artisan db:seed --class='Database\Seeders\DevelopmentTestAccountsSeeder'
+unset SITARA_TEST_ACCOUNT_PASSWORD
 ```
 
-The prompt input is not echoed, and the seeder never prints the password. Do not enable this opt-in or use these shared test credentials in staging or production. To explicitly reset passwords for existing matching test accounts, set `SITARA_RESET_TEST_ACCOUNT_PASSWORDS=1` for that invocation only.
+The prompt input is not echoed, and the seeder never prints the password. Repeat this on each developer's machine; each may choose a different password. The seeder preserves an existing matching account and password by default. If you intentionally need to change all three local passwords, add `-e SITARA_RESET_TEST_ACCOUNT_PASSWORDS=1` to that one `docker compose exec` invocation. Do not use this opt-in or these test accounts in staging or production.

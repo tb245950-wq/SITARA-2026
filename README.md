@@ -19,6 +19,8 @@ python3 infrastructure/docker/smoke.py
 
 Setup membuat `.env` mode 0600 dengan APP_KEY dan password DB acak. File yang sudah ada tidak ditimpa. Jangan commit `.env` atau menyalin kredensial ke laporan. `.env.example` hanya template tanpa secret. Untuk port berbeda, ubah SITARA_HTTP_PORT, APP_URL, CORS_ALLOWED_ORIGINS di `.env` secara konsisten dan berikan SITARA_HTTP_PORT ke smoke script. Password DB harus tetap sama selama volume dipakai; perubahan `.env` tidak merotasi password volume PostgreSQL yang sudah ada.
 
+Untuk membuat akun login lokal admin klinik, terapis, dan psikolog dengan password pilihan masing-masing developer, ikuti [panduan provisioning akun development](docs/security/development-test-account-provisioning.md). Password akun tidak dibagikan lewat Git.
+
 Buka `http://127.0.0.1:18080`. Hanya Nginx yang publish port, di 127.0.0.1. Dari komputer lokal gunakan SSH tunnel ke server development, misalnya `ssh -L 18080:127.0.0.1:18080 developer@server`, lalu buka URL loopback lokal. Tidak ada deployment publik/TLS/tunnel publik yang disiapkan.
 
 Backend/frontend disalin ke image agar dependency tidak tertimpa mount. Setelah perubahan source jalankan `docker compose build backend frontend` lalu `docker compose up -d --wait`. Tidak ada startup script yang menjalankan migration. PostgreSQL dan Redis memakai named volumes dengan prefix project `sitara-independent`; tidak berbagi dengan aplikasi lain.
