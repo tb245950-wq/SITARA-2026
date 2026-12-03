@@ -11,6 +11,8 @@ services:
     build:
       context: .
       dockerfile: infrastructure/docker/frontend.production.Dockerfile
+      args:
+        VITE_SITARA_HIDE_LOGIN_WORKSPACE: "true"
   nginx:
     image: sitaradev-production/nginx:${SITARA_PRODUCTION_BUILD_TAG:?Set a unique local build tag}
     build:

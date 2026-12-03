@@ -1,0 +1,11 @@
+# Add this overlay when the SITARA tunnel also serves the production hostname.
+services:
+  cloudflared:
+    networks:
+      internal:
+      production_ingress:
+
+networks:
+  production_ingress:
+    external: true
+    name: sitara-production_ingress

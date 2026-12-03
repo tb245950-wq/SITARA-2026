@@ -1,5 +1,5 @@
 FROM composer:2@sha256:af98f42dfff7c68ba8d53c2164fd9fde1087b7d449514baa38c418b1f6bc4bac AS composer
-FROM php:8.4-fpm-alpine@sha256:78cd8de9970a9cd6ff4d98860a94eb5bf37dd2d5776b4785562dbfad01c29d5a
+FROM php:8.5.13-fpm-alpine@sha256:51414d5291758fe27f58a64c7e8a078465d32cc7dcef7bda803f5b36019802e0
 RUN apk add --no-cache libpq libzip oniguruma sqlite-libs \
     && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS libpq-dev libzip-dev oniguruma-dev sqlite-dev linux-headers \
     && docker-php-ext-install pdo_pgsql pdo_sqlite mbstring zip pcntl \

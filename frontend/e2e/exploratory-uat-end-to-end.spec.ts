@@ -783,7 +783,7 @@ test.describe('SITARA isolated exploratory UAT', () => {
     await appointmentFilters.getByLabel('Pasien DEMO').fill(patient.demo_code)
     await appointmentFilters.getByRole('button', { name: 'Terapkan filter' }).click()
     await page.getByRole('button', { name: 'Daftar janji' }).click()
-    await expect(page.locator('tr').filter({ hasText: `SYN-PAT-${patient.id}` }).filter({ hasText: 'present' })).toBeVisible()
+    await expect(page.getByTestId(`appointment-${attended!.id}`)).toContainText(attended!.attendance!)
     await page.getByRole('button', { name: 'Paket terapi' }).click()
     await page.getByLabel('Layanan sintetis').selectOption(String(service.id))
     const catalogCode = `E2E-${Date.now()}`

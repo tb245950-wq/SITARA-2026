@@ -1,0 +1,117 @@
+name: sitara-production
+
+x-runtime: &runtime
+  restart: unless-stopped
+  logging:
+    driver: local
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  backend:
+    <<: *runtime
+    image: sitaradev-production/backend:${SITARA_PRODUCTION_BUILD_TAG:?Set the reviewed production build tag}
+    pull_policy: never
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: https://sitaradev.my.id
+      APP_KEY: ${PRODUCTION_APP_KEY:?Set the production application key}
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres
+      DB_DATABASE: sitara_production
+      DB_USERNAME: sitara_app
+      DB_PASSWORD: ${PRODUCTION_DB_APP_PASSWORD:?Set the production runtime database password}
+      DB_CONNECT_TIMEOUT: "3"
+      REDIS_HOST: redis
+      REDIS_TIMEOUT: "2"
+      REDIS_READ_TIMEOUT: "2"
+      CACHE_STORE: redis
+      QUEUE_CONNECTION: redis
+      SESSION_DRIVER: redis
+      SESSION_COOKIE: sitara_production_session
+      SESSION_SECURE_COOKIE: "true"
+      SANCTUM_STATEFUL_DOMAINS: sitaradev.my.id
+      CORS_ALLOWED_ORIGINS: https://sitaradev.my.id
+      LOG_CHANNEL: stderr
+      MAIL_MAILER: log
+      SITARA_DEPLOYMENT_TARGET: production
+    volumes:
+      - ./infrastructure/docker/php.production.ini:/usr/local/etc/php/conf.d/zz-sitara-production.ini:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, php, /app/bin/healthcheck.php]
+      interval: 10s
+      timeout: 8s
+      retries: 6
+    networks: [application, data]
+  frontend:
+    <<: *runtime
+    image: sitaradev-production/frontend:${SITARA_PRODUCTION_BUILD_TAG:?Set the reviewed production build tag}
+    pull_policy: never
+    healthcheck:
+      test: [CMD, wget, -q, --spider, 'http://127.0.0.1:5173/']
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    networks: [application]
+  postgres:
+    <<: *runtime
+    image: postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24
+    user: postgres
+    environment:
+      POSTGRES_DB: sitara_production
+      POSTGRES_USER: sitara_owner
+      POSTGRES_PASSWORD: ${PRODUCTION_DB_OWNER_PASSWORD:?Set the production database owner password}
+      PRODUCTION_DB_APP_PASSWORD: ${PRODUCTION_DB_APP_PASSWORD:?Set the production runtime database password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/database/production-init.sh:/docker-entrypoint-initdb.d/10-sitara-app.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks: [data]
+  redis:
+    <<: *runtime
+    image: redis:7.4-alpine@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499
+    user: redis
+    command: [redis-server, --appendonly, 'yes']
+    volumes: [redis_data:/data]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks: [data]
+  production-origin:
+    <<: *runtime
+    image: sitaradev-production/nginx:${SITARA_PRODUCTION_BUILD_TAG:?Set the reviewed production build tag}
+    pull_policy: never
+    ports:
+      - '127.0.0.1:18090:8080'
+    depends_on:
+      backend: {condition: service_healthy}
+      frontend: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, wget, -q, --spider, 'http://127.0.0.1:8080/api/health']
+      interval: 10s
+      timeout: 8s
+      retries: 6
+    networks:
+      application:
+      ingress:
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  application:
+  data:
+    internal: true
+  ingress:

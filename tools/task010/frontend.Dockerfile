@@ -5,6 +5,7 @@ USER node
 COPY --chown=node:node frontend/package*.json ./
 RUN npm ci --no-audit --no-fund
 COPY --chown=node:node frontend/ ./
+COPY --chown=node:node docs/mapping/schemas/ /docs/mapping/schemas/
 RUN test -f src/router.ts && test -f task006/Admin.vue && test -f task007/routes.ts \
     && node -e "const v=process.versions.node.split('.').map(Number); if (v[0] !== 22 || v[1] < 18) process.exit(1)" \
     && node -e "if (!require('node:fs').readFileSync('src/router.ts', 'utf8').includes('...adminRoutes')) process.exit(1)" \
