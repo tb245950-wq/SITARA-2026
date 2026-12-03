@@ -1,0 +1,14 @@
+# Deploy an existing, verified build without replacing staging data services.
+services:
+  backend:
+    image: ${STAGING_BACKEND_IMAGE:?Set the verified staging backend image}
+    pull_policy: never
+    environment:
+      TRUSTED_PROXIES: ${STAGING_TRUSTED_PROXIES:?Set the verified staging ingress proxy address}
+      SESSION_BLOCK: "true"
+  frontend:
+    image: ${STAGING_FRONTEND_IMAGE:?Set the verified staging frontend image}
+    pull_policy: never
+  nginx:
+    image: ${STAGING_NGINX_IMAGE:?Set the verified staging Nginx image}
+    pull_policy: never

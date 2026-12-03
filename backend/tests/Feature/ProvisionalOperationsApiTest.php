@@ -451,7 +451,7 @@ final class ProvisionalOperationsApiTest extends TestCase
     {
         // Fix the test clock at midday so the appointment and report period
         // share a date even when the suite runs near UTC midnight.
-        CarbonImmutable::setTestNow('2026-11-12 12:00:00');
+        CarbonImmutable::setTestNow(CarbonImmutable::now()->setTime(12, 0));
         $this->actingAs($this->admin, 'sanctum');
         $today = now()->toDateString();
         $before = $this->getJson('/api/provisional-uat/reports/operations?from='.$today.'&to='.$today)
@@ -1723,7 +1723,7 @@ final class ProvisionalOperationsApiTest extends TestCase
 
     public function test_package_expiry_date_is_inclusive_and_consumption_closes_the_following_day(): void
     {
-        CarbonImmutable::setTestNow('2026-11-12 12:00:00');
+        CarbonImmutable::setTestNow(CarbonImmutable::now()->setTime(12, 0));
 
         try {
             $todayAppointment = $this->appointment(now()->subHours(3)->startOfMinute()->toIso8601String());

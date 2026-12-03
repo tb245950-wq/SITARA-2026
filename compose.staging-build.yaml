@@ -9,6 +9,8 @@ services:
     build:
       context: .
       dockerfile: infrastructure/docker/frontend.production.Dockerfile
+      args:
+        VITE_SITARA_STAGING_LOGIN_ACCOUNTS: "true"
     healthcheck:
       test: [CMD, wget, -q, --spider, 'http://127.0.0.1:5173/']
       interval: 10s

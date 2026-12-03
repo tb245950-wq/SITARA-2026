@@ -22,6 +22,8 @@ for directory in ['backend', 'frontend', 'tools/task010']:
         if path.name.startswith(('id_rsa', 'id_ed25519')): continue
         if path.suffix in {'.log', '.tsbuildinfo', '.pem', '.key', '.p12', '.pfx', '.dump', '.bak', '.sqlite', '.sqlite3', '.sql'}: continue
         files.append(relative)
+files += [path.relative_to(root) for path in (root / 'docs/mapping/schemas').glob('*.schema.json')
+          if path.is_file() and not path.is_symlink()]
 files += [Path('infrastructure/docker/php.ini'), Path('infrastructure/docker/php-fpm.conf'),
           Path('docker-compose.yml'), Path('compose.development-images.yaml')]
 manifest = {str(path): hashlib.sha256((root / path).read_bytes()).hexdigest() for path in sorted(set(files))}

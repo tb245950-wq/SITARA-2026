@@ -90,7 +90,11 @@ final class ProvisionalClinicalOperationsTest extends TestCase
             'code' => 'UAT-THERAPY-NOTE', 'name' => 'Synthetic approved therapy note', 'mapping_status' => 'confirmed',
             'approval_status' => 'approved', 'status' => 'active', 'created_at' => now(), 'updated_at' => now(),
         ]);
-        $version = DB::table('template_versions')->where('clinical_document_template_id', $templateId)->where('version', 'uat-1')->first();
+        $version = DB::table('template_versions')
+            ->where('clinical_document_template_id', $templateId)
+            ->whereIn('version', ['uat-1', 'synthetic-1'])
+            ->orderByDesc('version')
+            ->first();
         if (! $version) {
             $definition = json_encode(['sections' => ['Session'], 'field_order' => ['session_summary', 'next_step'],
                 'field_schema' => [

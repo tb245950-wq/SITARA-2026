@@ -1,0 +1,53 @@
+{
+  "candidate": "dev06-20261202T142416Z",
+  "base_git_commit": "e0c39cd7017c9fceebe4bc51e84527de9918f60b",
+  "source_sha256": "ab3a6ae3c05fa26ebf6a5be35a7516bca3f201fe769a765a2efaf370f366c5fa",
+  "source_files": 395,
+  "source_paths": [
+    ".dockerignore",
+    "backend",
+    "frontend",
+    "compose.staging.yaml",
+    "compose.staging-build.yaml",
+    "docs/mapping/schemas",
+    "infrastructure/docker/backend.Dockerfile",
+    "infrastructure/docker/frontend.production.Dockerfile",
+    "infrastructure/docker/nginx.Dockerfile",
+    "infrastructure/docker/php.ini",
+    "infrastructure/docker/php-fpm.conf",
+    "infrastructure/nginx"
+  ],
+  "source_hash_method": "SHA-256 of sorted lines: file SHA-256, two spaces, repository-relative path, newline. Files from git ls-files -c -o --exclude-standard under source_paths. Regular non-symlink files only.",
+  "images": {
+    "backend": {
+      "local_ref": "sitara-staging/backend:dev06-20261202T142416Z",
+      "digest": "sha256:c7a62896eafba7c15914dc19f1a587f1fd14e86fb836c57626d4d5f565cb8b85"
+    },
+    "frontend": {
+      "local_ref": "sitara-staging/frontend:dev06-20261202T142416Z",
+      "digest": "sha256:82f634e7180252bb4551e50b4284ac8b7810841884a8abb94a6cbd16785d8afc"
+    },
+    "nginx": {
+      "local_ref": "sitara-staging/nginx:dev06-20261202T142416Z",
+      "digest": "sha256:b7655a64f8393217dcc83b4c3ee197b87318ecaac6abf38e1918410081766b93"
+    }
+  },
+  "migration_manifest": "../../reports/DEV-01-MIGRATION-BASELINE.md",
+  "migration_sha256": {
+    "backend/database/migrations/framework/2026_10_20_000001_create_failed_jobs_table.php": "5369032ed998bfb547758902e00aa7c4a7518f7405979f54900f447d7992db35",
+    "backend/database/migrations/auth/2026_10_20_000002_create_auth_foundation.php": "8068827e07f743552cbfb42c5f2a1734934113a83dd1fffa79e0ba81f47d9066",
+    "backend/database/migrations/admin/2026_10_22_000003_create_technical_admin_foundation.php": "3d58a5fb44d08f7dd3472d28e06493820013b4dc16151409b78dc28719978e32",
+    "backend/database/migrations/clinical/2026_11_05_000001_create_clinical_template_registry.php": "53057fcd0bb94ba9bc49dd61131b32a0785d057ca141f47f6e687cefa1c5100d",
+    "backend/database/migrations/patient/2026_11_06_000001_create_patients_table.php": "562d31940724ca1b72b7b78ff36f0f516d175c2706ccd0d3e59b81236c8180b1",
+    "backend/database/migrations/patient/2026_11_06_000002_create_rm_records_table.php": "23392f9e565af7f78dee1f4c8da1e13345b743a6793c1f2323521fba549368ad",
+    "backend/database/migrations/patient/2026_11_06_000003_create_patient_registration_foundation.php": "64be197f5de046e3a966520c6e2ab8fdb9e160d2fce66218fa332049639c3ccd",
+    "backend/database/migrations/admin/2026_11_06_000004_add_admin_klinik_registration_permission.php": "a12dbb32153c29bc5c7592d6b0e6f2ff1f8311ad67bec27d96003339c9d9bd45",
+    "backend/database/migrations/admin/2026_11_06_000005_add_therapist_and_psychologist_roles.php": "98cb12415d1aee8b41d65e0f078aab25717fe9d3de627774bf26772e8183bd7c",
+    "backend/database/migrations/admin/2026_11_06_000006_expand_admin_klinik_registration_permissions.php": "3b95b008dfb64e1e27a668c05de4e523761757508073d09250982673af284964",
+    "backend/database/migrations/patient/2026_11_06_000007_extend_patient_intake_registration.php": "290c86adf4f98a7b64f3e25b638ab4600fc6c055d839e5ad0cd8f8e943dbceac",
+    "backend/database/migrations/admin/2026_11_08_000008_add_patient_directory_permission.php": "46263377d9cbe257d846d460a0e3dcd3f1ecdadfce52c529436fa9c534194cf8",
+    "backend/database/migrations/auth/2026_11_08_000009_add_audit_entity_reference.php": "91fae46848c5d8eefd7a6ef7ea91d081d5a4003bf6f7db82d1d50c6e5fca2a48",
+    "backend/database/migrations/admin/2026_11_08_000010_grant_service_catalog_read.php": "9ccd2f67b8557fd2c19ff47e62ddbd728dc1ff505536c14da6cfc439bf436d06",
+    "backend/database/migrations/patient/2026_11_10_000012_reconcile_admin_klinik_patient_service_read.php": "60bc96caf8f258f9c37b761d8d20c4db016323b4e4656ccdde4271bb1317a59a"
+  }
+}

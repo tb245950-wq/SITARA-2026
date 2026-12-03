@@ -10,7 +10,31 @@ import StateMessage from '../components/StateMessage.vue'
 const auth = useAuth(), route = useRoute(), router = useRouter()
 const email = ref(''), password = ref('')
 const showPassword = ref(false)
-const workspaceChoice = ref<'admin' | 'tka' | 'psychologist' | ''>('')
+const showWorkspaceChoice = import.meta.env.VITE_SITARA_HIDE_LOGIN_WORKSPACE !== 'true'
+type Workspace = 'admin' | 'tka' | 'psychologist'
+const workspaceChoice = ref<Workspace | ''>('')
+const accountPrefix = import.meta.env.VITE_SITARA_STAGING_LOGIN_ACCOUNTS === 'true'
+  ? 'stg03.'
+  : import.meta.env.DEV ? '' : null
+const accountNames: Record<Workspace, string> = {
+  admin: 'admin',
+  tka: 'terapis',
+  psychologist: 'psikolog',
+}
+
+function selectWorkspace(workspace: Workspace) {
+  if (accountPrefix === null) {
+    workspaceChoice.value = workspaceChoice.value === workspace ? '' : workspace
+    return
+  }
+  const accountEmail = `${accountPrefix}${accountNames[workspace]}@sitara.test`
+  if (email.value !== accountEmail) {
+    password.value = ''
+    showPassword.value = false
+  }
+  email.value = accountEmail
+  workspaceChoice.value = workspace
+}
 const connectionError = ref('')
 const roleChoices = [
   { id: 'admin', label: 'Admin Klinik' },
@@ -19,12 +43,13 @@ const roleChoices = [
 ] as const
 const isExpired = computed(() => Boolean(route.query.expired))
 const isDenied = computed(() => Boolean(route.query.denied))
-async function submit() {
+async function submit(event: SubmitEvent) {
   connectionError.value = ''
   try {
-    await auth.login(email.value, password.value)
+    const fields = new FormData(event.currentTarget as HTMLFormElement)
+    await auth.login(String(fields.get('username') ?? ''), String(fields.get('password') ?? ''))
     const actualWorkspace = auth.user?.demo_workspace
-    if (workspaceChoice.value && actualWorkspace && workspaceChoice.value !== actualWorkspace) {
+    if (showWorkspaceChoice && workspaceChoice.value && actualWorkspace && workspaceChoice.value !== actualWorkspace) {
       await auth.logout()
       connectionError.value = 'Akun ini tidak memiliki akses ke area kerja yang dipilih.'
       return
@@ -44,13 +69,13 @@ async function submit() {
   <StateMessage v-else-if="isDenied" kind="error">Akun Anda tidak diizinkan membuka halaman tersebut. Masuk dengan akun yang sesuai atau hubungi administrator.</StateMessage>
   <StateMessage v-if="connectionError" kind="error">{{ connectionError }}</StateMessage>
   <form @submit.prevent="submit" :aria-busy="auth.loading">
-    <fieldset class="workspace-choice" :disabled="auth.loading"><legend>Area kerja <span>(opsional)</span></legend><div class="workspace-choice-options"><button v-for="choice in roleChoices" :key="choice.id" type="button" :aria-pressed="workspaceChoice === choice.id" :class="{ selected: workspaceChoice === choice.id }" @click="workspaceChoice = workspaceChoice === choice.id ? '' : choice.id">{{ choice.label }}</button></div><small>Akses akhir tetap ditentukan oleh akun dan izin server.</small></fieldset>
+    <fieldset v-if="showWorkspaceChoice" class="workspace-choice" :disabled="auth.loading"><legend>Area kerja <span>(opsional)</span></legend><div class="workspace-choice-options"><button v-for="choice in roleChoices" :key="choice.id" type="button" :aria-pressed="workspaceChoice === choice.id" :class="{ selected: workspaceChoice === choice.id }" @click="selectWorkspace(choice.id)">{{ choice.label }}</button></div><small>{{ accountPrefix === null ? 'Akses akhir tetap ditentukan oleh akun dan izin server.' : 'Pilih akun uji untuk mengisi email. Gunakan pengelola kata sandi atau isi kata sandi akun.' }}</small></fieldset>
     <FormField id="email" label="Email" icon="/assets/jmc/login-imgMail.svg">
-      <input id="email" v-model="email" type="email" autocomplete="username" placeholder="nama@admin.jmc.id" maxlength="254" required :disabled="auth.loading" :aria-describedby="auth.error ? 'login-error' : undefined">
+      <input id="email" name="username" v-model="email" @input="workspaceChoice = ''" type="email" autocomplete="username" placeholder="nama@admin.jmc.id" maxlength="254" required :disabled="auth.loading" :aria-describedby="auth.error ? 'login-error' : undefined">
     </FormField>
     <div class="password-group">
       <FormField id="password" label="Kata Sandi" icon="/assets/jmc/login-imgLock.svg">
-        <input id="password" v-model="password" :type="showPassword ? 'text' : 'password'" autocomplete="current-password" placeholder="Masukkan kata sandi" maxlength="1024" required :disabled="auth.loading" :aria-describedby="auth.error ? 'login-error' : undefined">
+        <input id="password" name="password" v-model="password" :type="showPassword ? 'text' : 'password'" autocomplete="current-password" placeholder="Masukkan kata sandi" maxlength="1024" required :disabled="auth.loading" :aria-describedby="auth.error ? 'login-error' : undefined">
         <button type="button" class="password-toggle" :aria-label="showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'" :aria-pressed="showPassword" :disabled="auth.loading" @click="showPassword = !showPassword"><img src="/assets/jmc/login-imgEye.svg" alt=""></button>
       </FormField>
       <RouterLink to="/forgot-password" class="text-action forgot">Lupa kata sandi?</RouterLink>
