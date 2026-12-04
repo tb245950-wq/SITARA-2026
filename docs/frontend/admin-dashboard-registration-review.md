@@ -1,10 +1,10 @@
 # SITARA — Catatan review frontend Admin Klinik
 
-Usulan judul PR **Rapikan Dashboard Admin dan alur Pendaftaran**
+Usulan judul PR **Refine the Admin Clinic workspace**
 
-Branch kerja `frontend` · Baseline lokal `96c186c` · Lingkungan uji Dev lokal `127.0.0.1:18080`
+Branch kerja `frontend` · Baseline perubahan `96c186c` · Audit 5 Desember 2026
 
-Perubahan ini memudahkan Admin Klinik memulai pekerjaan dari dashboard, menemukan pendaftaran, dan memeriksa data. Kedua halaman tetap menggunakan `AppLayout`, Instrument Sans, serta rute dan API SITARA yang sudah ada.
+Perubahan ini merapikan alur kerja Admin Klinik dari Dashboard, Pendaftaran, dan Pasien hingga navigasi dan judul modul lain. Ringkasan ini mencocokkan riwayat chat **UI/UX - SITARA2026** dengan commit dan diff lokal. Halaman memakai `AppLayout`, Instrument Sans, serta rute dan API SITARA yang sudah ada.
 
 ## 1. Dashboard Admin Klinik
 
@@ -52,71 +52,130 @@ Rute `/admin/registrations` · File utama [AdminRegistrations.vue](../../fronten
 - Gunakan komponen bersama untuk kedua formulir. Dropdown mencakup jenis kelamin, agama atau kepercayaan, dan pendidikan. Formulir Anak juga memakai kewarganegaraan. Formulir Dewasa juga memakai status pernikahan dan hubungan penanggung jawab. [RegistrationIntakeField.vue](../../frontend/src/components/RegistrationIntakeField.vue)
 - Pilihan opsi server tetap menjadi acuan untuk kolom yang dibatasi. Untuk kolom teks bebas, **Lainnya** membuka kolom tambahan dan yang dikirim adalah teks yang ditulis. **Belum diisi** mewakili nilai kosong pada kolom opsional. Nilai lama tetap ditampilkan sampai Admin mengubahnya.
 
-## 3. Bagian yang menunggu fullstack
+## 3. Pasien
 
-- Sumber **Janji hari ini** dan data untuk hambatan tambahan seperti bentrok jadwal atau kendala rekam medis perlu ditentukan bersama fullstack.
-- **Perlu informasi** dan **Ditarik** belum didukung API daftar. Panel memberi keterangan bahwa permintaan informasi belum tersedia. **Kandidat ganda** memerlukan hasil pencocokan per pendaftaran sebelum dapat ditampilkan di tabel. Aksi **Bandingkan** saat ini berada di panel setelah pencarian kandidat melalui alur demo UAT.
-- Daftar pilihan baku baru di server, penyeragaman data lama, dan perubahan aturan penerbitan nomor rekam medis berada di luar patch UI ini. Diff lokal untuk `backend/`, Compose, dan manifest dependensi frontend kosong.
+### Daftar Pasien
 
-## 4. Bukti uji dan fokus review
+Rute `/admin/patients` · [AdminPatients.vue](../../frontend/src/views/AdminPatients.vue)
 
-- `npm test` lulus **53 tes**. Mode provisional UAT untuk `tests/admin-registrations.test.ts` lulus **10 tes**. `npm run build` dan `git diff --check` lulus.
-- Dashboard Dev menampilkan **18 perlu diperiksa, 22 total pendaftaran, 50 pasien, dan 5 layanan**, sesuai respons API saat diuji. Keempat pintasan, formulir Input, fokus keyboard, serta susunan 4/2/1 kolom pada **1440/768/390 px** lulus. Kondisi antrean kosong dan API kesiapan gagal diuji dengan respons simulasi di browser. Aksi **Coba lagi** berhasil memuat kembali status.
-- Pada Dev lokal, alur Pendaftaran diuji dengan **22 data sintetis** pada lebar **1440, 768, dan 390 px**. Pemeriksaan meliputi pilihan 5/10 baris, rentang halaman, navigasi keyboard, reset halaman saat ganti filter, aksi **Periksa** dan **Lihat detail**, serta pengembalian fokus setelah Escape.
-- Tes komponen mencakup tautan langsung dan ID tidak ditemukan, pemuatan daftar, akses ditolak, dropdown Anak dan Dewasa, nilai lama, Batal, dan payload penyimpanan. Skenario E2E yang berubah juga menyesuaikan label dan kontrol UI. Status hasil uji di sini berlaku untuk Dev lokal dan tes frontend.
+- Gunakan judul dan tombol utama dengan pola yang sama seperti Pendaftaran. **＋ Tambah pasien** membuka formulir pendaftaran yang ada lewat `/admin/registrations?new=1`.
+- Tampilkan nama pasien langsung dengan huruf tebal, tanpa foto atau lingkaran inisial. Biarkan nama panjang turun baris. Aksi **Lihat detail** rata kanan dan membuka laporan pasien.
+- Samakan footer dengan Pendaftaran. Tampilkan 10 pasien secara bawaan atau 5 berdasarkan pilihan, nomor halaman, tombol sebelumnya dan berikutnya, serta rentang hasil. Pencarian, filter nomor rekam medis, dan perubahan jumlah baris kembali ke halaman 1.
+- Gunakan parameter `page`, `per_page`, `search`, dan `rm_status` pada `/api/admin/patients`. Tampilkan keadaan memuat, hasil kosong, dan tombol **Coba lagi** saat pemuatan gagal. Kontak utama, layanan aktif, dan formulir awal di tabel masih memakai tanda kosong.
 
-## 5. Alur commit dan push
+### Detail Pasien
 
-Jalankan dari root repo. Branch aktif saat audit adalah `frontend`. Branch lokal dan ref lokal `origin/frontend` saat itu sama-sama menunjuk `96c186c` dan staging area kosong. Periksa ulang posisi remote sebelum memulai.
+Rute `/admin/patients/:patientId/report` · [AdminPatientReport.vue](../../frontend/src/views/AdminPatientReport.vue)
+
+- Pertahankan nama pasien sebagai judul. Rapikan padding dan jarak antarpanel, dengan jarak 20 px di desktop dan 16 px di ponsel. Gunakan aksen biru untuk tab aktif dan tombol **Janji & kehadiran** yang membuka halaman kesiapan jadwal.
+- Pulihkan gaya lama **Kembali ke daftar pasien** berupa tombol putih dengan garis tepi tipis dan teks gelap. Aksi **Edit data** tetap nonaktif.
+- Pertahankan isi tab **Data Pasien**, **Wali**, **Form Awal**, dan **Layanan**. **Form Awal** memakai riwayat pendaftaran dari `/api/admin/patients/:patientId/report` jika tersedia. **Wali** dan **Layanan** masih menampilkan pesan kosong.
+
+## 4. Judul dan tombol utama sembilan halaman Admin
+
+[AdminPageHeading.vue](../../frontend/src/components/AdminPageHeading.vue) menyatukan label biru di atas judul, ukuran dan bobot judul, teks penjelas, jarak, serta slot aksi dan status. Aksi berada di kanan pada desktop dan turun ke bawah pada ponsel. Judul Pendaftaran tetap dapat menerima fokus setelah panel ditutup. Desain topbar memakai komponen yang sudah ada.
+
+| Halaman | Penerapan |
+|---|---|
+| Dashboard, Pendaftaran, Pasien | Judul bersama dengan aksi **Input pendaftaran** atau **Tambah pasien** pada layar masing-masing. |
+| Janji & Antrean | Judul bersama pada halaman kesiapan Admin serta aksi **Buat janji** yang masih nonaktif. Cabang Dev yang memakai hub UAT mempertahankan tampilan hub-nya. |
+| Pembayaran | Status **Belum terhubung** dipisahkan dari judul. Aksi **Catat pembayaran** nonaktif. |
+| Paket TKA | Judul **Paket terapi** dan aksi **Tambah paket** nonaktif. |
+| Pengingat | Judul **Pengingat janji** dan aksi **Salin batch** nonaktif selama integrasi belum tersedia. |
+| Rekap | Status **Belum terhubung** dipisahkan dari judul. Aksi **Ekspor** nonaktif. |
+| Impor Data | Judul bersama dengan tautan **Kembali ke dashboard**. |
+
+Integrasi ada di [AdminClinicDashboard.vue](../../frontend/src/views/AdminClinicDashboard.vue), [AdminRegistrations.vue](../../frontend/src/views/AdminRegistrations.vue), [AdminPatients.vue](../../frontend/src/views/AdminPatients.vue), [OperationsReadiness.vue](../../frontend/src/views/OperationsReadiness.vue), dan [WorkspaceFeature.vue](../../frontend/src/views/WorkspaceFeature.vue). Dua file terakhir juga menangani workspace lain. Perubahan fungsional yang direncanakan di sini adalah penyelarasan header untuk Admin.
+
+## 5. Sidebar Workspace Admin
+
+- Beri sembilan menu ikon SVG sesuai fungsi, dari Dashboard dan Pendaftaran hingga Rekap dan Impor Data. Ikon 20 px memakai garis lebih tebal. Warna putih kebiruan digunakan pada menu tidak aktif dan warna teks gelap mengikuti menu aktif di atas latar hijau.
+- Perubahan ada di [AppSidebar.vue](../../frontend/src/components/AppSidebar.vue) dan sembilan aset `frontend/public/assets/jmc/admin-nav*.svg`. Logo JMC, Dukungan staf, tombol Keluar, profil Admin, dan rute menu tetap mengikuti perilaku yang ada.
+- Dev `18080` dan UAT `18088` sempat menyajikan aset berbeda. Sinkronisasi container UAT pada sesi sebelumnya hanya berlaku pada container lokal yang sedang berjalan. Build berikutnya perlu mengambil seluruh aset dari commit sidebar.
+
+## 6. Bagian yang menunggu fullstack
+
+- **Janji hari ini** masih memakai status kesiapan. Penampilan kunjungan aktual dan hambatan lain seperti bentrok jadwal membutuhkan sumber data masing-masing.
+- **Perlu informasi** dan **Ditarik** belum tersedia pada API daftar Pendaftaran. **Kandidat ganda** memerlukan data pencocokan per pendaftaran sebelum dapat menjadi penanda tabel. Aksi **Bandingkan** berada di panel pencarian kandidat demo UAT.
+- Tab **Wali** dan **Layanan** pada Detail Pasien serta data pendukung di tabel Daftar Pasien menunggu data API yang relevan. Akses, penerbitan nomor rekam medis, dan aturan operasional tetap mengikuti kontrak yang ada.
+- Pada audit ini, diff lokal untuk `backend/`, Compose, dan manifest dependensi frontend kosong. Data demo, kredensial, serta hasil build lokal berada di luar daftar commit.
+
+## 7. Bukti uji
+
+- Pengecekan sebelumnya di Dev mencocokkan empat angka Dashboard dengan API, menguji pintasan dan kondisi gagal muat, serta menguji 22 pendaftaran dan 50 pasien sintetis. Lebar **1440, 768, dan 390 px** dipakai untuk Dashboard, Pendaftaran, Daftar dan Detail Pasien, serta sembilan judul Admin.
+- Pada pengecekan Detail Pasien sebelumnya, keempat tab dapat dibuka. Tampilan **Form Awal** berisi data diuji dengan respons simulasi karena pasien yang dipakai dalam verifikasi Dev belum memiliki riwayat.
+- Pengecekan sidebar sebelumnya mencakup desktop dan ponsel di Dev. Setelah sinkronisasi lokal, status warna ikon Dashboard, Pasien, dan Janji & Antrean ketika Pendaftaran aktif dicek di Dev dan UAT.
+- Pada audit ini, salinan `HEAD` ditambah 17 file fitur yang direncanakan lulus **53 tes frontend**, **10 tes Pendaftaran dalam mode provisional UAT**, dan `npm run build`. Hasil browser di atas berasal dari pengujian lokal sebelumnya. Status CI dan staging belum diverifikasi.
+
+## 8. Rencana commit
+
+### Commit yang sudah ada di lokal
+
+| Commit | Cakupan |
+|---|---|
+| `38c8ddb` · `feat(frontend): improve admin registration list and forms` | Daftar, formulir, panel detail, tombol bersama, dan tes Pendaftaran. |
+| `ce09661` · `feat(frontend): simplify admin dashboard and add shortcuts` | Dashboard dan tes judul terkait. |
+| `1c1d911` · `docs(frontend): document dashboard and registration changes` | Versi awal laporan ini. |
+
+Saat audit, `frontend` memiliki tiga commit di depan ref lokal `origin/frontend`, dan staging kosong. Mulai dari grup berikut pada root repo. Tinjau `git diff --cached --name-status` dan `git diff --cached --check` tiap kali sebelum menjalankan `git commit`.
+
+### 4 — Judul Admin dan Daftar Pasien
+
+Judul dan paginasi Daftar Pasien berada di file yang sama. Masukkan bersama komponen judul dan lima layar penggunanya supaya komponen baru dan seluruh pemakainya masuk dalam satu commit.
 
 ```bash
-git status --short --branch
-git fetch origin
-git rev-list --left-right --count origin/frontend...HEAD
-git diff --cached --name-status
-```
-
-Hasil `0 0` berarti remote dan branch lokal sejajar. Jika angka kiri lebih dari nol, ada commit remote yang belum ada di lokal. Tinjau dengan `git log --left-right --oneline origin/frontend...HEAD` dan selesaikan sinkronisasi sebelum push. Jika staging area berisi file, tinjau isinya sebelum menambah perubahan dari langkah berikut.
-
-### Commit 1 — Pendaftaran dan tombol bersama
-
-Masukkan daftar, formulir, panel detail, dukungan tautan langsung, komponen input baru, gaya tombol, dan tes yang terkait. `style.css` juga berisi perapihan format. Perbandingan aturan CSS terhadap baseline menemukan bahwa perubahan aturannya terbatas pada penambahan `.page-primary-action` beserta keadaan hover, fokus, dan nonaktif.
-
-```bash
-git add -- frontend/src/views/AdminRegistrations.vue \
-  frontend/src/components/RegistrationIntakeField.vue \
-  frontend/src/style.css \
-  frontend/tests/admin-registrations.test.ts \
-  frontend/e2e/exploratory-uat-end-to-end.spec.ts \
-  frontend/e2e/ft04.spec.ts \
-  frontend/e2e/staging-registration.spec.ts
+git add -- \
+  frontend/src/components/AdminPageHeading.vue \
+  frontend/src/views/AdminClinicDashboard.vue \
+  frontend/src/views/AdminRegistrations.vue \
+  frontend/src/views/AdminPatients.vue \
+  frontend/src/views/OperationsReadiness.vue \
+  frontend/src/views/WorkspaceFeature.vue
 git diff --cached --name-status
 git diff --cached --check
 ```
 
-Periksa bahwa staging berisi tujuh file di atas dan `RegistrationIntakeField.vue` bertanda `A`. Tes E2E ikut commit ini karena label dan jenis kontrol formulir berubah.
-
 ```bash
-git commit -m "feat(frontend): improve admin registration list and forms"
+git commit -m "feat(frontend): standardize admin headings and improve the patient directory"
 ```
 
-### Commit 2 — Dashboard Admin
-
-Masukkan susunan dashboard, kartu, pintasan, status kesiapan jadwal, dan perubahan judul pada tes. Tautan antrean, formulir baru, dan detail pendaftaran memakai dukungan yang sudah masuk pada commit pertama.
+### 5 — Detail Pasien
 
 ```bash
-git add -- frontend/src/views/AdminClinicDashboard.vue frontend/e2e/ft01-staging.spec.ts
+git add -- frontend/src/views/AdminPatientReport.vue
 git diff --cached --name-status
 git diff --cached --check
 ```
 
-Periksa bahwa staging hanya berisi dua file di atas. Perapihan umum pada file lain dapat ditinjau melalui commit format tersendiri setelah perubahan di luar dua halaman ini diperiksa. Gunakan daftar file eksplisit karena working tree juga memuat perubahan frontend dari pekerjaan sebelumnya.
-
 ```bash
-git commit -m "feat(frontend): simplify admin dashboard and add shortcuts"
+git commit -m "feat(frontend): refine the admin patient detail layout"
 ```
 
-### Commit 3 — Catatan untuk fullstack
+### 6 — Ikon Sidebar Admin
+
+Stage komponen dan semua aset ikon dalam satu commit agar ikon bisa dimuat di lingkungan lain.
+
+```bash
+git add -- \
+  frontend/src/components/AppSidebar.vue \
+  frontend/public/assets/jmc/admin-navDashboard.svg \
+  frontend/public/assets/jmc/admin-navClipboard.svg \
+  frontend/public/assets/jmc/admin-navPatients.svg \
+  frontend/public/assets/jmc/admin-navAppointments.svg \
+  frontend/public/assets/jmc/admin-navPayment.svg \
+  frontend/public/assets/jmc/admin-navMedicalBag.svg \
+  frontend/public/assets/jmc/admin-navBellRing.svg \
+  frontend/public/assets/jmc/admin-navBarChart.svg \
+  frontend/public/assets/jmc/admin-navFileUpload.svg
+git diff --cached --name-status
+git diff --cached --check
+```
+
+```bash
+git commit -m "feat(frontend): update admin sidebar navigation icons"
+```
+
+### 7 — Perluasan laporan review
 
 ```bash
 git add -- docs/frontend/admin-dashboard-registration-review.md
@@ -124,20 +183,19 @@ git diff --cached --name-status
 git diff --cached --check
 ```
 
-Setelah memastikan staging hanya berisi laporan ini, buat commit dokumentasi.
-
 ```bash
-git commit -m "docs(frontend): document dashboard and registration changes"
+git commit -m "docs(frontend): document the admin workspace changes"
 ```
 
 ### Cek akhir dan push
+
+Perapihan source sudah ada pada beberapa file yang dipilih dalam rencana, terutama file yang sebelumnya ditulis rapat dalam satu baris. Working tree juga memuat 45 file terlacak lain di luar 17 file fitur. File seperti `auth.ts`, `router.ts`, halaman klinis, login, dan frontend publik perlu ditinjau sendiri jika perapihannya akan ikut. Gunakan daftar file eksplisit di atas untuk push Admin ini.
 
 ```bash
 git fetch origin
 git rev-list --left-right --count origin/frontend...HEAD
 git log --oneline origin/frontend..HEAD
 git diff --stat origin/frontend...HEAD
-git status --short --branch
 ```
 
-Jika angka kiri `0` dan daftar log hanya berisi dua commit fitur dan satu commit laporan, jalankan `git push origin frontend`. File lokal yang masih belum masuk commit tetap terlihat di `git status`. Jika membuat PR, pilih `frontend` sebagai branch pembanding dan gunakan branch tujuan review yang disepakati tim. Tautkan dokumen ini dari deskripsi PR agar fullstack bisa melihat rincian perubahan dan bukti uji.
+Jika belum ada push lain dan empat commit lanjutan dibuat sesuai rencana, hasil yang diharapkan adalah `0 7`. Jika angka kiri lebih dari nol, tinjau commit yang masuk ke remote sebelum push. Setelah daftar sesuai dan revisi selesai, jalankan `git push origin frontend` sekali. Buka atau perbarui PR dengan branch pembanding `frontend` dan tautkan laporan ini untuk fullstack.
