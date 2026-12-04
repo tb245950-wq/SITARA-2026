@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import AdminPageHeading from '../components/AdminPageHeading.vue'
 import AppButton from '../components/AppButton.vue'
 import AppLayout from '../components/AppLayout.vue'
 import RegistrationIntakeField from '../components/RegistrationIntakeField.vue'
@@ -589,20 +590,22 @@ onMounted(async () => {
 <template>
   <AppLayout workspace="admin">
     <section class="registration-page" aria-labelledby="registration-title">
-      <header class="registration-header">
-        <div class="registration-heading">
-          <p class="eyebrow">Administrasi Klinik</p>
-          <h1 id="registration-title" tabindex="-1">Pendaftaran masuk</h1>
-          <p>Catat pendaftaran baru dan periksa data yang sudah masuk.</p>
-        </div>
-        <button
-          class="page-primary-action"
-          id="input-registration-action"
-          type="button"
-          :disabled="loading || forms.length === 0"
-          @click="startNew"
-        ><span aria-hidden="true">＋</span> Input pendaftaran</button>
-      </header>
+      <AdminPageHeading
+        eyebrow="Administrasi Klinik"
+        title="Pendaftaran masuk"
+        title-id="registration-title"
+        description="Catat pendaftaran baru dan periksa data yang sudah masuk."
+      >
+        <template #action>
+          <button
+            class="page-primary-action"
+            id="input-registration-action"
+            type="button"
+            :disabled="loading || forms.length === 0"
+            @click="startNew"
+          ><span aria-hidden="true">＋</span> Input pendaftaran</button>
+        </template>
+      </AdminPageHeading>
 
       <div class="admin-notice">
         <span aria-hidden="true">!</span>
@@ -1630,42 +1633,8 @@ onMounted(async () => {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 24px;
-  padding: 12px 4px 36px;
+  padding-bottom: 36px;
   color: #213229;
-}
-.registration-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-  flex-wrap: wrap;
-  margin: 0;
-  padding: 4px 0 0;
-}
-.registration-heading {
-  min-width: 0;
-  max-width: 670px;
-}
-.registration-heading h1 {
-  margin: 3px 0 8px;
-  color: #1f3128;
-  font-size: clamp(1.7rem, 2vw, 2.15rem);
-  letter-spacing: -0.045em;
-  line-height: 1.16;
-}
-.registration-heading > p:last-child {
-  max-width: 580px;
-  color: #607067;
-  font-size: 0.98rem;
-  line-height: 1.6;
-}
-.eyebrow {
-  margin: 0 0 8px;
-  color: #085e86;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  font-weight: 700;
-  text-transform: uppercase;
 }
 .registration-layout {
   display: grid;
@@ -1975,7 +1944,7 @@ onMounted(async () => {
 }
 @media (max-width: 900px) {
   .registration-page {
-    padding: 4px 0 28px;
+    padding-bottom: 28px;
   }
   .registration-layout {
     grid-template-columns: minmax(250px, 0.85fr) minmax(0, 1.15fr);
@@ -1987,9 +1956,6 @@ onMounted(async () => {
   }
 }
 @media (max-width: 680px) {
-  .registration-header {
-    gap: 16px;
-  }
   .registration-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
@@ -2019,7 +1985,7 @@ onMounted(async () => {
     flex-wrap: wrap;
   }
   .registration-page {
-    padding: 0 0 22px;
+    padding-bottom: 22px;
   }
   .registration-tabs {
     padding-left: 8px;

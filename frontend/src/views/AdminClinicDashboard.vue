@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import AdminPageHeading from '../components/AdminPageHeading.vue'
 import AppLayout from '../components/AppLayout.vue'
 import { api } from '../auth'
 
@@ -109,18 +110,18 @@ onMounted(load)
 <template>
   <AppLayout workspace="admin">
     <div class="admin-dashboard">
-      <header class="dashboard-heading">
-        <div>
-          <p class="eyebrow">Ringkasan operasional</p>
-          <h1>Dashboard Admin Klinik</h1>
-          <p class="dashboard-intro">
-            Periksa pendaftaran, buka data pasien, dan lihat kesiapan jadwal.
-          </p>
-        </div>
-        <RouterLink class="page-primary-action" to="/admin/registrations?new=1">
-          <span aria-hidden="true">＋</span> Input pendaftaran
-        </RouterLink>
-      </header>
+      <AdminPageHeading
+        class="dashboard-heading"
+        eyebrow="Ringkasan operasional"
+        title="Dashboard Admin Klinik"
+        description="Periksa pendaftaran, buka data pasien, dan lihat kesiapan jadwal."
+      >
+        <template #action>
+          <RouterLink class="page-primary-action" to="/admin/registrations?new=1">
+            <span aria-hidden="true">＋</span> Input pendaftaran
+          </RouterLink>
+        </template>
+      </AdminPageHeading>
 
       <div v-if="loadFailed" class="dashboard-error" role="alert">
         <p>Ringkasan belum dimuat sepenuhnya. Coba lagi untuk memperbarui data.</p>
@@ -287,30 +288,15 @@ onMounted(load)
   min-width: 0;
   color: var(--dashboard-ink);
 }
-.dashboard-heading,
+.dashboard-heading {
+  margin-bottom: 4px;
+}
 .panel-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px 20px;
-}
-.eyebrow {
-  margin: 0 0 8px;
-  color: var(--dashboard-link);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.dashboard-heading h1 {
-  margin: 0;
-  font-size: clamp(26px, 3vw, 38px);
-  line-height: 1.15;
-}
-.dashboard-intro {
-  margin: 8px 0 0;
-  color: var(--dashboard-muted);
 }
 .row-action,
 .dashboard-error button {
