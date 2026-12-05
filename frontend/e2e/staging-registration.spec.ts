@@ -30,17 +30,17 @@ test('Admin Klinik creates a pending synthetic registration while RM remains gat
     await page.getByLabel('Jenis formulir').selectOption('FORM-002')
     await page.getByLabel('Nama', { exact: true }).fill(`SITARA E2E Synthetic ${Date.now()}`)
     await page.getByLabel('Jenis Kelamin', { exact: true }).selectOption('P')
-    await page.getByRole('button', { name: 'Simpan sebagai pending' }).click()
-    await expect(page.getByText('Pendaftaran tersimpan sebagai menunggu verifikasi. No. RM belum diterbitkan.')).toBeVisible()
+    await page.getByRole('button', { name: 'Simpan pendaftaran', exact: true }).click()
+    await expect(page.getByText('Pendaftaran tersimpan dan masuk antrean pemeriksaan.')).toBeVisible()
   }
 
   await page.getByLabel('Nama', { exact: true }).fill(`SITARA E2E Synthetic Edited ${Date.now()}`)
   await page.getByRole('button', { name: 'Simpan perubahan' }).click()
-  await expect(page.getByText('Perubahan data administratif tersimpan.')).toBeVisible()
+  await expect(page.getByText('Perubahan pendaftaran tersimpan.')).toBeVisible()
   await expect(page.locator('.registration-detail').getByText('PENDING_VERIFICATION', { exact: true })).toBeVisible()
   await expect(page.getByText('No. RM belum diterbitkan.')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Konfirmasi pendaftaran' })).toBeDisabled()
-  await expect(page.getByText('Format resmi No. RM belum disetujui dan dikonfigurasi.')).toBeVisible()
+  await expect(page.getByText('Pengaturan nomor rekam medis belum lengkap.')).toBeVisible()
 
   const confirmationStatus = await page.evaluate(async () => {
     const cookie = await fetch('/sanctum/csrf-cookie', { credentials: 'same-origin' })

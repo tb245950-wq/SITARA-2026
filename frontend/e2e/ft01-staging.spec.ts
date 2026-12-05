@@ -26,7 +26,7 @@ test.describe('FT-01 read-only staging smoke', () => {
     await page.getByRole('textbox', { name: 'Kata Sandi' }).fill(account!.password)
     await page.getByRole('button', { name: 'Masuk' }).click()
     await expect(page).toHaveURL(/\/admin\/clinic-dashboard$/)
-    await expect(page.getByRole('heading', { name: 'Clinical Operations command' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Dashboard Admin Klinik' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Pengajuan 7 hari terakhir' })).toBeVisible()
     mkdirSync('../docs/testing/evidence/ft01', { recursive: true })
     await page.screenshot({ path: '../docs/testing/evidence/ft01/admin-dashboard-staging.png', fullPage: true })
